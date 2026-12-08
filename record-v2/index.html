@@ -368,6 +368,7 @@ html[data-border="A"] .pagehead.scrolled{border-bottom-color:var(--line)}
 .coinb:active:not(:disabled){transform:translate(2px,2px)}
 .coinb:disabled{opacity:.45;cursor:not-allowed}
 .coinb:focus-visible{outline:2px solid #1c1c1e;outline-offset:2px}
+.calcb{flex:none;width:48px;height:48px;min-height:48px!important;padding:0!important;display:flex;align-items:center;justify-content:center}
 /* ===== 手機 <1024 ===== */
 @media (max-width:1023px){
   .dlg,.dlg.sm,.dlg.lg{min-width:0}
@@ -434,8 +435,11 @@ html[data-border="A"] .pagehead.scrolled{border-bottom-color:var(--line)}
 'use strict';
 var $=function(s,r){return (r||document).querySelector(s)};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function coinSvg(c){var inner=c==='TWD'?'<path d="M21 10v22M26 15c-2-2-9-2-9 2s9 3 9 7-7 4-10 1" fill="none" stroke="#2a2522" stroke-width="1.8" stroke-linecap="round"/>':'<text x="21" y="25" text-anchor="middle" font-size="'+(c.length>3?9:11)+'" font-weight="800" fill="#2a2522" font-family="-apple-system,PingFang TC,sans-serif">'+c+'</text>';
- return '<svg width="48" height="48" viewBox="0 0 44 44" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="#8fc9da" opacity=".7"/><circle cx="21" cy="21" r="17" fill="#fff" stroke="#2a2522" stroke-width="1.8"/>'+inner+'</svg>'}
+function coinSvg(c){var sy=curSym(c),n=sy.length,fs=n>=4?10.5:n===3?12.5:n===2?15:19;
+ var inner='<text x="21" y="'+(21+fs*0.36)+'" text-anchor="middle" font-size="'+fs+'" font-weight="800" fill="#2a2522" font-family="-apple-system,PingFang TC,Helvetica,sans-serif" textLength="'+(n>=3?27:'')+'" lengthAdjust="spacingAndGlyphs" transform="rotate(-4 21 21)">'+sy+'</text>';
+ if(n<3)inner=inner.replace(' textLength="" lengthAdjust="spacingAndGlyphs"','');
+ return '<svg width="48" height="48" viewBox="0 0 44 44" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="#8fc9da" opacity=".7"/><circle cx="21" cy="21" r="17" fill="#fff" stroke="#2a2522" stroke-width="1.8"/><path d="M8.5 21a12.5 12.5 0 0 1 6-10.6" fill="none" stroke="#2a2522" stroke-width="1" stroke-linecap="round" opacity=".35"/>'+inner+'</svg>'}
+window.__coin=function(c){return coinSvg(c)};window.__CURS=function(){return CURS};
 function fmtAmt(t){if(!t)return '';var p=String(t).split('.');return Number(p[0]||0).toLocaleString('en-US')+(p.length>1?'.'+p[1]:'')}
 function fmt(n){return Number(n).toLocaleString('en-US')}
 var ICON_INFO='<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><path d="M24 22v10"/><circle cx="24" cy="15.5" r="1.2" fill="#2a2522"/></svg>';
@@ -473,7 +477,7 @@ var CATS={
   {n:'其他收入',i:'💰',s:['退款','回饋','其他']}
  ]
 };
-var CURS=[['TWD','新台幣','NT$'],['USD','美元','US$'],['JPY','日圓','¥'],['EUR','歐元','€'],['GBP','英鎊','£'],['HKD','港幣','HK$'],['CNY','人民幣','CN¥'],['KRW','韓元','₩']];
+var CURS=[['TWD','新台幣','NT$'],['USD','美元','US$'],['JPY','日圓','JP¥'],['EUR','歐元','€'],['GBP','英鎊','£'],['HKD','港幣','HK$'],['CNY','人民幣','CN¥'],['KRW','韓元','₩'],['AUD','澳幣','A$'],['SGD','新加坡幣','S$'],['THB','泰銖','฿'],['CAD','加幣','C$']];
 var TPLS=[{id:1,n:'每天早餐',s:'支出・60・飲食 › 早餐・永豐'},{id:2,n:'月薪',s:'收入・50,000・薪資 › 月薪・永豐'}];
 var BONUS=[{id:'b1',n:'海外消費加碼 3%',s:'這張卡、海外商家'},{id:'b2',n:'指定通路加碼 2%',s:'商家名稱符合時自動勾'}];
 function curSym(c){var x=CURS.filter(function(r){return r[0]===c})[0];return x?x[2]:c}
@@ -507,7 +511,7 @@ function minor(){var n=parseFloat((S.amt||'').replace(/,/g,''));return isNaN(n)?
 function foreign(){return S.cur!=='TWD'&&S.type!=='transfer'}
 function instAvail(){var a=acct(S.acc);return S.type==='expense'&&a&&a.type==='信用卡'&&S.cur==='TWD'}
 function showBonus(){var a=acct(S.acc);return S.type==='expense'&&a&&a.type==='信用卡'}
-var RATE={USD:31.4,JPY:0.21,EUR:34.2,GBP:40.1,HKD:4.02,CNY:4.35,KRW:0.024,TWD:1};
+var RATE={USD:31.4,JPY:0.21,EUR:34.2,GBP:40.1,HKD:4.02,CNY:4.35,KRW:0.024,AUD:20.5,SGD:23.4,THB:0.9,CAD:23.1,TWD:1};
 function rate(){return RATE[S.cur]||1}
 function estTwd(){return Math.round(minor()*rate())}
 function isFuture(){return S.dateVal>TODAY}
@@ -542,8 +546,8 @@ function render(){
  var amtLabel=instOn()?'總金額（分期本金）':'金額';
  var key='<section class="card key"><div class="seg" role="tablist" aria-label="類型">'+typeBtns+'</div>'+
   '<div class="rw'+(E.amount?' bad':'')+'"><label class="amtlbl'+(instOn()?'':' sr')+'" for="amtin">'+amtLabel+'</label><div class="amt2">'+
-  '<button type="button" class="coinb" data-act="open" data-m="cur" aria-label="選幣別，目前 '+(S.cur==='TWD'?'新台幣 NT$':S.cur)+'"'+(t==='transfer'?' disabled':'')+'>'+coinSvg(S.cur)+'</button>'+
-  '<input id="amtin" readonly inputmode="none" data-act="open" data-m="calc" placeholder="0" aria-label="'+amtLabel+'（點一下開計算機）" value="'+esc(fmtAmt(S.amt))+'" style="color:'+amtColor+'"></div>'+
+  '<button type="button" class="coinb" data-act="open" data-m="cur" aria-label="選幣別，目前 '+curSym(S.cur)+'"'+(t==='transfer'?' disabled':'')+'>'+coinSvg(S.cur)+'</button>'+
+  '<input id="amtin" readonly inputmode="none" data-act="open" data-m="calc" placeholder="0" aria-label="'+amtLabel+'（點一下開計算機）" value="'+esc(fmtAmt(S.amt))+'" style="color:'+amtColor+'"><button type="button" class="b calcb" data-act="open" data-m="calc" aria-label="開計算機"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="#2a2522" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3" width="17" height="20" rx="3.5"/><rect x="8" y="6.5" width="10" height="4.5" rx="1" fill="#ffe27a"/><path d="M9 15h.01M13 15h.01M17 15h.01M9 19h.01M13 19h.01M17 19h.01" stroke-width="2.4"/></svg></button></div>'+
   (E.amount?'<div class="err" role="alert">'+esc(E.amount)+'</div>':'')+'</div>';
  if(instOn()&&minor()){var n=Math.max(2,parseInt(S.inst.n,10)||2);key+='<div class="conv" data-testid="inst-line">金額填總價，共 '+n+' 期，每期約 <b>$'+fmt(Math.round(minor()/n))+'</b></div>'}
  if(foreign()&&minor()){
