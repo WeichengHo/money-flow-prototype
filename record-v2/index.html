@@ -229,6 +229,46 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
 @keyframes ld-csh{0%,50%,100%{transform:scaleX(1)}25%,75%{transform:scaleX(.2)}}
 @media (prefers-reduced-motion:reduce){.ld-spin,.ld-shadow{animation:none!important}}
 
+
+/* ===== 電腦 ≥1024：緊湊（owner：不要把手機直列拉長）===== */
+.two{display:contents}
+.bgrid{display:flex;flex-direction:column;gap:8px}
+@media (min-width:1024px){
+  .proto{min-height:44px;padding:2px 16px}
+  .proto .b{min-height:40px}
+  .side{height:calc(100vh - 62px - 45px)}
+  .pagehead{height:52px}
+  .grid{gap:14px;margin-top:2px}
+  .col{gap:14px}
+  .card{padding:6px 14px 12px;gap:10px}
+  .card>.hd{min-height:44px}
+  .card>.hd h2{font-size:16px}
+  .card>.hd .b.ib{width:44px;height:44px}
+  .fld{gap:4px}
+  .fld>label,.fld>.lb{font-size:13px}
+  .fld.rowh{flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap}
+  .fld.rowh>.lb{min-width:52px}
+  .fld.rowh>.seg{flex:1}
+  .seg{gap:8px}
+  .b{min-height:40px}
+  .b.xl{min-height:48px}
+  .b.chip{padding:4px 12px}
+  .inp,.pick,.tg,.chk{min-height:40px;padding-top:4px;padding-bottom:4px}
+  .amt .curb,.amt .num{min-height:52px}
+  .amt .num{font-size:30px}
+  .tplrow{padding-top:8px;gap:8px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .two .n1{grid-column:auto}
+  textarea.inp{min-height:64px}
+  .bgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .chk small{font-size:11px}
+  .sub{padding:10px;gap:10px}
+  .thumbs{gap:10px}
+  .th{width:60px;height:60px}
+  .savebar{padding:10px 0 12px;margin-top:12px}
+  .conv{padding:8px 10px}
+  .content{padding-bottom:12px}
+}
 /* ===== 手機 <1024 ===== */
 @media (max-width:1023px){
   .dlg,.dlg.sm,.dlg.lg{min-width:0}
@@ -240,7 +280,7 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
   .pagehead .l{display:inline-flex;grid-column:1}
   .pagehead .r{display:inline-flex;grid-column:3;justify-self:end}
   .pagehead .only-d{display:none}
-  .grid{display:flex;flex-direction:column;gap:16px}
+  .grid{display:flex;flex-direction:column;align-items:stretch;gap:16px}
   .col{display:contents}
   .grid>.card,.col>.card{order:5}
   .grid>.sumerr,.grid>.src{order:0}
@@ -398,7 +438,7 @@ function render(){
  var srcCard=S.source?'<section class="card src full-row"><div class="hd"><h2>來源資訊</h2></div><dl><dt>來源</dt><dd>Gmail 通知信</dd><dt>寄件者</dt><dd>台新銀行</dd><dt>收到的時間</dt><dd>2026/12/8 21:14</dd><dt>原文</dt><dd>消費通知：範例商家 NT$1,200</dd></dl></section>':'';
 
  var amtLabel=instOn()?'總金額（分期本金）':'金額';
- var typeAmt='<div class="fld"><div class="lb">類型</div><div class="seg" role="tablist" aria-label="類型">'+typeBtns+'</div></div>'+
+ var typeAmt='<div class="fld rowh"><div class="lb">類型</div><div class="seg" role="tablist" aria-label="類型">'+typeBtns+'</div></div>'+
   '<div class="fld'+(E.amount?' bad':'')+'"><label for="amtin">'+amtLabel+'</label><div class="amt">'+
   '<button type="button" class="b curb" data-act="open" data-m="cur" aria-label="選幣別，目前 '+curSym(S.cur)+'"'+(t==='transfer'?' disabled':'')+'>'+curSym(S.cur)+' ▾</button>'+
   '<input id="amtin" class="inp num" inputmode="decimal" autocomplete="off" data-in="amt" placeholder="0" aria-label="'+amtLabel+'" value="'+esc(S.amt)+'" style="color:'+amtColor+'">'+
@@ -425,14 +465,14 @@ function render(){
    ab+='<button type="button" class="tg" id="tg-inst" aria-pressed="'+I.on+'" data-act="inst"><span class="t">分期付款</span><span class="sw"><span></span></span></button>';
    if(I.on){
     var interest=0;if(I.rateOn&&parseFloat(I.rate)){interest=Math.round(minor()*parseFloat(I.rate)/100/12*(Number(I.n)+1)/2)}
-    ab+='<div class="sub"><div class="fld"><label for="instn">期數</label><input id="instn" class="inp" inputmode="numeric" data-in="instN" value="'+esc(I.n)+'"><div class="presets">'+['3','6','12','24'].map(function(n){return '<button type="button" class="b chip'+(I.n===n?' on':'')+'" data-act="instn" data-v="'+n+'">'+n+' 期</button>'}).join('')+'</div></div>'+
-     '<div class="fld"><label for="instfee">分期手續費<span class="opt">（元）</span></label><input id="instfee" class="inp" inputmode="numeric" data-in="instFee" placeholder="沒有就填 0" value="'+esc(I.fee)+'"></div>'+
+    ab+='<div class="sub"><div class="two"><div class="fld"><label for="instn">期數</label><input id="instn" class="inp" inputmode="numeric" data-in="instN" value="'+esc(I.n)+'"><div class="presets">'+['3','6','12','24'].map(function(n){return '<button type="button" class="b chip'+(I.n===n?' on':'')+'" data-act="instn" data-v="'+n+'">'+n+' 期</button>'}).join('')+'</div></div>'+
+     '<div class="fld"><label for="instfee">分期手續費<span class="opt">（元）</span></label><input id="instfee" class="inp" inputmode="numeric" data-in="instFee" placeholder="沒有就填 0" value="'+esc(I.fee)+'"></div></div>'+
      '<button type="button" class="tg" id="tg-rate" aria-pressed="'+I.rateOn+'" data-act="rate"><span class="t">這筆分期有利息</span><span class="sw"><span></span></span></button>'+
      (I.rateOn?'<div class="fld"><label for="instrate">年利率 %</label><input id="instrate" class="inp" inputmode="decimal" data-in="instRate" placeholder="例如 5" value="'+esc(I.rate)+'">'+(interest>0?'<div class="hint">利息約 $'+fmt(interest)+'（已併入各期手續費）</div>':'')+'</div>':'')+'</div>';
    }
   }
   if(showBonus()){
-   ab+='<div class="fld"><div class="lb">加碼規則</div>'+BONUS.map(function(b,i){var on=S.bonus.indexOf(b.id)>-1||(i===0&&foreign());return '<button type="button" class="chk" aria-pressed="'+on+'" data-act="bonus" data-v="'+b.id+'"><i></i><span>'+b.n+'<small>'+b.s+'</small></span></button>'}).join('')+'</div>';
+   ab+='<div class="fld"><div class="lb">加碼規則</div><div class="bgrid">'+BONUS.map(function(b,i){var on=S.bonus.indexOf(b.id)>-1||(i===0&&foreign());return '<button type="button" class="chk" aria-pressed="'+on+'" data-act="bonus" data-v="'+b.id+'"><i></i><span>'+b.n+'<small>'+b.s+'</small></span></button>'}).join('')+'</div></div>';
   }
   left+=card('帳戶','t-blue c-acc',ab,t==='expense'?infoBtn('acc'):'');
  }else{
@@ -450,12 +490,15 @@ function render(){
  var dateBtns='<button type="button" class="b chip'+(S.dateMode==='today'?' on':'')+'" data-act="date" data-v="today">今天</button>'+
   '<button type="button" class="b chip'+(S.dateMode==='yest'?' on':'')+'" data-act="date" data-v="yest">昨天</button>'+
   '<button type="button" class="b chip'+(S.dateMode==='pick'?' on':'')+'" id="pk-date" data-act="open" data-m="date">選日期…</button>';
- var right='<div class="col">'+catCard+card('日期','',
-   '<div class="fld"><div class="lb">哪一天</div><div class="dates">'+dateBtns+'<span class="show">'+ymd(S.dateVal)+'</span>'+(isFuture()?'<span class="future">未來日期</span>':'')+'</div>'+(E.date?'<div class="err" role="alert">'+E.date+'</div>':'')+'</div>');
+ var dateCard=card('日期','',
+   '<div class="fld rowh"><div class="lb">哪一天</div><div class="dates">'+dateBtns+'<span class="show">'+ymd(S.dateVal)+'</span>'+(isFuture()?'<span class="future">未來日期</span>':'')+'</div>'+(E.date?'<div class="err" role="alert">'+E.date+'</div>':'')+'</div>');
+ var dateRight=(t==='transfer'||showBonus());
+ if(!dateRight)left=left.slice(0,-6)+dateCard+'</div>';
+ var right='<div class="col">'+catCard+(dateRight?dateCard:'');
  var det='';
- if(t!=='transfer')det+='<div class="fld"><label for="mer">商家<span class="opt">（選填）</span></label><input id="mer" class="inp" data-in="merchant" maxlength="60" value="'+esc(S.merchant)+'" placeholder="例如：公司附近便當"></div>';
- det+='<div class="fld"><label for="note">備註<span class="opt">（選填）</span></label><textarea id="note" class="inp" rows="3" maxlength="200" data-in="note" placeholder="想記什麼都可以">'+esc(S.note)+'</textarea></div>';
- right+=card(t==='transfer'?'備註':'商家與備註','t-blue',det);
+ if(t!=='transfer')det+='<div class="fld m1"><label for="mer">商家<span class="opt">（選填）</span></label><input id="mer" class="inp" data-in="merchant" maxlength="60" value="'+esc(S.merchant)+'" placeholder="例如：公司附近便當"></div>';
+ det+='<div class="fld n1"><label for="note">備註<span class="opt">（選填）</span></label><textarea id="note" class="inp" rows="2" maxlength="200" data-in="note" placeholder="想記什麼都可以">'+esc(S.note)+'</textarea></div>';
+ right+=card(t==='transfer'?'備註':'商家與備註','t-blue','<div class="two">'+det+'</div>');
  if(t!=='transfer'){
   var th='';for(var i=0;i<S.photos;i++)th+='<button type="button" class="th" data-act="open" data-m="viewer" aria-label="第 '+(i+1)+' 張照片">照片 '+(i+1)+'</button>';
   if(S.photos<5)th+='<button type="button" class="th add" id="pk-photo" data-act="open" data-m="photo" aria-label="加照片"><b>＋</b>加照片</button>';
