@@ -601,7 +601,7 @@ function pickRow(id,label,val,ph,err){
 var RECENT_CATS={expense:[['飲食','午餐'],['飲食','早餐'],['飲食','晚餐'],['飲食','飲料點心'],['交通','大眾運輸'],['交通','計程車'],['購物','日用品'],['居住','房租']],income:[['薪資','月薪'],['薪資','獎金'],['投資','股利'],['其他收入','退款']]};
 function moreSummary(){
  var p=[];if(S.note)p.push('備註');if(S.photos)p.push(S.photos+' 張照片');if(instOn())p.push('分期 '+S.inst.n+' 期');if(S.bonus.length)p.push('加碼 '+S.bonus.length);
- return p.length?p.join('・'):(S.type==='transfer'?'備註、範本':'備註、照片、分期、範本')}
+ return p.length?p.join('・'):(S.type==='transfer'?'備註、範本':showBonus()?'備註、照片、分期、加碼回饋、範本':'備註、照片、分期、範本')}
 
 function render(){
  var act=document.activeElement,keepId=act&&act.id&&$('#content').contains(act)?act.id:null,ss=null,se=null;
