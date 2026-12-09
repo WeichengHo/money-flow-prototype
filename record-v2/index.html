@@ -431,7 +431,7 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
   .pills{padding-top:2px;padding-bottom:2px}
 }
 
-/* 第 8 輪版面：分類標題在左、pill 在右同一行；從範本帶入在存檔列；加碼規則在備註下 */
+/* 第 8 輪版面：分類標題在左、pill 在右同一行；從範本帶入在存檔列；加碼回饋在備註下 */
 .catwrap{display:flex;align-items:center;padding:6px 0 6px 14px}
 .catwrap .k{flex:none;width:48px;padding:0;font-size:14px;font-weight:700}
 .catwrap .pills{flex:1;min-width:0;padding-left:2px}
@@ -651,7 +651,7 @@ function render(){
  var M='';
  M+='<div class="sec"><div class="sh"><h3>備註</h3></div><textarea id="note" class="inp" rows="2" maxlength="200" data-in="note" aria-label="備註" placeholder="想記什麼都可以（選填）">'+esc(S.note)+'</textarea></div>';
  if(showBonus()){
-  M+='<div class="sec"><div class="sh"><h3>加碼規則</h3></div><div class="pills wrap" role="group" aria-label="回饋規則">'+BONUS.map(function(b,i){var on=S.bonus.indexOf(b.id)>-1||(i===0&&foreign());return '<button type="button" class="b chip pill'+(on?' on':'')+'" aria-pressed="'+on+'" data-act="bonus" data-v="'+b.id+'"><span>'+b.n+'</span></button>'}).join('')+'</div></div>';
+  M+='<div class="sec"><div class="sh"><h3>加碼回饋</h3></div><div class="pills wrap" role="group" aria-label="回饋規則">'+BONUS.map(function(b,i){var on=S.bonus.indexOf(b.id)>-1||(i===0&&foreign());return '<button type="button" class="b chip pill'+(on?' on':'')+'" aria-pressed="'+on+'" data-act="bonus" data-v="'+b.id+'"><span>'+b.n+'</span></button>'}).join('')+'</div></div>';
  }
  if(t!=='transfer'){
   var th='';for(var i=0;i<S.photos;i++)th+='<button type="button" class="th" data-act="open" data-m="viewer" aria-label="第 '+(i+1)+' 張照片">照片 '+(i+1)+'</button>';
@@ -749,7 +749,7 @@ function renderModal(){
   var C=S.confirm;
   html=dlg(C.title,'<p>'+esc(C.msg)+'</p>',{cls:'sm',foot:'<div class="df right"><button type="button" class="b" data-act="close">'+esc(C.no)+'</button><button type="button" class="b '+(C.danger?'dng':'pri')+'" data-act="confirmok">'+esc(C.yes)+'</button></div>'});
  }else if(m==='info'){
-  var IT={page:['這頁在做什麼',['每記一筆就是一張帳。','先選類型、填金額，再選帳戶與分類，最後按「存檔」。','範本可以把常記的帳一鍵帶入，按存檔才會記。']],amount:['金額怎麼填',['直接打數字，或按旁邊的計算機算好再帶入。','外幣會顯示約台幣，可手動改台幣金額。']],photo:['照片',['最多 5 張，加進來可以先裁切。','轉帳不能加照片。']],acc:['帳戶與分期',['選信用卡（台幣）的支出才能分期：金額填總價，從購買日那個月起每月同一天記一期。','加碼規則符合的會自動勾。']]};
+  var IT={page:['這頁在做什麼',['每記一筆就是一張帳。','先選類型、填金額，再選帳戶與分類，最後按「存檔」。','範本可以把常記的帳一鍵帶入，按存檔才會記。']],amount:['金額怎麼填',['直接打數字，或按旁邊的計算機算好再帶入。','外幣會顯示約台幣，可手動改台幣金額。']],photo:['照片',['最多 5 張，加進來可以先裁切。','轉帳不能加照片。']],acc:['帳戶與分期',['選信用卡（台幣）的支出才能分期：金額填總價，從購買日那個月起每月同一天記一期。','加碼回饋符合的會自動勾。']]};
   var ik=IT[S.infoKey]||IT.page;
   html=dlg(ik[0],'<ul class="coin-list'+(P.bullet==='sym'?' sym':'')+'">'+ik[1].map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>',{cls:'sm',foot:'<div class="df right"><button type="button" class="b pri" data-act="close">知道了</button></div>'});
  }
