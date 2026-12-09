@@ -432,6 +432,12 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
 @media (min-width:1024px){.catwrap{align-items:flex-start}.catwrap .k{padding-top:11px}}
 .savebar .tplb{min-width:150px;font-weight:600}
 @media (max-width:1023px){.savebar .tplb{flex:1;min-width:0;font-size:15px;padding:6px 8px}.savebar .b.pri{flex:1.5}}
+/* 第 10 輪：純圖示鈕（說明 ⓘ、關閉 ×、上一層、待確認、計算機）只留圖示：無框、無底、無陰影；點擊區 48px，鍵盤焦點仍有外圈。例外：幣別硬幣、有文字的鈕 */
+.b.ib:not(.back),.b.calcb{background:none;box-shadow:none;border:0;min-width:44px}
+.b.ib:not(.back)::before,.b.ib:not(.back)::after,.b.calcb::before,.b.calcb::after{display:none}
+.b.ib:not(.back):active,.b.calcb:active{transform:none}
+.b.ib:not(.back):focus-visible,.b.calcb:focus-visible{outline:2px solid #1c1c1e;outline-offset:-4px;border-radius:50%}
+.b.calcb{min-width:48px;min-height:48px}
 /* ===== 手機 <1024 ===== */
 @media (max-width:1023px){
   .dlg,.dlg.sm,.dlg.lg{min-width:0}
