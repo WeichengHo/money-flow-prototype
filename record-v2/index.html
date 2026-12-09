@@ -300,8 +300,9 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
 .conv{border:0;background:var(--tint-sec-lo);border-radius:12px}
 .sub{border:0;background:var(--tint-sec-lo);border-radius:12px}
 .errbar{background:var(--tint-dng);border-radius:12px;padding:8px 12px}
-.more{display:flex;flex-direction:column}
-.more-toggle{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 4px;text-align:left;border-top:1px dashed var(--dis-line);border-bottom:1px dashed var(--dis-line)}
+.more{gap:0;padding:0 18px}
+.more.open{padding-bottom:10px}
+.more-toggle{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:0;text-align:left}
 .more-toggle .sum{flex:1;min-width:0;color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
 .more-body{display:none}
 .more.open .more-body{display:block}
@@ -314,7 +315,9 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
 .tplrow2{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .src{padding:6px 0}.src .sh0{font-size:15px;margin-bottom:6px}
 @media (min-width:1024px){
-  .more-toggle{display:none}
+  .more{padding:14px 18px 18px;gap:14px}
+  .more-toggle{min-height:48px;pointer-events:none;cursor:default}
+  .more-toggle .sum,.more-toggle>span[aria-hidden]{display:none}
   .more-body{display:block}
   .row{min-height:44px}
   .chiprow{padding-bottom:6px;flex-wrap:wrap;overflow:visible}
@@ -644,7 +647,7 @@ function render(){
  if(t!=='transfer')L+='<div class="rw"><label class="row" for="mer"><span class="k">商家</span><input id="mer" class="rin" data-in="merchant" maxlength="60" value="'+esc(S.merchant)+'" placeholder="選填，例如：公司附近便當"></label></div>';
  var list='<section class="card list">'+L+'</section>';
 
- /* ③ 更多：不是卡片，是頁面上的分區 */
+ /* ③ 更多：卡片（同 .card 樣式）*/
  var M='';
  M+='<div class="sec"><div class="sh"><h3>備註</h3></div><textarea id="note" class="inp" rows="2" maxlength="200" data-in="note" aria-label="備註" placeholder="想記什麼都可以（選填）">'+esc(S.note)+'</textarea></div>';
  if(showBonus()){
@@ -668,7 +671,7 @@ function render(){
  }
  M+='<div class="sec"><div class="sh"><h3>範本</h3></div><div class="tplrow2">'+
    '<button type="button" class="b lnk" data-act="open" data-m="tplSave" id="pk-tplSave"'+(t==='transfer'||!S.acc?' disabled':'')+'>存成範本</button>'+(t==='transfer'?'<span class="hint">轉帳不能存成範本</span>':'')+'</div></div>';
- var more='<div class="more'+(S.more?' open':'')+'"><button type="button" class="more-toggle" id="more-toggle" data-act="more" aria-expanded="'+(!!S.more)+'"><b>更多</b><span class="sum">'+moreSummary()+'</span><span aria-hidden="true">'+(S.more?'▾':'›')+'</span></button><div class="more-body">'+M+'</div></div>';
+ var more='<section class="card more'+(S.more?' open':'')+'"><button type="button" class="more-toggle" id="more-toggle" data-act="more" aria-expanded="'+(!!S.more)+'"><b>更多</b><span class="sum">'+moreSummary()+'</span><span aria-hidden="true">'+(S.more?'▾':'›')+'</span></button><div class="more-body">'+M+'</div></section>';
 
  var nErr=Object.keys(E).length,sumErr='';
  if(nErr)sumErr='<div class="errbar full-row" role="alert"><div class="err">'+(Object.keys(E).length===1&&E.to&&S.to===S.from?'轉入帳戶不能和轉出相同':'還有 '+nErr+' 個欄位要補：'+Object.keys(E).map(function(k){return {amount:'金額',cat:'分類',account:'帳戶',from:'轉出帳戶',to:'轉入帳戶',twd:'台幣金額',date:'日期'}[k]||k}).join('、'))+'</div></div>';
