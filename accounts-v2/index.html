@@ -1,0 +1,512 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>帳戶（風格統一 prototype 898）</title><!-- 898：帳戶 tab 全部頁面，套用記一筆 prototype（810）的 token/按鈕⑤/卡片/頁首/欄位。靜態 HTML，無建置；樣式取自 記一筆-風格統一/index.html。頁標題用系統字＝暫代（規範 4.4 要手繪 SVG，未做）。 --><style>
+:root{
+  --bc:#2a2522; --bw:1.8px;
+  --paint-main:#ffd60a; --paint-sec:#cfe8f0; --paint-now:#8fc9da; --paint-dng:#f5b5b0;
+  --text:#1c1c1e; --muted:#6b6b70; --line:#e5e5ea; --exp:#D93025; --inc:#188038; --trf:#555555;
+  --dis-line:#b9b3ad; --dis-text:#8e8a86; --dis-block:#ececef; --dng-text:#8a1c1c;
+  --tint-sec:rgba(207,232,240,.5); --tint-sec-lo:rgba(207,232,240,.35); --tint-main:rgba(255,214,10,.5); --tint-main-lo:rgba(255,214,10,.2); --tint-dng:rgba(245,181,176,.45);
+  --br:15px 11px 16px 10px / 11px 16px 10px 15px;
+  --blob:20px 28px 17px 26px / 24px 17px 26px 19px;
+  --cardc:#e5e5ea; --cardw:1px; --cardr:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-bottom:110px}
+body{background:#fff;color:var(--text);font:16px/1.5 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid #1c1c1e;outline-offset:2px}
+[hidden]{display:none!important}
+
+
+/* ===== 按鈕 ⑤（取自 按鈕定案-A.html）===== */
+.b{position:relative;z-index:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 14px;font-weight:700;font-size:15px;line-height:1.2;
+  color:var(--text);background:transparent;border:var(--bw) solid transparent;border-radius:var(--br);
+  --bc:#2a2522;--c:var(--paint-sec);--it:4px;--ir:-4px;--ib:-4px;--il:5px;white-space:nowrap;text-decoration:none}
+.b::before{content:"";position:absolute;z-index:-1;inset:var(--it) var(--ir) var(--ib) var(--il);background:var(--c);opacity:.5;border-radius:var(--blob);transform:rotate(-.6deg)}
+.b::after{content:"";position:absolute;z-index:1;inset:calc(-1*var(--bw));border:var(--bw) solid var(--bc);border-radius:inherit;pointer-events:none}
+.b.pri{--c:var(--paint-main)}
+.b.dng{--c:var(--paint-dng);color:var(--dng-text)}
+.b:active:not(:disabled){transform:translate(2px,2px);--it:2px;--ir:-1px;--ib:-1px;--il:2px}
+.b:disabled,.b.dis{--bc:var(--dis-line);--c:var(--dis-block);color:var(--dis-text);cursor:not-allowed}
+.b.lnk{min-width:64px;font-size:14px;font-weight:600}
+.b.chip{font-weight:400;--bw:1.6px;border-radius:19px 15px 20px 14px / 15px 20px 14px 19px}
+.b.chip::before{display:none}
+.b.chip.on{font-weight:700}
+.b.chip.on::before{display:block;--it:5px;--ir:-3px;--ib:-3px;--il:4px;--c:var(--paint-main)}
+.b.ib{width:48px;height:48px;padding:0;--c:var(--paint-now)}
+.b.back{--c:#f3cf5c}
+.b.ib.back{width:auto;min-width:48px;padding:0 12px 0 6px}
+.b.back .bt{font-size:14px;font-weight:700}
+.b.xl{min-height:52px;font-size:17px;padding:6px 28px}
+.b.sm{min-height:44px;font-size:14px;padding:6px 12px}
+.b svg{width:22px;height:22px;stroke:#2a2522;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.b.full{width:100%}
+
+/* ===== 頂 banner（電腦；§4.3）===== */
+.banner{position:sticky;top:0;z-index:40;height:62px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 4px rgba(0,0,0,.05);display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.banner img{height:52px;width:auto;display:block}
+.bell{position:relative}
+.badge{position:absolute;z-index:2;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:#c8322a;border:1.8px solid var(--bc);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.shell{display:grid;grid-template-columns:200px minmax(0,1fr)}
+.side{position:sticky;top:62px;align-self:start;height:calc(100vh - 62px);border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:10px}
+.side .b{justify-content:flex-start;width:100%}
+.side a.nav{display:block;padding:10px 14px;border-radius:12px;font-weight:600;color:var(--text);text-decoration:none;min-height:44px}
+.main{min-width:0}
+.content{max-width:960px;margin:0 auto;padding:0 24px 24px}
+
+/* ===== 頁首（§4.4：58px、捲動後才出髮線）===== */
+.pagehead{position:sticky;top:62px;z-index:30;height:58px;background:#fff;display:grid;grid-template-columns:1fr auto;align-items:center;border-bottom:1px solid transparent;margin:0 -24px;padding:0 24px}
+.pagehead.scrolled{border-bottom-color:var(--line)}
+.pagehead h1{grid-column:1;text-align:left;font-size:22px;font-weight:700;display:flex;align-items:center;gap:10px}
+.pagehead .l,.pagehead .r{display:none}
+
+/* ===== 卡片（定案：細線 #e5e5ea 1px、圓角 14px）===== */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-top:8px}
+.col{display:flex;flex-direction:column;gap:20px;min-width:0}
+.full-row{grid-column:1/-1}
+.card{position:relative;background:#fff;border:var(--cardw) solid var(--cardc);border-radius:var(--br);padding:14px 18px 18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.card>.hd{display:flex;align-items:center;gap:8px;min-height:48px}
+.card>.hd h2{position:relative;z-index:0;font-size:17px;font-weight:700;padding:0 6px;line-height:1.3}
+.card>.hd h2::before{content:"";position:absolute;z-index:-1;left:-2px;right:-4px;bottom:-1px;height:12px;background:var(--tag,var(--paint-main));opacity:.6;border-radius:8px 12px 7px 11px;transform:rotate(-.8deg)}
+.card.t-blue{--tag:var(--paint-now)}
+.card.t-coral{--tag:#ff8a7a}
+.card.t-mint{--tag:#9fdcb4}
+.card>.hd .sp{flex:1}
+.cnt{font-size:13px;color:var(--muted);font-weight:600;border:var(--bw) solid var(--bc);border-radius:10px 8px 11px 7px;padding:0 8px;background:#fff}
+
+/* ===== 欄位：輸入＝灰框(#6b6b70 1.5px)＋標籤在上；選擇列＝黑框＋藍底＋▾（可點＝深框，§4.7）===== */
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fld>label,.fld>.lb{font-size:14px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:6px}
+.fld>label .opt,.lb .opt{font-size:12px;color:var(--muted);font-weight:400}
+.inp{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:8px 12px;border:1.5px solid var(--muted);border-radius:10px;background:#fff;text-align:left;font-size:16px;position:relative}
+.inp::placeholder{color:var(--muted);opacity:.85;font-weight:400}
+.inp:focus,.inp:focus-visible{border-color:#2a2522;box-shadow:0 0 0 1px #2a2522;outline:none}
+textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
+.pick{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:8px 12px;border:var(--bw) solid var(--bc);border-radius:var(--br);background:var(--tint-sec);text-align:left;font-size:16px;font-weight:600;position:relative}
+.pick .v{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pick .v.ph{color:var(--muted);font-weight:400}
+.pick .v small{color:var(--muted);font-weight:400;margin-left:6px;font-size:13px}
+.pick .go{flex:none;width:28px;height:28px;border:var(--bw) solid var(--bc);border-radius:9px 7px 10px 7px;background:var(--paint-now);display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1}
+.hint{font-size:13px;color:var(--muted);line-height:1.4}
+.err{display:flex;gap:6px;align-items:flex-start;font-size:14px;font-weight:600;color:var(--dng-text);line-height:1.35}
+.err::before{content:"!";flex:none;width:18px;height:18px;border-radius:50%;border:var(--bw) solid var(--bc);background:var(--paint-dng);color:var(--dng-text);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.fld.bad .inp,.fld.bad .pick{background:var(--tint-dng)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.seg .b{width:100%}
+.dates{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.dates .show{font-size:14px;color:var(--muted);margin-left:2px}
+.future{font-size:12px;font-weight:600;border:var(--bw) solid var(--bc);border-radius:9px 7px 10px 7px;padding:0 6px;background:var(--tint-sec)}
+
+.amt{display:flex;align-items:stretch;gap:10px}
+.amt .curb{flex:none;min-width:84px;min-height:64px}
+.amt .num{flex:1;min-width:0;font-size:34px;font-weight:800;text-align:right;min-height:64px;padding:6px 14px}
+.amt .calcb{flex:none;align-self:center}
+.conv{border:var(--bw) solid var(--bc);border-radius:11px 8px 12px 9px;background:var(--tint-sec-lo);padding:10px 12px;font-size:14px;line-height:1.55;display:flex;flex-direction:column;gap:8px}
+.conv b{font-size:16px}
+.twd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.twd .inp{flex:1;min-width:120px;min-height:44px}
+.tagm{font-size:12px;font-weight:600;border:var(--bw) solid var(--bc);border-radius:9px 7px 10px 7px;padding:0 6px;background:var(--tint-main)}
+.tplrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}
+.tplrow .lbl{font-size:14px;font-weight:600}
+
+.tg{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;width:100%;padding:8px 12px;border:var(--bw) solid var(--bc);border-radius:var(--br);background:#fff;text-align:left}
+.tg .t{font-weight:600;flex:1}
+.sw{position:relative;width:54px;height:30px;border:var(--bw) solid var(--bc);border-radius:16px 14px 17px 13px;background:#fff;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;border:1.6px solid var(--bc);background:#fff;transition:left .15s}
+.sw span{position:absolute;inset:2px;border-radius:12px;background:var(--dis-block)}
+.tg[aria-pressed=true] .sw span{background:var(--paint-main)}
+.tg[aria-pressed=true] .sw::after{left:27px}
+.sub{border:1.5px solid var(--muted);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:12px}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.presets .b{min-width:56px;padding:4px 10px}
+.chk{display:flex;align-items:center;gap:10px;min-height:48px;width:100%;padding:6px 10px;border:var(--bw) solid var(--bc);border-radius:11px 9px 12px 8px;background:#fff;text-align:left}
+.chk i{flex:none;width:22px;height:22px;border:var(--bw) solid var(--bc);border-radius:7px 6px 8px 6px;background:#fff;position:relative}
+.chk[aria-pressed=true] i{background:var(--paint-main)}
+.chk[aria-pressed=true] i::after{content:"";position:absolute;left:6px;top:1px;width:6px;height:12px;border:solid var(--bc);border-width:0 2.4px 2.4px 0;transform:rotate(40deg)}
+.chk small{display:block;color:var(--muted);font-size:12px}
+
+/* 照片縮圖：框線在上層（::after），色塊在下層（::before） */
+.thumbs{display:flex;gap:12px;flex-wrap:wrap}
+.th{position:relative;z-index:0;width:72px;height:72px;border:var(--bw) solid transparent;border-radius:13px 10px 14px 9px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;background:#fff}
+.th::before{content:"";position:absolute;z-index:-1;inset:6px -4px -4px 6px;background:var(--paint-now);opacity:.5;border-radius:var(--blob)}
+.th::after{content:"";position:absolute;z-index:1;inset:calc(-1*var(--bw));border:var(--bw) solid var(--bc);border-radius:inherit;pointer-events:none}
+.th.add{flex-direction:column;gap:2px;font-size:12px}
+.th.add::before{background:var(--paint-main)}
+.th.add b{font-size:24px;line-height:1}
+
+.src dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.src dt{color:var(--muted)}.src dd{font-weight:600;overflow-wrap:anywhere}
+.sumerr{background:var(--tint-dng)}
+
+/* ===== 存檔列 ===== */
+.savebar{position:sticky;bottom:0;z-index:25;display:flex;justify-content:flex-end;align-items:center;gap:14px;padding:14px 0 16px;margin-top:20px;background:#fff;border-top:1px solid var(--line)}
+.savebar .b.xl{min-width:180px}
+
+/* ===== 對話框（電腦置中 480–560／手機底部抽屜）===== */
+.ov{position:fixed;inset:0;background:rgba(28,28,30,.4);z-index:100;display:flex;align-items:center;justify-content:center;padding:24px}
+.dlg{position:relative;background:#fff;border:var(--bw) solid var(--bc);border-radius:var(--br);width:min(520px,100%);min-width:min(480px,100%);max-height:min(720px,calc(100vh - 48px));display:flex;flex-direction:column}
+.dlg.sm{width:min(480px,100%)}
+.dlg.lg{width:min(560px,100%)}
+.dlg:focus{outline:none}
+.dlg>.dh{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:8px;padding:12px 14px 8px;border-bottom:1px solid var(--line)}
+.dlg>.dh h3{text-align:center;font-size:18px;font-weight:700;display:flex;gap:6px;justify-content:center;align-items:center}
+.dlg .dsearch{padding:12px 16px 4px}
+.coin-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:15px;line-height:1.6}
+.coin-list li{position:relative;padding-left:22px;overflow-wrap:anywhere}
+.coin-list li::before{content:"";position:absolute;left:0;top:.35em;width:13px;height:13px;background:url(coin.png) center/contain no-repeat}
+.coin-list.sym li::before{background:none;content:"•";width:auto;height:auto;top:0;left:4px;font-weight:700}
+.dlg .db{overflow-y:auto;padding:12px 16px 16px;display:flex;flex-direction:column;gap:10px}
+.dlg .df{display:flex;gap:12px;justify-content:flex-end;padding:12px 16px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.dlg .df .b{flex:1;min-width:120px}
+.dlg .df.right .b{flex:none}
+.dgr{border-top:1px solid var(--line);padding:12px 16px 0;display:flex;flex-direction:column;gap:8px}
+.dgr .lbl{font-size:12px;font-weight:700;color:var(--dng-text)}
+.dgr .row{display:flex;gap:12px}
+.dgr .row .b{flex:1}
+.gh{font-size:13px;font-weight:700;color:var(--muted);padding:6px 2px 0;display:flex;align-items:center;gap:6px;text-align:left;min-height:44px}
+.item{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 12px;border:var(--bw) solid var(--bc);border-radius:12px 9px 13px 10px;text-align:left;font-weight:600}
+.item{background:var(--tint-sec-lo)}
+.item:hover{background:var(--tint-main-lo)}
+.item.sel{background:var(--tint-main)}
+.item .ic{flex:none;width:34px;text-align:center;font-size:22px}
+.item .t{flex:1;min-width:0}
+.item .t small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.item .ck{font-weight:800;color:var(--inc)}
+.cur-row{display:flex;gap:8px;align-items:stretch}
+.cur-row .item{flex:1}
+.majors{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.empty{text-align:center;color:var(--muted);padding:18px 0}
+.ico-grid{display:flex;gap:8px;flex-wrap:wrap}
+.ico-grid .b{width:48px;padding:0;font-size:20px}
+
+.calc-ex{border:var(--bw) solid var(--bc);border-radius:var(--br);padding:8px 14px;text-align:right;font-size:34px;font-weight:800;min-height:64px;overflow-wrap:anywhere}
+.calc-res{text-align:right;min-height:22px;font-size:15px;color:var(--muted)}
+.calc-res.e{color:var(--dng-text);font-weight:600}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.keys .b{min-height:54px;font-size:20px;width:100%}
+.keys .b.op{--c:var(--paint-now)}
+.keys .cl{grid-column:1/-1;min-height:44px;font-size:16px}
+
+.crop{height:200px;border:var(--bw) solid var(--bc);border-radius:var(--br);background:var(--dis-block);position:relative}
+.crop i{position:absolute;left:18%;top:16%;width:62%;height:64%;border:2px dashed var(--bc)}
+.view-img{height:240px;border:var(--bw) solid var(--bc);border-radius:var(--br);background:var(--tint-sec);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted)}
+
+/* toast（框線在上層）*/
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:300;display:flex;align-items:center;gap:12px;background:#fff;border:var(--bw) solid transparent;border-radius:var(--br);padding:6px 8px 6px 20px;font-weight:700;min-height:48px;max-width:calc(100vw - 32px)}
+.toast::before{content:"";position:absolute;z-index:-1;inset:4px -4px -4px 5px;background:var(--paint-main);opacity:.5;border-radius:var(--blob)}
+.toast::after{content:"";position:absolute;z-index:1;inset:calc(-1*var(--bw));border:var(--bw) solid var(--bc);border-radius:inherit;pointer-events:none}
+.toast .b{z-index:2}
+
+/* loading：§5 同一顆 coin.png，兩層（暗線層＋灰填色層偏右下 5,4），換頁自轉 2s */
+.ld{position:fixed;inset:0;z-index:250;background:rgba(255,255,255,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;--coin:72px}
+@media (min-width:1024px){.ld{top:62px;left:200px}}
+.ld-txt{margin-top:26px;font-size:15px;color:var(--muted)}
+.ld-persp{perspective:500px;width:var(--coin);height:var(--coin)}
+.ld-spin{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:ld-cspin 2s cubic-bezier(.45,.05,.55,.95) infinite}
+.ld-cw{position:absolute;inset:0}
+.ld-fillw{position:absolute;inset:0;transform:translate(5px,4px)}
+.ld-fillw img,.ld-line{position:absolute;inset:0;width:var(--coin);height:var(--coin);display:block}
+.ld-fillw img{filter:url(#ld-fill)}
+.ld-line{filter:url(#ld-lines)}
+.ld-shadow{width:var(--coin);height:10px;margin-top:14px;border-radius:50%;background:rgba(28,28,30,.18);animation:ld-csh 2s ease-in-out infinite}
+@keyframes ld-cspin{to{transform:rotateY(360deg)}}
+@keyframes ld-csh{0%,50%,100%{transform:scaleX(1)}25%,75%{transform:scaleX(.2)}}
+@media (prefers-reduced-motion:reduce){.ld-spin,.ld-shadow{animation:none!important}}
+
+
+/* ===== 電腦 ≥1024：緊湊（owner：不要把手機直列拉長）===== */
+.two{display:contents}
+.bgrid{display:flex;flex-direction:column;gap:8px}
+@media (min-width:1024px){
+  .side{height:calc(100vh - 62px)}
+  .pagehead{height:52px}
+  .grid{gap:14px;margin-top:2px}
+  .col{gap:14px}
+  .card{padding:6px 14px 12px;gap:10px}
+  .card>.hd{min-height:44px}
+  .card>.hd h2{font-size:16px}
+  .card>.hd .b.ib{width:44px;height:44px}
+  .fld{gap:4px}
+  .fld>label,.fld>.lb{font-size:13px}
+  .fld.rowh{flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap}
+  .fld.rowh>.lb{min-width:52px}
+  .fld.rowh>.seg{flex:1}
+  .seg{gap:8px}
+  .b{min-height:40px}
+  .b.xl{min-height:48px}
+  .b.chip{padding:4px 12px}
+  .inp,.pick,.tg,.chk{min-height:40px;padding-top:4px;padding-bottom:4px}
+  .amt .curb,.amt .num{min-height:52px}
+  .amt .num{font-size:30px}
+  .tplrow{padding-top:8px;gap:8px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .two .n1{grid-column:auto}
+  textarea.inp{min-height:64px}
+  .bgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .chk small{font-size:11px}
+  .sub{padding:10px;gap:10px}
+  .thumbs{gap:10px}
+  .th{width:60px;height:60px}
+  .savebar{padding:10px 0 12px;margin-top:12px}
+  .conv{padding:8px 10px}
+  .content{padding-bottom:12px}
+}
+
+/* ===== 第 4 輪：卡片只留 2 張（①類型＋金額 ②清單）；其餘是頁面分區 ===== */
+.card.key{border:0;background:transparent;padding:2px 0 0;gap:6px;border-radius:0}
+.card.list{padding:0;gap:0}
+.card.key .rw,.card.list .rw{display:block}
+.amtlbl.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.amtlbl{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.amt2{display:flex;align-items:center;gap:10px;padding:4px 0}
+.amt2 .curb{flex:none;min-width:72px;min-height:48px;font-size:16px}
+.amt2 input{flex:1;min-width:0;border:0;outline:0;font-size:44px;font-weight:800;text-align:center;background:transparent;font-family:inherit;cursor:pointer;padding:0;line-height:1.2}
+.amt2 input::placeholder{color:var(--muted);opacity:.7}
+.amt2 input:focus-visible{outline:2px solid #1c1c1e;outline-offset:2px;border-radius:8px}
+.row{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 14px;border-bottom:1px solid var(--line);text-align:left;background:transparent;color:inherit;text-decoration:none}
+.card.list .rw:last-child>.row{border-bottom:0}
+.row .k{flex:none;width:48px;font-weight:700;font-size:14px}
+.row .v{flex:1;min-width:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.row .v.ph{color:var(--muted);font-weight:400}
+.row .v small{color:var(--muted);font-weight:400;margin-left:6px;font-size:12px}
+.row .chev{flex:none;font-weight:800;font-size:18px}
+.row .rin{flex:1;min-width:0;min-height:36px;border:1.5px solid var(--muted);border-radius:10px;padding:0 10px;background:#fff;font-size:15px}
+.row .rin:focus{border-color:#2a2522;box-shadow:0 0 0 1px #2a2522;outline:none}
+.row.dr{padding-right:10px}
+.dchips{flex:1;display:flex;gap:6px;justify-content:flex-end;align-items:center}
+.dchips .b{min-height:44px;padding:4px 8px;flex:none}
+.dchips{gap:4px}
+.rw.bad{background:var(--tint-dng)}
+.rowerr{padding:0 14px 8px}
+.rowhint{padding:6px 14px;border-bottom:1px solid var(--line)}
+.chiprow-unused{display:flex;gap:8px;overflow-x:auto;padding:2px 14px 8px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.chiprow::-webkit-scrollbar{display:none}
+.chiprow .b{flex:none;min-height:44px}
+.conv{border:0;background:var(--tint-sec-lo);border-radius:12px}
+.sub{border:0;background:var(--tint-sec-lo);border-radius:12px}
+.errbar{background:var(--tint-dng);border-radius:12px;padding:8px 12px}
+.more{gap:0;padding:0 18px}
+.more.open{padding-bottom:10px}
+.more-toggle{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:0;text-align:left}
+.more-toggle .sum{flex:1;min-width:0;color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
+.more-body{display:none}
+.more.open .more-body{display:block}
+.sec{padding:6px 0 10px;display:flex;flex-direction:column;gap:6px}
+.sec+.sec{border-top:1px solid var(--line)}
+.sec .sh{display:flex;align-items:center;gap:8px;min-height:44px}
+.sec .sh .sp{flex:1}
+.sec h3{position:relative;z-index:0;font-size:15px;font-weight:700;padding:0 4px}
+.sec h3::before{content:"";position:absolute;z-index:-1;left:-2px;right:-3px;bottom:-1px;height:10px;background:var(--paint-sec);opacity:.7;border-radius:8px 12px 7px 11px}
+.tplrow2{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.src{padding:6px 0}.src .sh0{font-size:15px;margin-bottom:6px}
+@media (min-width:1024px){
+  .more{padding:14px 18px 18px;gap:14px}
+  .more-toggle{min-height:48px;pointer-events:none;cursor:default}
+  .more-toggle .sum,.more-toggle>span[aria-hidden]{display:none}
+  .more-body{display:block}
+  .row{min-height:44px}
+  .chiprow{padding-bottom:6px;flex-wrap:wrap;overflow:visible}
+  .chiprow .b,.dchips .b{min-height:40px}
+  .amt2 input{font-size:40px}
+  .sec .sh{min-height:40px}
+}
+
+/* ===== 第 4 輪 · 簡潔俐落＋童趣小巧思（A＝簡潔細線；B＝手繪黑框，保留對照）===== */
+.card{border-radius:var(--cardr)}
+.card .row{border-bottom-color:var(--line)}
+/* 一般按鈕＝安靜的細線（童趣只留在：類型切換、存檔鈕、載入硬幣、分區標題螢光筆、分類圖示底、存檔 toast 彈跳） */
+.b:not(.pri):not(.dng):not(.play){--bw:1px;--bc:var(--dis-line);border-radius:10px;font-weight:600}
+.b:not(.pri):not(.dng):not(.play)::before{display:none}
+.b.chip:not(.play){border-radius:999px;font-weight:500}
+.b.chip.on:not(.play){--bc:#2a2522;background:var(--tint-main);font-weight:700}
+.b.chip.on:not(.play)::before{display:none}
+.b.ib{border-radius:12px;--bc:transparent}
+.b.ib svg{stroke:#2a2522}
+.b.ib.back{--bc:var(--dis-line)}
+.b:disabled{--bc:var(--dis-line);background:var(--dis-block)}
+.tg,.chk,.item,.cnt{border:1px solid var(--dis-line);border-radius:12px}
+.item{background:#fff}
+.item.sel{background:var(--tint-main)}
+.sw{border:1px solid var(--dis-line);border-radius:16px}
+.chk i{border:1px solid var(--dis-line);border-radius:6px}
+.dlg{border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px rgba(28,28,30,.18)}
+.th{--bw:1px;border:1px dashed var(--dis-line);border-radius:12px;background:#fff}
+.th::before,.th::after{display:none}
+.th.add{border-color:#2a2522;background:var(--tint-main)}
+.calc-ex,.view-img,.crop{border:1px solid var(--line);border-radius:12px}
+.conv,.future,.tagm{border-width:0}
+.err::before{border:1px solid var(--dng-text)}
+.toast::after{border-width:1px}
+.badge{border-width:1px}
+.pagehead.scrolled{border-bottom-color:var(--line)}
+/* 童趣小巧思 */
+.play{--bw:1.8px}
+.item .ic{background:var(--tint-main-lo);border-radius:var(--blob);width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.toast{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.toast .coin{display:inline-block;width:22px;height:22px;margin-right:2px;background:url(coin.png) center/contain no-repeat;animation:coinspin .8s ease-out}
+@keyframes pop{0%{transform:translateX(-50%) scale(.6);opacity:0}100%{transform:translateX(-50%) scale(1);opacity:1}}
+@keyframes coinspin{to{transform:rotateY(720deg)}}
+.empty .dd{display:block;font-size:22px;margin-bottom:4px;color:var(--paint-main);-webkit-text-stroke:1px #2a2522}
+@media (prefers-reduced-motion:reduce){.toast,.toast .coin{animation:none}}
+
+.coinb{flex:none;width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:transform .12s}
+.coinb:active:not(:disabled){transform:translate(2px,2px)}
+.coinb:disabled{opacity:.45;cursor:not-allowed}
+.coinb:focus-visible{outline:2px solid #1c1c1e;outline-offset:2px}
+.calcb{flex:none;width:48px;height:48px;min-height:48px!important;padding:0!important;display:flex;align-items:center;justify-content:center}
+
+/* 第 6 輪：分類／回饋規則＝橢圓 pill（同一元件），選到＝⑤色塊＋黑框；A、B 外框模式下 chip 都照規範 §4.1 */
+.b.chip:not(.play){--bw:1.6px;--bc:#2a2522;border-radius:19px 15px 20px 14px / 15px 20px 14px 19px}
+.b.chip.on:not(.play){background:transparent;font-weight:700}
+.b.chip.on:not(.play)::before{display:block}
+.b.chip:not(.on):not(.play){--bc:#6b6b70}
+.pills{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;padding:4px 18px 8px 2px;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+.pills.drag{cursor:grabbing;scroll-snap-type:none}
+.pills::-webkit-scrollbar{display:none}
+.pills.wrap{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;cursor:auto;touch-action:auto;padding:4px 4px 6px}
+.b.pill{flex:none;min-height:46px;padding:4px 16px 4px 10px;gap:6px;scroll-snap-align:start;font-size:15px}
+.pills.wrap .b.pill{padding:4px 16px}
+.b.pill .cic{display:block;width:26px;height:26px;flex:none;pointer-events:none}
+.b.pill.addpill{padding:4px 14px;font-weight:500}
+.catwrap{padding:8px 0 0}.catwrap .k{display:block;padding:0 14px 2px;font-weight:700;font-size:14px}.catwrap .pills{padding-left:14px}
+#catrw{border-bottom:1px solid var(--line)}
+.dchips .b.chip.on{background:transparent}
+
+/* 計算機：整個畫面一屏放得下（顯示＋鍵盤＋完成），不捲動；鍵高隨視窗高縮放 */
+.dlg.calc{max-height:none;overflow:visible}
+.dlg.calc .db{overflow:visible;padding:8px 16px 4px;gap:6px}
+.dlg.calc .dh{padding:6px 14px 4px}
+.dlg.calc .calc-ex{min-height:clamp(40px,7.5vh,56px);font-size:clamp(26px,4.6vh,34px);padding:4px 14px}
+.dlg.calc .calc-res{min-height:18px;font-size:14px}
+.dlg.calc .keys{gap:clamp(5px,1vh,10px)}
+.dlg.calc .keys .b{min-height:clamp(40px,6.6vh,54px);font-size:clamp(18px,2.8vh,20px)}
+.dlg.calc .keys .cl{min-height:clamp(38px,5.4vh,44px)}
+.dlg.calc .df{padding:6px 16px 10px}
+.dlg.calc .df .b{min-height:clamp(44px,6vh,52px)}
+.ttl{display:block;height:42px;width:auto}
+@media (max-width:1023px){.ttl{height:32px}}
+
+/* 第 7 輪：pill／chip 一律橢圓（不受卡片樣式影響）；桌面分類換行全部顯示；手機邊緣淡出＋小箭頭 */
+.b.chip,.b.pill,.b.chip.play{border-radius:999px!important}
+.catwrap{position:relative}
+.catwrap::after{content:"›";position:absolute;right:6px;bottom:22px;font-size:26px;font-weight:800;line-height:1;color:#2a2522;pointer-events:none;opacity:.75}
+.catwrap[data-end="1"]::after{display:none}
+.catwrap[data-end="1"] .pills{-webkit-mask-image:none;mask-image:none}
+@media (min-width:1024px){
+  .pills:not(.wrap){flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;cursor:auto;padding-right:14px;row-gap:8px}
+  .catwrap::after{display:none}
+}
+
+/* 第 8 輪：①日期鈕沿用第 6 輪上傳版（圓角 10px、1px 框）；②分類／回饋規則 pill 視覺高 36px、點擊區仍 44px */
+.dchips .b.chip{border-radius:10px!important;--bw:1px;font-weight:600}
+.dchips .b.chip.on{font-weight:700}
+.b.pill{min-height:44px;padding:2px 14px 2px 8px;font-size:14px;gap:5px}
+.b.pill .cic{width:20px;height:20px}
+.b.pill::after{inset:calc(4.6px - var(--bw)) calc(-1*var(--bw))}
+.b.chip.pill.on::before{--it:8px;--ir:-3px;--ib:-1px;--il:4px}
+.pills{padding:0 18px 0 2px}
+.pills.wrap{padding:0 4px}
+.pills.wrap .b.pill{padding:2px 14px}
+.b.pill.addpill{padding:2px 14px}
+.catwrap{padding:4px 0 0}
+.catwrap::after{bottom:8px}
+@media (min-width:1024px){
+  .pills:not(.wrap),.pills.wrap{row-gap:0}
+  .pills .b.pill{margin-block:-2px}
+  .pills{padding-top:2px;padding-bottom:2px}
+}
+
+/* 第 8 輪版面：分類標題在左、pill 在右同一行；從範本帶入在存檔列；加碼回饋在備註下 */
+.catwrap{display:flex;align-items:center;padding:6px 0 6px 14px}
+.catwrap .k{flex:none;width:48px;padding:0;font-size:14px;font-weight:700}
+.catwrap .pills{flex:1;min-width:0;padding-left:2px}
+.catwrap::after{top:50%;bottom:auto;transform:translateY(-50%)}
+@media (min-width:1024px){.catwrap{align-items:flex-start}.catwrap .k{padding-top:11px}}
+.savebar .tplb{min-width:150px;font-weight:600}
+@media (max-width:1023px){.savebar .tplb{flex:1;min-width:0;font-size:15px;padding:6px 8px}.savebar .b.pri{flex:1.5}}
+/* 第 12 輪：只有說明 ⓘ 與計算機維持純圖示（無框無底）；關閉 ×、上一層、待確認 退回第 9 輪有框樣式 */
+.b.ib[data-act=info],.b.calcb{background:none;box-shadow:none;border:0;min-width:44px}
+.b.ib[data-act=info]::before,.b.ib[data-act=info]::after,.b.calcb::before,.b.calcb::after{display:none}
+.b.ib[data-act=info]:active,.b.calcb:active{transform:none}
+.b.ib[data-act=info]:focus-visible,.b.calcb:focus-visible{outline:2px solid #1c1c1e;outline-offset:-4px;border-radius:50%}
+.b.calcb{min-width:48px;min-height:48px}
+/* ===== 手機 <1024 ===== */
+@media (max-width:1023px){
+  .dlg,.dlg.sm,.dlg.lg{min-width:0}
+  .banner,.side{display:none}
+  .shell{display:block}
+  .content{padding:0 16px 120px}
+  .pagehead{top:0;margin:0 -16px;padding:0 16px;grid-template-columns:84px 1fr 84px}
+  .pagehead h1{grid-column:2;text-align:center;font-size:17px;font-weight:500;justify-content:center}
+  .pagehead .l{display:inline-flex;grid-column:1}
+  .pagehead .r{display:inline-flex;grid-column:3;justify-self:end}
+  .pagehead .only-d{display:none}
+  .grid{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+  .col{gap:10px}
+  .content{padding-bottom:96px}
+  .savebar{position:fixed;left:0;right:0;bottom:0;margin:0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);z-index:60}
+  .savebar .b.xl{flex:1;min-width:0}
+  .savebar .only-d{display:none}
+  .ov{align-items:flex-end;padding:0}
+  .dlg{width:100%!important;max-width:none;border-radius:20px 20px 0 0;border-bottom:0;max-height:82vh}
+  .dlg::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--dis-line);margin:8px auto 0}
+  .toast{bottom:auto;top:64px}
+  .amt .num{font-size:30px}
+}
+
+/* 894：選帳戶抽屜——手機只蓋 1/3 螢幕（844 高＝281px），無搜尋，小橢圓 chip 依銀行分組，內容多時只在抽屜內捲動 */
+.dlg.accsheet .db{gap:2px;padding:4px 16px 12px}
+.accgrp .gh{min-height:32px;padding:6px 2px 2px}
+.accchips{display:flex;flex-wrap:wrap;gap:8px}
+.b.chip.accchip{min-height:36px;padding:4px 12px;font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.accchip .ai{font-size:15px;line-height:1}.accchip small{font-size:11px;color:var(--muted)}
+@media (max-width:1023px){.dlg.accsheet{height:33.333vh;max-height:33.333vh}}
+</style>
+
+<style>
+/* 898 帳戶頁專用（只用 記一筆 prototype 的 token 與元件，沒有新色） */
+.pagehead .r .b.ib{width:44px;height:44px}
+.crumb{display:none;font-size:13px;color:var(--muted);margin:2px 0 2px}
+.crumb a{color:var(--muted);text-decoration:none;font-weight:600}.crumb b{color:var(--text)}
+@media (min-width:1024px){.crumb{display:block}.mnav{display:none!important}.only-m{display:none!important}}
+@media (max-width:1023px){.only-d{display:none!important}}
+.mnav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 6px calc(8px + env(safe-area-inset-bottom))}
+.mnav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--text);text-decoration:none;min-height:48px}
+.mnav a i{font-style:normal;width:48px;height:30px;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;z-index:0;border:1.6px solid var(--bc);border-radius:15px 11px 16px 10px / 11px 16px 10px 15px}
+.mnav a.on{font-weight:700}.mnav a.on i{background:var(--tint-sec)}.mnav a.plus i{background:var(--tint-main);font-weight:800}
+.pg{display:none}.pg.show{display:block}
+.idx{padding:24px;max-width:720px;margin:auto}.idx a{display:block;padding:10px 0;border-bottom:1px solid var(--line);color:var(--text)}
+.big{font-size:34px;font-weight:800;letter-spacing:-.5px}
+.card.hero{align-items:flex-start;gap:4px;padding:16px 18px}
+.card.hero .row{padding:0;border:0;min-height:0}
+.rw .row.sb{align-items:center;padding-top:10px;padding-bottom:10px;min-height:56px}
+.row .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;font-weight:600}
+.row .t small{font-size:12px;color:var(--muted);font-weight:400;line-height:1.35}
+.row .a{flex:none;font-weight:700}
+.neg{color:var(--exp)!important}.pos{color:var(--inc)}
+.ico{flex:none;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:18px;border:1.6px solid var(--bc);border-radius:11px 9px 12px 8px;background:var(--tint-sec-lo)}
+.hd .tot{margin-left:auto;font-size:14px;font-weight:700}.hd .tot{padding-right:10px}.b.pri.full{--it:3px;--ir:3px;--ib:3px;--il:3px}.b.pri.full::before{transform:none;border-radius:inherit}.hd .tot small{font-weight:400;color:var(--muted);margin-right:6px}
+.cnote{font-size:13px;color:var(--muted);padding:0 2px}
+.cardface{height:150px;border:var(--bw) solid var(--bc);border-radius:var(--br);background:linear-gradient(135deg,#f3cf5c,#e8a94a);position:relative;padding:14px 16px;color:#2a2522;font-weight:700}
+.cardface .chip2{width:34px;height:26px;border:var(--bw) solid var(--bc);border-radius:6px;background:rgba(255,255,255,.55);display:block;margin-bottom:34px}
+.cardface .tagm{position:absolute;right:12px;top:12px;font-size:12px;border:var(--bw) solid var(--bc);border-radius:10px 8px 11px 7px;background:#fff;padding:0 8px}
+.cardface .nm{font-size:18px}
+.stamp{display:inline-block;font-size:13px;font-weight:700;border:var(--bw) solid var(--bc);border-radius:10px 8px 11px 7px;padding:0 10px;background:var(--tint-main)}
+.act{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:10px 14px;border:var(--bw) solid var(--bc);border-radius:var(--br);background:var(--tint-sec);text-align:left;text-decoration:none;color:var(--text);font-weight:700;position:relative}
+.act small{display:block;font-weight:400;font-size:13px;color:var(--muted);line-height:1.35}
+.act .go{margin-left:auto;flex:none;width:28px;height:28px;border:var(--bw) solid var(--bc);border-radius:9px 7px 10px 7px;background:var(--paint-now);display:flex;align-items:center;justify-content:center;font-size:12px}
+.act.dngc{background:var(--tint-dng);color:var(--dng-text)}.act.dngc small{color:var(--dng-text)}
+.sl{font-size:14px;font-weight:700;margin:6px 2px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .b.chip{min-height:40px;padding:4px 14px;font-size:15px}
+.mini{display:flex;gap:8px;flex-wrap:wrap}.mini .b{min-height:40px;font-size:14px;padding:4px 14px}
+.inl{display:flex;align-items:center;gap:8px}.inl .inp{flex:1}.inl span{font-weight:700}
+.rulehd{display:flex;align-items:center;gap:8px;font-weight:700}.rulehd .stamp{margin-left:auto;background:var(--tint-sec)}
+.stat{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:14px}.stat span:nth-child(even){text-align:right;font-weight:700}
+.empty{font-size:14px;color:var(--muted);text-align:center;padding:10px 0}
+.sp-b{display:flex;gap:10px}.sp-b .b{flex:1}
+.pagehead h1 .ttl-ph{font-size:20px}
+@media (max-width:1023px){.pagehead h1 .ttl-ph{font-size:17px;font-weight:700}}
+.act.dngc .go{background:var(--paint-dng)}
+</style>
+</head><body><header class="banner only-d"><img src="brand-wordmark.svg" alt="日記斗金"><a class="b ib bell" href="#" aria-label="待確認 1 筆"><svg viewBox="0 0 48 48"><path d="M24 7c-7 0-11 5-11 12 0 9-4 11-5 14h32c-1-3-5-5-5-14 0-7-4-12-11-12z"/><path d="M19 38c1 3 3 4 5 4s4-1 5-4"/></svg><span class="badge">1</span></a></header><div class="shell"><nav class="side only-d" aria-label="主選單"><a class="b pri full" href="#">＋ 記一筆</a><a class="nav" href="#">證券</a><a class="nav" href="#" style="background:var(--tint-sec);font-weight:700">帳戶</a><a class="nav" href="#">記錄</a><a class="nav" href="#">更多</a></nav><main class="main"><section class="pg" id="p00"><div class="idx"><h1>帳戶頁風格統一 prototype（898）</h1><p class="hint">網址 #01 … #17；390 寬看手機，≥1024 看電腦。</p><a href="#01">01　帳戶總覽</a><a href="#03">03　卡片頁</a><a href="#04">04　帳戶記錄（銀行/現金）</a><a href="#05">05　編輯帳戶</a><a href="#06">06　信用卡設定</a><a href="#07">07　回饋規則列表</a><a href="#08">08　回饋規則編輯</a><a href="#09">09　銀行列表</a><a href="#10">10　銀行設定</a><a href="#11">11　新增帳戶</a><a href="#12">12　記繳卡費</a><a href="#13">13　歷史帳單</a><a href="#16">16　帳單期別</a><a href="#17">17　總資產報表</a></div></section><section class="pg" id="p01" data-title="帳戶總覽"><div class="content"><div class="pagehead" data-chg="頁首"><span class="l-w" style="display:contents"><span class="l"></span></span><h1><span class="ttl-ph">帳戶</span></h1><span class="r"><a class="b ib bell" href="#" aria-label="待確認 1 筆"><svg viewBox="0 0 48 48"><path d="M24 7c-7 0-11 5-11 12 0 9-4 11-5 14h32c-1-3-5-5-5-14 0-7-4-12-11-12z"/><path d="M19 38c1 3 3 4 5 4s4-1 5-4"/></svg><span class="badge">1</span></a></span></div><div class="card hero" data-chg="總資產卡"><a class="row" href="#"><div class="t"><small>總資產（存款和現金 − 卡費）</small><span class="big">$143,380</span></div><span class="chev">›</span></a></div><section class="card t-blue list" data-chg="卡片"><div class="hd"><h2>永豐</h2><span class="tot"><small>存款 − 要繳卡費</small>合計 $95,580 ▾</span></div><div class="rw"><a class="row sb" href="#"><span class="ico">🏦</span><span class="t">永豐<small>活存 餘額</small></span><span class="a">$111,880</span><span class="chev">›</span></a></div><div class="rw"><a class="row sb" href="#"><span class="ico">💳</span><span class="t">永豐信用卡<small>本期要繳</small></span><span class="a neg">$16,300</span><span class="chev">›</span></a></div></section><section class="card  list" data-chg="卡片"><div class="hd"><h2>台新</h2><span class="tot"><small>存款 − 要繳卡費</small>合計 $32,100 ▾</span></div><div class="rw"><a class="row sb" href="#"><span class="ico">🏦</span><span class="t">台新<small>活存 餘額</small></span><span class="a">$41,500</span><span class="chev">›</span></a></div><div class="rw"><a class="row sb" href="#"><span class="ico">💳</span><span class="t">台新信用卡<small>本期要繳</small></span><span class="a neg">$9,400</span><span class="chev">›</span></a></div></section><section class="card t-coral list" data-chg="卡片"><div class="hd"><h2>富邦</h2><span class="tot neg"><small>存款 − 要繳卡費</small>還要繳 $4,100 ▾</span></div><div class="rw"><a class="row sb" href="#"><span class="ico">🏦</span><span class="t">富邦<small>活存 餘額</small></span><span class="a">$0</span><span class="chev">›</span></a></div><div class="rw"><a class="row sb" href="#"><span class="ico">💳</span><span class="t">富邦信用卡<small>本期要繳</small></span><span class="a neg">$4,100</span><span class="chev">›</span></a></div></section><section class="card t-mint list" data-chg="卡片"><div class="hd"><h2>台灣銀行</h2><span class="tot"><small>存款合計</small>合計 $0 ▾</span></div><div class="rw"><a class="row sb" href="#"><span class="ico">🏦</span><span class="t">台灣銀行<small>活存 餘額</small></span><span class="a">$0</span><span class="chev">›</span></a></div></section><section class="card t-blue list" data-chg="卡片"><div class="hd"><h2>聯邦</h2><span class="tot"><small>存款 − 要繳卡費</small>合計 $0 ▾</span></div><div class="rw"><a class="row sb" href="#"><span class="ico">🏦</span><span class="t">聯邦<small>活存 餘額</small></span><span class="a">$0</span><span class="chev">›</span></a></div><div class="rw"><a class="row sb" href="#"><span class="ico">💳</span><span class="t">聯邦信用卡<small>本期要繳</small></span><span class="a neg">$0</span><span class="chev">›</span></a></div></section><!-- 設計備註：合計＝存款 − 要繳卡費；點數不算在總資產裡。其餘銀行（LineBank、國泰世華…）同上樣式往下排。 --><button class="b pri xl full" type="button" data-chg="新增鈕">＋ 新增帳戶/信用卡</button><section class="card  list" data-chg="卡片"><a class="row" href="#"><span class="t">已封存帳戶<small>2 個，點開看</small></span><span class="chev">▾</span></a></section></div><nav class="mnav" data-chg="底部分頁"><a href="#" class=""><i>📈</i>證券</a><a href="#" class="on"><i>👛</i>帳戶</a><a href="#" class=" plus"><i>＋</i>記一筆</a><a href="#" class=""><i>🧾</i>記錄</a><a href="#" class=""><i>⋯</i>更多</a></nav></section><section class="pg" id="p03" data-title="卡片頁"><div class="content"><div class="pagehead" data-chg="頁首"><span class="l-w" style="display:contents"><a class="b ib back l only-m" href="#" aria-label="返回True"><svg viewBox="0 0 48 48"><path d="M29 10 15 24l14 14"/></svg></a></span><h1><span class="ttl-ph">卡片</span></h1><span class="r"><a class="b ib" href="#" aria-label="卡片設定"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="6"/><path d="M24 8v5M24 35v5M8 24h5M35 24h5M13 13l3.5 3.5M31.5 31.5 35 35M35 13l-3.5 3.5M16.5 31.5 13 35"/></svg></a></span></div><div class="crumb only-d"><a href="#">帳戶</a> › <b>卡片</b></div><div class="cardface" data-chg="卡面"><span class="chip2"></span><span class="tagm">示意</span><span class="nm">永豐 信用卡</span></div><div style="text-align:center;font-weight:700;margin:6px 0 2px">永豐信用卡</div><section class="card  list" data-chg="卡片"><div class="rw"><a class="row sb" href="#"><span class="t">本期要繳<small>含已逾期 $960</small></span><span class="a neg">$16,300</span></a></div><div class="rw"><a class="row sb" href="#"><span class="t">下期累積<small>結帳日後已記的消費</small></span><span class="a">$0</span></a></div><div class="rw"><a class="row sb" href="#"><span class="t">扣繳日<small>下次實際扣繳 2026/12/28</small></span><span class="a">每月 25 日</span></a></div><div class="rw"><a class="row sb" href="#"><span class="t">扣款銀行</span><span class="a">永豐</span></a></div><div class="rw"><a class="row sb" href="#"><span class="t">回饋規則</span><span class="a">基本：預設基本回饋 0%</span><span class="chev">›</span></a></div></section><section class="card t-blue list" data-chg="卡片"><div class="hd"><h2>帳單期別</h2></div><div class="rw"><a class="row sb" href="#"><span class="t">2026/12/11 — 2027/1/8<small>下期（未結帳）</small></span><span class="a">$0</span><span class="chev">›</span></a></div><div class="rw"><a class="row sb" href="#"><span class="t">2026/11/11 — 2026/12/10<small>本期・扣繳 2026/12/28</small></span><span class="a neg">$15,340</span><span class="chev">›</span></a></div><div class="rw"><a class="row sb" href="#"><span class="t">2026/10/11 — 2026/11/10<small>未繳・扣繳 2026/11/25</small></span><span class="a neg">$960</span><span class="chev">›</span></a></div><div class="rw"><a class="row sb" href="#"><span class="t">更早的帳單</span><span class="chev">›</span></a></div></section><a class="act " href="#" data-chg="動作鈕"><span>調整餘額<small>App 的數字跟實際不一樣時，補一筆差額（不算收入或支出）</small></span><span class="go">›</span></a><a class="act " href="#" data-chg="動作鈕"><span>卡片設定<small>卡名、結帳日、扣繳日、期初金額、回饋、封存</small></span><span class="go">›</span></a></div><nav class="mnav" data-chg="底部分頁"><a href="#" class=""><i>📈</i>證券</a><a href="#" class="on"><i>👛</i>帳戶</a><a href="#" class=" plus"><i>＋</i>記一筆</a><a href="#" class=""><i>🧾</i>記錄</a><a href="#" class=""><i>⋯</i>更多</a></nav></section><section class="pg" id="p04" data-title="帳戶記錄（銀行/現金）"><div class="content"><div class="pagehead" data-chg="頁首"><span class="l-w" style="display:contents"><a class="b ib back l only-m" href="#" aria-label="返回True"><svg viewBox="0 0 48 48"><path d="M29 10 15 24l14 14"/></svg></a></span><h1><span class="ttl-ph">永豐</span></h1><span class="r"><a class="b lnk" href="#">編輯</a></span></div><div class="crumb only-d"><a href="#">帳戶</a> › <b>永豐</b></div><div class="card hero" data-chg="餘額卡"><div class="t"><small>目前餘額</small><span class="big">$111,880</span></div></div><section class="card t-mint list" data-chg="卡片"><div class="hd"><h2>2026/11/20</h2></div><div class="rw"><a class="row sb" href="#"><span class="ico">🍜</span><span class="t">飲食<small>範例餐廳</small></span><span class="a neg">-$120</span><span class="chev">›</span></a></div></section></div><nav class="mnav" data-chg="底部分頁"><a href="#" class=""><i>📈</i>證券</a><a href="#" class="on"><i>👛</i>帳戶</a><a href="#" class=" plus"><i>＋</i>記一筆</a><a href="#" class=""><i>🧾</i>記錄</a><a href="#" class=""><i>⋯</i>更多</a></nav></section><section class="pg" id="p05" data-title="編輯帳戶"><div class="content"><div class="pagehead" data-chg="頁首"><span class="l-w" style="display:contents"><a class="b ib back l only-m" href="#" aria-label="返回True"><svg viewBox="0 0 48 48"><path d="M29 10 15 24l14 14"/></svg></a></span><h1><span class="ttl-ph">編輯帳戶</span></h1><span class="r"></span></div><div class="crumb only-d"><a href="#">帳戶</a> › <a href="#">永豐</a> › <b>編輯帳戶</b></div><section class="card t-blue " data-chg="卡片"><div class="hd"><h2>帳戶資料</h2></div><div class="col"><div class="fld"><div class="lb">所屬銀行</div><button class="pick" type="button"><span class="v">永豐</span><span class="go">▾</span></button></div><div class="fld"><div class="lb">帳戶名稱</div><input class="inp" placeholder="" value="永豐"></div><div class="fld"><div class="lb">帳戶末五碼<span class="opt">選填</span></div><input class="inp" placeholder="5 位數字（選填）" value=""></div><div class="fld"><div class="lb">幣別</div><button class="pick" type="button"><span class="v">台幣</span><span class="go">▾</span></button></div><div class="fld"><div class="lb">期初餘額</div><div class="inl"><span>$</span><input class="inp" value="112000"></div><div class="hint">目前餘額 $111,880（期初＋記帳）</div></div></div></section><a class="act " href="#" data-chg="動作鈕"><span>調整餘額<small>App 的數字跟實際不一樣時，補一筆差額（不算收入或支出）</small></span><span class="go">›</span></a><div class="sl">不用了的帳戶</div><a class="act " href="#" data-chg="動作鈕"><span>封存這個帳戶<small>記帳選不到；舊記錄、總資產照舊</small></span><span class="go">›</span></a><a class="act dngc" href="#" data-chg="動作鈕"><span>刪除這個帳戶<small>已有 1 筆記帳紀錄，只能封存</small></span><span class="go">›</span></a><div class="savebar" data-chg="存檔列"><button class="b pri xl" type="button">存檔</button></div></div></section><section class="pg" id="p06" data-title="信用卡設定"><div class="content"><div class="pagehead" data-chg="頁首"><span class="l-w" style="display:contents"><a class="b ib back l only-m" href="#" aria-label="返回True"><svg viewBox="0 0 48 48"><path d="M29 10 15 24l14 14"/></svg></a></span><h1><span class="ttl-ph">卡片設定</span></h1><span class="r"></span></div><div class="crumb only-d"><a href="#">帳戶</a> › <a href="#">永豐信用卡</a> › <b>卡片設定</b></div><section class="card  " data-chg="卡片"><div style="display:flex;gap:10px;align-items:center"><span class="ico">💳</span><span class="t" style="font-weight:700">永豐信用卡<small style="display:block;font-weight:400;color:var(--muted)">永豐 信用卡</small></span></div></section><section class="card t-blue " data-chg="卡片"><div class="hd"><h2>基本</h2></div><div class="col"><div class="fld"><div class="lb">卡別</div><input class="inp" placeholder="" value="永豐信用卡"></div><div class="fld"><div class="lb">卡面</div><div class="inl"><button class="b sm" type="button">選卡面</button><span class="hint">未選（用示意卡面）</span></div></div><div class="fld"><div class="lb">正卡 / 附卡</div><div class="chips"><button class="b chip" type="button">正卡</button><button class="b chip" type="button">附卡</button></div><div class="hint">還沒設定；暫時依名稱有沒有「附卡」判斷</div></div><div class="fld"><div class="lb">卡號末四碼</div><input class="inp" placeholder="選填" value=""><div class="hint">幫助對帳時認出是哪張卡，不填也可以</div></div></div></section><section class="card t-coral " data-chg="卡片"><div class="hd"><h2>帳單</h2></div><div class="col"><div class="fld"><div class="lb">結帳日</div><button class="pick" type="button"><span class="v">每月 10 日</span><span class="go">▾</span></button></div><div class="fld"><div class="lb">扣繳日</div><button class="pick" type="button"><span class="v">每月 25 日</span><span class="go">▾</span></button></div><div class="fld"><div class="lb">扣款銀行</div><div class="chips"><button class="b chip on" type="button">永豐</button><button class="b chip" type="button">台新</button><button class="b chip" type="button">富邦</button><button class="b chip" type="button">台灣銀行</button><button class="b chip" type="button">聯邦</button><button class="b chip" type="button">LineBank</button><button class="b chip" type="button">國泰世華</button><button class="b chip" type="button">中國信託</button><button class="b chip" type="button">凱基</button><button class="b chip" type="button">玉山</button><button class="b chip" type="button">華南</button><button class="b chip" type="button">第一</button></div></div></div><a class="act " href="#" data-chg="動作鈕"><span>由銀行設定（永豐）<small>結帳日、扣繳日、海外手續費整家銀行共用，要改請到銀行設定</small></span><span class="go">›</span></a><div class="hint">填好結帳日和扣繳日，這裡會算出下次日期</div></section><section class="card  list" data-chg="卡片"><div class="rw"><a class="row sb" href="#"><span class="t">下次結帳日</span><span class="a">2026/12/10（四）</span></a></div><div class="rw"><a class="row sb" href="#"><span class="t">下次扣繳日（原本）</span><span class="a">2026/12/25（五）</span></a></div><div class="rw"><a class="row sb" href="#"><span class="t">下次實際扣繳日<small>原本那天放假，自動往後延到下一個上班日</small></span><span class="a">2026/12/28（一）</span></a></div></section><section class="card t-mint " data-chg="卡片"><div class="hd"><h2>期初金額</h2></div><div class="fld"><div class="lb">期初金額</div><div class="inl"><span>$</span><input class="inp" value="8200"></div><div class="hint">開始記帳那天這張卡已欠的金額；沒有就留空</div></div></section><section class="card  list-x" data-chg="卡片"><div class="hd"><h2>回饋與手續費率</h2></div><div class="fld"><div class="lb">海外手續費</div><div class="v" style="font-weight:600">1.5%（由銀行設定）</div></div><div class="rw" style="margin:0 -18px"><a class="row" href="#"><span class="k" style="width:auto">回饋規則</span><span class="v">基本：基本 0%</span><span class="chev">›</span></a></div><div class="hint">海外刷卡會另外記一筆手續費，預設 1.5%。改設定只影響還沒結帳的帳期。</div></section><div class="savebar" data-chg="存檔列"><button class="b pri xl" type="button">存檔</button></div></div></section><section class="pg" id="p07" data-title="回饋規則列表"><div class="content"><div class="pagehead" data-chg="頁首"><span class="l-w" style="display:contents"><a class="b ib back l only-m" href="#" aria-label="返回True"><svg viewBox="0 0 48 48"><path d="M29 10 15 24l14 14"/></svg></a></span><h1><span class="ttl-ph">回饋規則</span></h1><span class="r"></span></div><div class="crumb only-d"><a href="#">帳戶</a> › <a href="#">永豐信用卡</a> › <b>回饋規則</b></div><section class="card  " data-chg="卡片"><div style="display:flex;gap:10px;align-items:center"><span class="ico">💳</span><span class="t" style="font-weight:700">永豐信用卡<small style="display:block;font-weight:400;color:var(--muted)">回饋規則</small></span></div></section><section class="card t-blue " data-chg="卡片"><div class="hd"><h2>基本回饋</h2></div><div class="hint">這張卡符合範圍的消費，都照這個比例給</div><div class="sub"><div class="rulehd">預設基本回饋<span class="stamp">生效中</span></div><div class="stat"><span>0%　日曆月</span><span></span><span>2026/12/9 起，沒有迄日</span><span></span><span>無上限　無條件捨去　台幣回饋　隔月 15 日入帳</span><span></span></div><div class="mini"><button class="b sm" type="button">編輯</button><button class="b sm" type="button">複製</button><button class="b sm dng" type="button">封存</button></div></div><button class="b pri full" type="button">＋ 新增基本回饋</button></section><section class="card t-coral " data-chg="卡片"><div class="hd"><h2>加碼回饋</h2></div><div class="hint">符合指定關鍵字才多給一份，另外算</div><div class="empty">還沒有加碼回饋</div><button class="b pri full" type="button">＋ 新增加碼回饋</button></section></div></section><section class="pg" id="p08" data-title="回饋規則編輯"><div class="content"><div class="pagehead" data-chg="頁首"><span class="l-w" style="display:contents"><a class="b ib back l only-m" href="#" aria-label="返回True"><svg viewBox="0 0 48 48"><path d="M29 10 15 24l14 14"/></svg></a></span><h1><span class="ttl-ph">編輯回饋規則</span></h1><span class="r"></span></div><div class="crumb only-d"><a href="#">帳戶</a> › <a href="#">永豐信用卡</a> › <a href="#">回饋規則</a> › <b>編輯回饋規則</b></div><section class="card t-blue " data-chg="卡片"><div class="hd"><h2>編輯回饋規則</h2></div><div class="col"><div class="fld"><div class="lb">類型</div><button class="pick" type="button"><span class="v">基本</span><span class="go">▾</span></button><div class="hint">基本＝這張卡的消費都給；加碼＝符合關鍵字才多給，另外算</div></div><div class="fld"><div class="lb">名稱</div><input class="inp" placeholder="" value="預設基本回饋"></div><div class="fld"><div class="lb">適用範圍</div><div class="chips"><button class="b chip" type="button">國內</button><button class="b chip" type="button">海外</button><button class="b chip on" type="button">兩者</button></div></div><div class="fld"><div class="lb">開始日期</div><button class="pick" type="button"><span class="v">2026/12/09</span><span class="go">▾</span></button></div><div class="fld"><div class="lb">結束日期</div><button class="pick" type="button"><span class="v ph">不選</span><span class="go">▾</span></button><div class="hint">空著＝一直有效</div></div><div class="fld"><div class="lb">回饋怎麼算</div><div class="chips"><button class="b chip on" type="button">日曆月</button><button class="b chip" type="button">帳單週期</button></div><div class="hint">每月 1 日到月底</div></div><div class="fld"><div class="lb">回饋日期</div><div class="chips"><button class="b chip" type="button">消費當日</button><button class="b chip" type="button">計算期結束隔天</button><button class="b chip" type="button">隔月 5 日</button><button class="b chip on" type="button">隔月 15 日</button><button class="b chip" type="button">隔月 25 日</button></div><div class="hint">算好的回饋哪一天入帳</div></div><div class="fld"><div class="lb">回饋百分比</div><div class="inl"><input class="inp" value="0"><span>%</span></div></div><div class="fld"><div class="lb">小數怎麼處理</div><div class="chips"><button class="b chip" type="button">四捨五入</button><button class="b chip on" type="button">無條件捨去</button></div></div><div class="fld"><div class="lb">每期上限</div><div class="chips"><button class="b chip on" type="button">無上限</button><button class="b chip" type="button">有上限</button></div></div><div class="fld"><div class="lb">回饋給你</div><div class="chips"><button class="b chip on" type="button">台幣</button><button class="b chip" type="button">TP</button><button class="b chip" type="button">LP</button></div><div class="hint">選 TP、LP 會直接加進點數帳戶</div></div><div class="fld"><div class="lb">分期回饋</div><div class="chips"><button class="b chip on" type="button">每期各算</button><button class="b chip" type="button">總額算一次</button></div><div class="hint">0 利率分期不算回饋</div></div></div></section><div class="hint">改了只影響之後新記的消費；已經算出來的回饋不變。</div><div class="savebar" data-chg="存檔列"><button class="b pri xl" type="button">存檔</button></div></div></section><section class="pg" id="p09" data-title="銀行列表"><div class="content"><div class="pagehead" data-chg="頁首"><span class="l-w" style="display:contents"><a class="b ib back l only-m" href="#" aria-label="返回True"><svg viewBox="0 0 48 48"><path d="M29 10 15 24l14 14"/></svg></a></span><h1><span class="ttl-ph">銀行</span></h1><span class="r"></span></div><div class="crumb only-d"><a href="#">帳戶</a> › <b>銀行</b></div><section class="card t-blue list" data-chg="卡片"><div class="hd"><h2>各家銀行</h2></div><div class="rw"><a class="row sb" href="#"><span class="ico">🏦</span><span class="t">永豐<small>免費轉帳次數：沒設　手續費：沒設<br>信用卡帳單密碼：還沒設　存款帳單密碼：還沒設</small></span><span class="chev">›</span></a></div><div class="rw"><a class="row sb" href="#"><span class="ico">🏦</span><span class="t">台新<small>免費轉帳次數：沒設　手續費：沒設<br>信用卡帳單密碼：還沒設　存款帳單密碼：還沒設</small></span><span class="chev">›</span></a></div><div class="rw"><a class="row sb" href="#"><span class="ico">🏦</span><span class="t">富邦<small>免費轉帳次數：沒設　手續費：沒設<br>信用卡帳單密碼：還沒設　存款帳單密碼：還沒設</small></span><span class="chev">›</span></a></div><div class="rw"><a class="row sb" href="#"><span class="ico">🏦</span><span class="t">台灣銀行<small>免費轉帳次數：沒設　手續費：沒設<br>信用卡帳單密碼：還沒設　存款帳單密碼：還沒設</small></span><span class="chev">›</span></a></div><div class="empty">…其餘 9 家同樣式（聯邦、LineBank、國泰世華、中國信託、凱基、玉山、華南、第一、悠遊卡）</div></section></div></section><section class="pg" id="p10" data-title="銀行設定"><div class="content"><div class="pagehead" data-chg="頁首"><span class="l-w" style="display:contents"><a class="b ib back l only-m" href="#" aria-label="返回True"><svg viewBox="0 0 48 48"><path d="M29 10 15 24l14 14"/></svg></a></span><h1><span class="ttl-ph">銀行設定</span></h1><span class="r"></span></div><div class="crumb only-d"><a href="#">帳戶</a> › <a href="#">銀行</a> › <b>銀行設定</b></div><section class="card t-blue " data-chg="卡片"><div class="hd"><h2>永豐</h2></div><div class="col"><div class="fld"><div class="lb">每月免費轉帳</div><div class="inl"><input class="inp" placeholder="沒設就空著"><span>次</span></div></div><div class="fld"><div class="lb">超過後每筆</div><div class="inl"><span>$</span><input class="inp" placeholder="沒設就空著"></div></div><div class="fld"><div class="lb">信用卡帳單密碼</div><input class="inp" placeholder="請輸入" value=""><div class="hint">目前：還沒設定。設好後，這家銀行的信用卡電子帳單會自動用它打開。</div></div><div class="fld"><div class="lb">存款帳單密碼</div><input class="inp" placeholder="請輸入" value=""><div class="hint">目前：還沒設定。存款帳戶的電子對帳單密碼先存在這裡。</div></div></div><div class="hint">轉到別家銀行（包含繳他家信用卡費）算一次，超過免費次數才收手續費。</div></section><section class="card t-coral " data-chg="卡片"><div class="hd"><h2>信用卡帳單</h2></div><div class="col"><div class="fld"><div class="lb">結帳日</div><div class="inl"><span>每月</span><input class="inp" value="10"><span>日</span></div></div><div class="fld"><div class="lb">扣繳日</div><div class="inl"><span>每月</span><input class="inp" value="25"><span>日</span></div></div><div class="fld"><div class="lb">海外手續費</div><div class="inl"><span>預設</span><input class="inp" value="1.5"><span>%</span></div></div></div><div class="hint">永豐所有信用卡共用這三個設定；卡片設定頁只能看、要改回到這裡。改設定只影響還沒結帳的帳期。</div></section><button class="b pri xl full" type="button" data-chg="存檔鈕（維持在原位置）">存檔</button><div class="sl">不用了的銀行</div><a class="act " href="#" data-chg="動作鈕"><span>封存這家銀行<small>選單選不到；舊記錄、總資產照舊</small></span><span class="go">›</span></a><a class="act dngc" href="#" data-chg="動作鈕"><span>刪除這家銀行<small>底下仍有 2 個帳戶，只能封存</small></span><span class="go">›</span></a></div></section><section class="pg" id="p11" data-title="新增帳戶"><div class="content"><div class="pagehead" data-chg="頁首"><span class="l-w" style="display:contents"><a class="b ib back l only-m" href="#" aria-label="返回True"><svg viewBox="0 0 48 48"><path d="M29 10 15 24l14 14"/></svg></a></span><h1><span class="ttl-ph">新增帳戶</span></h1><span class="r"></span></div><div class="crumb only-d"><a href="#">帳戶</a> › <b>新增帳戶</b></div><section class="card t-blue " data-chg="卡片"><div class="hd"><h2>新增帳戶</h2></div><div class="col"><div class="fld"><div class="lb">類型</div><div class="chips"><button class="b chip" type="button">現金</button><button class="b chip on" type="button">銀行存款</button><button class="b chip" type="button">信用卡</button></div></div><div class="fld"><div class="lb">所屬銀行</div><div class="chips"><button class="b chip on" type="button">永豐</button><button class="b chip" type="button">台新</button><button class="b chip" type="button">富邦</button><button class="b chip" type="button">台灣銀行</button><button class="b chip" type="button">聯邦</button><button class="b chip" type="button">LineBank</button><button class="b chip" type="button">國泰世華</button><button class="b chip" type="button">中國信託</button><button class="b chip" type="button">凱基</button><button class="b chip" type="button">玉山</button><button class="b chip" type="button">華南</button><button class="b chip" type="button">第一</button><button class="b chip" type="button">悠遊卡</button><button class="b chip" type="button">＋ 新增銀行</button></div><div class="hint">先備好 12 家，沒有的銀行可以點「+ 新增銀行」；信用卡會放在這家銀行底下</div></div><div class="fld"><div class="lb">帳戶名稱</div><input class="inp" placeholder="例如：生活費" value=""></div><div class="fld"><div class="lb">帳戶末五碼<span class="opt">選填</span></div><input class="inp" placeholder="5 位數字（選填）" value=""></div><div class="fld"><div class="lb">幣別</div><div class="chips"><button class="b chip on" type="button">台幣</button><button class="b chip" type="button">美元</button><button class="b chip" type="button">日圓</button><button class="b chip" type="button">其他…</button></div></div><div class="fld"><div class="lb">期初餘額</div><div class="inl"><span>$</span><input class="inp" placeholder="0"></div></div></div></section><div class="savebar" data-chg="存檔列"><button class="b pri xl" type="button">存檔</button></div></div></section><section class="pg" id="p12" data-title="記繳卡費"><div class="content"><div class="pagehead" data-chg="頁首"><span class="l-w" style="display:contents"><a class="b ib back l only-m" href="#" aria-label="返回True"><svg viewBox="0 0 48 48"><path d="M29 10 15 24l14 14"/></svg></a></span><h1><span class="ttl-ph">記繳卡費</span></h1><span class="r"></span></div><div class="crumb only-d"><a href="#">帳戶</a> › <a href="#">永豐信用卡</a> › <b>記繳卡費</b></div><section class="card t-blue " data-chg="卡片"><div class="hd"><h2>記繳卡費</h2></div><div class="col"><div class="fld"><div class="lb">信用卡</div><button class="pick" type="button"><span class="v">永豐信用卡</span><span class="go">▾</span></button></div><div class="fld"><div class="lb">扣款帳戶</div><button class="pick" type="button"><span class="v">永豐</span><span class="go">▾</span></button></div><div class="fld"><div class="lb">帳期</div><button class="pick" type="button"><span class="v">2026/11/10 結帳</span><span class="go">▾</span></button></div><div class="fld"><div class="lb">金額</div><div class="inl"><span>$</span><input class="inp" value="960"></div><div class="hint">金額取自系統記的該帳期未繳合計；預計 2026/11/25 扣繳。</div></div><div class="fld"><div class="lb">日期</div><button class="pick" type="button"><span class="v">2026/12/10</span><span class="go">▾</span></button></div><div class="fld"><div class="lb">備註<span class="opt">選填</span></div><input class="inp" placeholder="選填" value=""></div></div></section><div class="savebar" data-chg="存檔列"><button class="b pri xl" type="button">存檔</button></div></div></section><section class="pg" id="p13" data-title="歷史帳單"><div class="content"><div class="pagehead" data-chg="頁首"><span class="l-w" style="display:contents"><a class="b ib back l only-m" href="#" aria-label="返回True"><svg viewBox="0 0 48 48"><path d="M29 10 15 24l14 14"/></svg></a></span><h1><span class="ttl-ph">歷史帳單</span></h1><span class="r"></span></div><div class="crumb only-d"><a href="#">帳戶</a> › <a href="#">永豐信用卡</a> › <b>歷史帳單</b></div><section class="card  " data-chg="卡片"><div class="empty">沒有更早的帳單</div></section></div><nav class="mnav" data-chg="底部分頁"><a href="#" class=""><i>📈</i>證券</a><a href="#" class="on"><i>👛</i>帳戶</a><a href="#" class=" plus"><i>＋</i>記一筆</a><a href="#" class=""><i>🧾</i>記錄</a><a href="#" class=""><i>⋯</i>更多</a></nav></section><section class="pg" id="p16" data-title="帳單期別"><div class="content"><div class="pagehead" data-chg="頁首"><span class="l-w" style="display:contents"><a class="b ib back l only-m" href="#" aria-label="返回True"><svg viewBox="0 0 48 48"><path d="M29 10 15 24l14 14"/></svg></a></span><h1><span class="ttl-ph">帳單期別</span></h1><span class="r"></span></div><div class="crumb only-d"><a href="#">帳戶</a> › <a href="#">永豐信用卡</a> › <b>帳單期別</b></div><h2 style="font-size:20px;margin:6px 2px 0">2026/11/11 – 2026/12/10</h2><div class="hint" style="margin:0 2px">本期・扣繳 2026/12/28</div><section class="card  list" data-chg="卡片"><div class="rw"><a class="row sb" href="#"><span class="t">消費合計</span><span class="a">$15,340</span></a></div><div class="rw"><a class="row sb" href="#"><span class="t">已繳</span><span class="a">$0</span></a></div><div class="rw"><a class="row sb" href="#"><span class="t">應繳</span><span class="a neg">$15,340</span></a></div><div class="rw"><a class="row sb" href="#"><span class="t">扣繳日</span><span class="a">2026/12/28</span></a></div></section><section class="card t-blue list" data-chg="卡片"><div class="hd"><h2>明細</h2></div><div class="rw"><a class="row sb" href="#"><span class="t">期初金額</span><span class="a">$8,200</span></a></div><div class="rw"><a class="row sb" href="#"><span class="t">範例店家9<small>2026/12/7</small></span><span class="a">$1,380</span></a></div><div class="rw"><a class="row sb" href="#"><span class="t">範例店家8<small>2026/12/3</small></span><span class="a">$1,260</span></a></div><div class="rw"><a class="row sb" href="#"><span class="t">範例店家7<small>2026/11/29</small></span><span class="a">$1,140</span></a></div><div class="rw"><a class="row sb" href="#"><span class="t">範例店家6<small>2026/11/25</small></span><span class="a">$1,020</span></a></div></section></div><nav class="mnav" data-chg="底部分頁"><a href="#" class=""><i>📈</i>證券</a><a href="#" class="on"><i>👛</i>帳戶</a><a href="#" class=" plus"><i>＋</i>記一筆</a><a href="#" class=""><i>🧾</i>記錄</a><a href="#" class=""><i>⋯</i>更多</a></nav></section><section class="pg" id="p17" data-title="總資產報表"><div class="content"><div class="pagehead" data-chg="頁首"><span class="l-w" style="display:contents"><a class="b ib back l only-m" href="#" aria-label="返回True"><svg viewBox="0 0 48 48"><path d="M29 10 15 24l14 14"/></svg></a></span><h1><span class="ttl-ph">資產</span></h1><span class="r"></span></div><div class="crumb only-d"><a href="#">帳戶</a> › <b>資產</b></div><div class="card hero" data-chg="總資產卡"><div class="t"><small>總資產</small><span class="big">$143,380</span><small>沒有已封存帳戶　點數另外看，不算在裡面</small></div></div><section class="card t-blue list" data-chg="卡片"><div class="hd"><h2>各類型小計</h2></div><div class="hint" style="padding:0 14px">點一下看每個帳戶</div><div class="rw"><a class="row sb" href="#"><span class="ico">🏦</span><span class="t">銀行<small>12 個帳戶</small></span><span class="a">$177,180</span><span class="chev">›</span></a></div><div class="rw"><a class="row sb" href="#"><span class="ico">💵</span><span class="t">現金<small>沒有帳戶</small></span><span class="a">$0</span><span class="chev">›</span></a></div><div class="rw"><a class="row sb" href="#"><span class="ico">💳</span><span class="t">信用卡（要繳的）<small>8 個帳戶，從總資產扣掉</small></span><span class="a neg">要繳 $33,800</span><span class="chev">›</span></a></div><div class="rw"><a class="row sb" href="#"><span class="ico">📈</span><span class="t">證券持股<small>沒有持股</small></span><span class="a">$0</span><span class="chev">›</span></a></div></section><section class="card t-mint " data-chg="卡片"><div class="hd"><h2>點數（不算在總資產裡）</h2></div><div class="empty">沒有點數帳戶</div></section><section class="card  list" data-chg="卡片"><div class="hd"><h2>匯率</h2></div><div class="rw"><a class="row sb" href="#"><span class="ico">💱</span><span class="t">匯率日期 2026/12/10<small>台灣銀行牌告（賣出價），假日沿用前一個有牌告的日子</small></span><span class="chev">›</span></a></div></section></div><nav class="mnav" data-chg="底部分頁"><a href="#" class=""><i>📈</i>證券</a><a href="#" class="on"><i>👛</i>帳戶</a><a href="#" class=" plus"><i>＋</i>記一筆</a><a href="#" class=""><i>🧾</i>記錄</a><a href="#" class=""><i>⋯</i>更多</a></nav></section></main></div><script>function r(){var h=(location.hash||'#00').slice(1)||'00';document.querySelectorAll('.pg').forEach(function(e){e.classList.toggle('show',e.id==='p'+h)});document.title='帳戶-風格統一 '+h}addEventListener('hashchange',r);r();</script></body></html>
