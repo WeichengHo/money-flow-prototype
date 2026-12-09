@@ -404,6 +404,34 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
   .pills:not(.wrap){flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;cursor:auto;padding-right:14px;row-gap:8px}
   .catwrap::after{display:none}
 }
+
+/* 第 8 輪：①日期鈕沿用第 6 輪上傳版（圓角 10px、1px 框）；②分類／回饋規則 pill 視覺高 36px、點擊區仍 44px */
+.dchips .b.chip{border-radius:10px!important;--bw:1px;font-weight:600}
+.dchips .b.chip.on{font-weight:700}
+.b.pill{min-height:44px;padding:2px 14px 2px 8px;font-size:14px;gap:5px}
+.b.pill .cic{width:20px;height:20px}
+.b.pill::after{inset:calc(4.6px - var(--bw)) calc(-1*var(--bw))}
+.b.chip.pill.on::before{--it:8px;--ir:-3px;--ib:-1px;--il:4px}
+.pills{padding:0 18px 0 2px}
+.pills.wrap{padding:0 4px}
+.pills.wrap .b.pill{padding:2px 14px}
+.b.pill.addpill{padding:2px 14px}
+.catwrap{padding:4px 0 0}
+.catwrap::after{bottom:8px}
+@media (min-width:1024px){
+  .pills:not(.wrap),.pills.wrap{row-gap:0}
+  .pills .b.pill{margin-block:-2px}
+  .pills{padding-top:2px;padding-bottom:2px}
+}
+
+/* 第 8 輪版面：分類標題在左、pill 在右同一行；從範本帶入在存檔列；加碼規則在備註下 */
+.catwrap{display:flex;align-items:center;padding:6px 0 6px 14px}
+.catwrap .k{flex:none;width:48px;padding:0;font-size:14px;font-weight:700}
+.catwrap .pills{flex:1;min-width:0;padding-left:2px}
+.catwrap::after{top:50%;bottom:auto;transform:translateY(-50%)}
+@media (min-width:1024px){.catwrap{align-items:flex-start}.catwrap .k{padding-top:11px}}
+.savebar .tplb{min-width:150px;font-weight:600}
+@media (max-width:1023px){.savebar .tplb{flex:1;min-width:0;font-size:15px;padding:6px 8px}.savebar .b.pri{flex:1.5}}
 /* ===== 手機 <1024 ===== */
 @media (max-width:1023px){
   .dlg,.dlg.sm,.dlg.lg{min-width:0}
@@ -609,6 +637,9 @@ function render(){
  /* ③ 更多：不是卡片，是頁面上的分區 */
  var M='';
  M+='<div class="sec"><div class="sh"><h3>備註</h3></div><textarea id="note" class="inp" rows="2" maxlength="200" data-in="note" aria-label="備註" placeholder="想記什麼都可以（選填）">'+esc(S.note)+'</textarea></div>';
+ if(showBonus()){
+  M+='<div class="sec"><div class="sh"><h3>加碼規則</h3></div><div class="pills wrap" role="group" aria-label="回饋規則">'+BONUS.map(function(b,i){var on=S.bonus.indexOf(b.id)>-1||(i===0&&foreign());return '<button type="button" class="b chip pill'+(on?' on':'')+'" aria-pressed="'+on+'" data-act="bonus" data-v="'+b.id+'"><span>'+b.n+'</span></button>'}).join('')+'</div></div>';
+ }
  if(t!=='transfer'){
   var th='';for(var i=0;i<S.photos;i++)th+='<button type="button" class="th" data-act="open" data-m="viewer" aria-label="第 '+(i+1)+' 張照片">照片 '+(i+1)+'</button>';
   if(S.photos<5)th+='<button type="button" class="th add" id="pk-photo" data-act="open" data-m="photo" aria-label="加照片"><b>＋</b>加照片</button>';
@@ -625,16 +656,13 @@ function render(){
   }
   M+='<div class="sec"><div class="sh"><h3>分期</h3><span class="sp"></span>'+infoBtn('acc')+'</div>'+ib+'</div>';
  }
- if(showBonus()){
-  M+='<div class="sec"><div class="sh"><h3>加碼規則</h3></div><div class="pills wrap" role="group" aria-label="回饋規則">'+BONUS.map(function(b,i){var on=S.bonus.indexOf(b.id)>-1||(i===0&&foreign());return '<button type="button" class="b chip pill'+(on?' on':'')+'" aria-pressed="'+on+'" data-act="bonus" data-v="'+b.id+'"><span>'+b.n+'</span></button>'}).join('')+'</div></div>';
- }
- M+='<div class="sec"><div class="sh"><h3>範本</h3></div><div class="tplrow2"><button type="button" class="b lnk" data-act="open" data-m="tpl" id="pk-tpl" data-testid="pick-template">從範本帶入</button>'+
+ M+='<div class="sec"><div class="sh"><h3>範本</h3></div><div class="tplrow2">'+
    '<button type="button" class="b lnk" data-act="open" data-m="tplSave" id="pk-tplSave"'+(t==='transfer'||!S.acc?' disabled':'')+'>存成範本</button>'+(t==='transfer'?'<span class="hint">轉帳不能存成範本</span>':'')+'</div></div>';
  var more='<div class="more'+(S.more?' open':'')+'"><button type="button" class="more-toggle" id="more-toggle" data-act="more" aria-expanded="'+(!!S.more)+'"><b>更多</b><span class="sum">'+moreSummary()+'</span><span aria-hidden="true">'+(S.more?'▾':'›')+'</span></button><div class="more-body">'+M+'</div></div>';
 
  var nErr=Object.keys(E).length,sumErr='';
  if(nErr)sumErr='<div class="errbar full-row" role="alert"><div class="err">'+(Object.keys(E).length===1&&E.to&&S.to===S.from?'轉入帳戶不能和轉出相同':'還有 '+nErr+' 個欄位要補：'+Object.keys(E).map(function(k){return {amount:'金額',cat:'分類',account:'帳戶',from:'轉出帳戶',to:'轉入帳戶',twd:'台幣金額',date:'日期'}[k]||k}).join('、'))+'</div></div>';
- var bar='<div class="savebar"><button type="button" class="b xl only-d" data-act="cancel">取消</button><button type="button" class="b pri xl" data-act="save" id="savebtn"'+(S.saving?' disabled':'')+'>'+(S.saving?'存檔中…':'存檔')+'</button></div>';
+ var bar='<div class="savebar"><button type="button" class="b xl only-d" data-act="cancel">取消</button><button type="button" class="b xl tplb" data-act="open" data-m="tpl" id="pk-tpl" data-testid="pick-template">從範本帶入</button><button type="button" class="b pri xl" data-act="save" id="savebtn"'+(S.saving?' disabled':'')+'>'+(S.saving?'存檔中…':'存檔')+'</button></div>';
  h+='<form class="grid" id="form" onsubmit="return false" novalidate>'+srcCard+sumErr+'<div class="col">'+key+list+'</div><div class="col">'+more+'</div></form>'+bar;
  var sx=window.scrollX,sy=window.scrollY,pl=$('#pills'),psl=pl?pl.scrollLeft:0;
  $('#content').innerHTML=h;
