@@ -10,7 +10,7 @@
   斷點：≥1024px＝電腦（banner＋側邊導覽＋兩欄＋置中對話框、無返回鍵）；<1024px＝手機（頁首返回＋單欄＋底部抽屜＋底部存檔列）。
   網址 hash（& 串接）：
     type=expense|income|transfer  fill=1 已填  err=1 驗證錯誤  saving=1 存檔中  done=1 已存  
-    acc=card（選信用卡）  inst=1（分期開）  rate=1（有利息）  foreign=1（美元）  photos=0..5  tpl=0（無範本）  source=1（來源資訊）
+    acc=card（選信用卡）  inst=1（分期開）  rate=1（有利息）  foreign=1（美元）  photos=0..5  bullet=sym（說明改用 • 符號）  tpl=0（無範本）  source=1（來源資訊）
     open=cat|catsub|catadd|acc|from|to|cur|calc|date|tpl|tplSave|photo|crop|viewer|info|confirm   del=1（照片刪除確認）  scroll=px
 -->
 <style>
@@ -166,6 +166,10 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
 .dlg>.dh{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:8px;padding:12px 14px 8px;border-bottom:1px solid var(--line)}
 .dlg>.dh h3{text-align:center;font-size:18px;font-weight:700;display:flex;gap:6px;justify-content:center;align-items:center}
 .dlg .dsearch{padding:12px 16px 4px}
+.coin-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:15px;line-height:1.6}
+.coin-list li{position:relative;padding-left:22px;overflow-wrap:anywhere}
+.coin-list li::before{content:"";position:absolute;left:0;top:.35em;width:13px;height:13px;background:url(coin.png) center/contain no-repeat}
+.coin-list.sym li::before{background:none;content:"•";width:auto;height:auto;top:0;left:4px;font-weight:700}
 .dlg .db{overflow-y:auto;padding:12px 16px 16px;display:flex;flex-direction:column;gap:10px}
 .dlg .df{display:flex;gap:12px;justify-content:flex-end;padding:12px 16px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
 .dlg .df .b{flex:1;min-width:120px}
@@ -742,9 +746,9 @@ function renderModal(){
   var C=S.confirm;
   html=dlg(C.title,'<p>'+esc(C.msg)+'</p>',{cls:'sm',foot:'<div class="df right"><button type="button" class="b" data-act="close">'+esc(C.no)+'</button><button type="button" class="b '+(C.danger?'dng':'pri')+'" data-act="confirmok">'+esc(C.yes)+'</button></div>'});
  }else if(m==='info'){
-  var IT={page:['這頁在做什麼','每記一筆就是一張帳。先選類型、填金額，再選帳戶與分類，最後按「存檔」。範本可以把常記的帳一鍵帶入，按存檔才會記。'],amount:['金額怎麼填','直接打數字，或按旁邊的計算機算好再帶入。外幣會顯示約台幣，可手動改台幣金額。'],photo:['照片','最多 5 張，加進來可以先裁切。轉帳不能加照片。'],acc:['帳戶與分期','選信用卡（台幣）的支出才能分期：金額填總價，從購買日那個月起每月同一天記一期。加碼規則符合的會自動勾。']};
+  var IT={page:['這頁在做什麼',['每記一筆就是一張帳。','先選類型、填金額，再選帳戶與分類，最後按「存檔」。','範本可以把常記的帳一鍵帶入，按存檔才會記。']],amount:['金額怎麼填',['直接打數字，或按旁邊的計算機算好再帶入。','外幣會顯示約台幣，可手動改台幣金額。']],photo:['照片',['最多 5 張，加進來可以先裁切。','轉帳不能加照片。']],acc:['帳戶與分期',['選信用卡（台幣）的支出才能分期：金額填總價，從購買日那個月起每月同一天記一期。','加碼規則符合的會自動勾。']]};
   var ik=IT[S.infoKey]||IT.page;
-  html=dlg(ik[0],'<p>'+ik[1]+'</p>',{cls:'sm',foot:'<div class="df right"><button type="button" class="b pri" data-act="close">知道了</button></div>'});
+  html=dlg(ik[0],'<ul class="coin-list'+(P.bullet==='sym'?' sym':'')+'">'+ik[1].map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>',{cls:'sm',foot:'<div class="df right"><button type="button" class="b pri" data-act="close">知道了</button></div>'});
  }
  L.innerHTML=html;
 }
