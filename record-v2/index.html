@@ -468,6 +468,14 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
   .toast{bottom:auto;top:64px}
   .amt .num{font-size:30px}
 }
+
+/* 894：選帳戶抽屜——手機只蓋 1/3 螢幕（844 高＝281px），無搜尋，小橢圓 chip 依銀行分組，內容多時只在抽屜內捲動 */
+.dlg.accsheet .db{gap:2px;padding:4px 16px 12px}
+.accgrp .gh{min-height:32px;padding:6px 2px 2px}
+.accchips{display:flex;flex-wrap:wrap;gap:8px}
+.b.chip.accchip{min-height:36px;padding:4px 12px;font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.accchip .ai{font-size:15px;line-height:1}.accchip small{font-size:11px;color:var(--muted)}
+@media (max-width:1023px){.dlg.accsheet{height:33.333vh;max-height:33.333vh}}
 </style>
 </head>
 <body>
@@ -714,15 +722,14 @@ function renderModal(){
    (A.err?'<div class="err" role="alert">'+A.err+'</div>':''),{back:true,foot:'<div class="df right"><button type="button" class="b" data-act="mback">取消</button><button type="button" class="b pri" data-act="catsave">儲存並選用</button></div>'});
  }else if(m==='acc'||m==='from'||m==='to'){
   var tt=m==='acc'?'選帳戶':m==='from'?'從哪個帳戶轉出':'轉到哪個帳戶';var cur=m==='acc'?S.acc:m==='from'?S.from:S.to;
-  var list=ACCS.filter(function(a){return m==='acc'||a.cur==='TWD'});var qq=S.accQ.trim();
-  if(qq)list=list.filter(function(a){return (a.label+a.name+a.bank).indexOf(qq)>-1});
+  var list=ACCS.filter(function(a){return m==='acc'||a.cur==='TWD'});
   var bd='';
-  if(!qq){var rc=RECENT.map(acct).filter(function(a){return a&&list.indexOf(a)>-1});if(rc.length)bd+='<div class="gh">最近用過</div>'+rc.map(function(a){return accItem(a,a.id===cur)}).join('')}
+  var chip=function(a,sel){return '<button type="button" class="b chip accchip'+(sel?' on':'')+'" data-act="pickacc" data-v="'+a.id+'" aria-pressed="'+!!sel+'"><span class="ai" aria-hidden="true">'+(a.type==='現金'?'💵':a.type==='信用卡'?'💳':'🏦')+'</span>'+esc(a.label)+(a.cur!=='TWD'?'<small>'+a.cur+'</small>':'')+'</button>'};
+  var rc=RECENT.map(acct).filter(function(a){return a&&list.indexOf(a)>-1});if(rc.length)bd+='<div class="accgrp"><div class="gh">最近用過</div><div class="accchips">'+rc.map(function(a){return chip(a,a.id===cur)}).join('')+'</div></div>';
   var groups={};list.forEach(function(a){var k=a.bank||'其他';(groups[k]=groups[k]||[]).push(a)});
-  Object.keys(groups).forEach(function(k){var col=S.accCollapsed[k];bd+='<button type="button" class="gh" data-act="accgrp" data-v="'+k+'" aria-expanded="'+!col+'" style="width:100%">'+(col?'▸':'▾')+' '+k+'</button>'+(col?'':groups[k].map(function(a){return accItem(a,a.id===cur)}).join(''))});
-  if(!list.length)bd='<div class="empty">找不到符合的帳戶</div>';
+  Object.keys(groups).forEach(function(k){bd+='<div class="accgrp"><div class="gh">'+k+'</div><div class="accchips">'+groups[k].map(function(a){return chip(a,a.id===cur)}).join('')+'</div></div>'});
   S.pickFor=m;
-  html=dlg(tt,bd,{search:'<div class="dsearch"><input class="inp" type="search" id="accq" data-in="accQ" placeholder="搜尋帳戶，例如：台新" aria-label="搜尋帳戶" value="'+esc(S.accQ)+'"></div>'});
+  html=dlg(tt,bd,{cls:'accsheet'});
  }else if(m==='cur'){
   var qc=S.curQ.trim(),fav=CURS.filter(function(c){return S.favs.indexOf(c[0])>-1&&(!qc||(c[0]+c[1]).indexOf(qc)>-1)}),oth=CURS.filter(function(c){return S.favs.indexOf(c[0])<0&&(!qc||(c[0]+c[1]).indexOf(qc)>-1)});
   var crow=function(c,isFav){return '<div class="cur-row"><button type="button" class="item'+(S.cur===c[0]?' sel':'')+'" data-act="pickcur" data-v="'+c[0]+'"><span class="ic" style="font-size:14px;width:48px">'+c[2]+'</span><span class="t">'+c[1]+'<small>'+c[0]+'</small></span>'+(S.cur===c[0]?'<span class="ck">✓</span>':'')+'</button>'+(isFav?(c[0]!=='TWD'?'<button type="button" class="b lnk dng" data-act="favdel" data-v="'+c[0]+'">從常用移除</button>':''):'<button type="button" class="b lnk" data-act="favadd" data-v="'+c[0]+'">加到常用</button>')+'</div>'};
