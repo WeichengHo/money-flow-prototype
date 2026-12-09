@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant" data-border="A">
+<html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -9,7 +9,7 @@
   色值只用 §3 token（grep 檢查見報告）；半透明用 rgba(token,alpha)。
   斷點：≥1024px＝電腦（banner＋側邊導覽＋兩欄＋置中對話框、無返回鍵）；<1024px＝手機（頁首返回＋單欄＋底部抽屜＋底部存檔列）。
   網址 hash（& 串接）：
-    type=expense|income|transfer  fill=1 已填  err=1 驗證錯誤  saving=1 存檔中  done=1 已存  border=A|B 卡片外框
+    type=expense|income|transfer  fill=1 已填  err=1 驗證錯誤  saving=1 存檔中  done=1 已存  
     acc=card（選信用卡）  inst=1（分期開）  rate=1（有利息）  foreign=1（美元）  photos=0..5  tpl=0（無範本）  source=1（來源資訊）
     open=cat|catsub|catadd|acc|from|to|cur|calc|date|tpl|tplSave|photo|crop|viewer|info|confirm   del=1（照片刪除確認）  scroll=px
 -->
@@ -24,7 +24,6 @@
   --blob:20px 28px 17px 26px / 24px 17px 26px 19px;
   --cardc:#e5e5ea; --cardw:1px; --cardr:14px;
 }
-html[data-border="B"]{--cardc:#2a2522; --cardw:1.8px; --cardr:var(--br)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-padding-bottom:110px}
 body{background:#fff;color:var(--text);font:16px/1.5 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;min-height:100vh}
@@ -33,10 +32,6 @@ button{cursor:pointer;background:none;border:0}
 :focus-visible{outline:2px solid #1c1c1e;outline-offset:2px}
 [hidden]{display:none!important}
 
-/* ===== prototype 控制列：卡片外框 A／B ===== */
-.proto{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:6px 16px;background:#fff;border-bottom:1px solid var(--line);min-height:56px}
-.proto b{font-size:14px}
-.proto .b{min-height:44px}
 
 /* ===== 按鈕 ⑤（取自 按鈕定案-A.html）===== */
 .b{position:relative;z-index:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 14px;font-weight:700;font-size:15px;line-height:1.2;
@@ -77,10 +72,10 @@ button{cursor:pointer;background:none;border:0}
 /* ===== 頁首（§4.4：58px、捲動後才出髮線）===== */
 .pagehead{position:sticky;top:62px;z-index:30;height:58px;background:#fff;display:grid;grid-template-columns:1fr auto;align-items:center;border-bottom:1px solid transparent;margin:0 -24px;padding:0 24px}
 .pagehead.scrolled{border-bottom-color:var(--line)}
-.pagehead h1{grid-column:1;text-align:left;font-family:'HuninnTitle','PingFang TC',sans-serif;font-size:30px;font-weight:400;letter-spacing:.06em;display:flex;align-items:center;gap:10px}
+.pagehead h1{grid-column:1;text-align:left;font-size:22px;font-weight:700;display:flex;align-items:center;gap:10px}
 .pagehead .l,.pagehead .r{display:none}
 
-/* ===== 卡片（外框 A 黑／B 深灰，由 html[data-border] 切換）===== */
+/* ===== 卡片（定案：細線 #e5e5ea 1px、圓角 14px）===== */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-top:8px}
 .col{display:flex;flex-direction:column;gap:20px;min-width:0}
 .full-row{grid-column:1/-1}
@@ -234,9 +229,7 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
 .two{display:contents}
 .bgrid{display:flex;flex-direction:column;gap:8px}
 @media (min-width:1024px){
-  .proto{min-height:44px;padding:2px 16px}
-  .proto .b{min-height:40px}
-  .side{height:calc(100vh - 62px - 45px)}
+  .side{height:calc(100vh - 62px)}
   .pagehead{height:52px}
   .grid{gap:14px;margin-top:2px}
   .col{gap:14px}
@@ -328,32 +321,32 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
 
 /* ===== 第 4 輪 · 簡潔俐落＋童趣小巧思（A＝簡潔細線；B＝手繪黑框，保留對照）===== */
 .card{border-radius:var(--cardr)}
-html[data-border="A"] .card .row{border-bottom-color:var(--line)}
+.card .row{border-bottom-color:var(--line)}
 /* 一般按鈕＝安靜的細線（童趣只留在：類型切換、存檔鈕、載入硬幣、分區標題螢光筆、分類圖示底、存檔 toast 彈跳） */
-html[data-border="A"] .b:not(.pri):not(.dng):not(.play){--bw:1px;--bc:var(--dis-line);border-radius:10px;font-weight:600}
-html[data-border="A"] .b:not(.pri):not(.dng):not(.play)::before{display:none}
-html[data-border="A"] .b.chip:not(.play){border-radius:999px;font-weight:500}
-html[data-border="A"] .b.chip.on:not(.play){--bc:#2a2522;background:var(--tint-main);font-weight:700}
-html[data-border="A"] .b.chip.on:not(.play)::before{display:none}
-html[data-border="A"] .b.ib{border-radius:12px;--bc:transparent}
-html[data-border="A"] .b.ib svg{stroke:#2a2522}
-html[data-border="A"] .b.ib.back{--bc:var(--dis-line)}
-html[data-border="A"] .b:disabled{--bc:var(--dis-line);background:var(--dis-block)}
-html[data-border="A"] .tg,html[data-border="A"] .chk,html[data-border="A"] .item,html[data-border="A"] .cnt{border:1px solid var(--dis-line);border-radius:12px}
-html[data-border="A"] .item{background:#fff}
-html[data-border="A"] .item.sel{background:var(--tint-main)}
-html[data-border="A"] .sw{border:1px solid var(--dis-line);border-radius:16px}
-html[data-border="A"] .chk i{border:1px solid var(--dis-line);border-radius:6px}
-html[data-border="A"] .dlg{border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px rgba(28,28,30,.18)}
-html[data-border="A"] .th{--bw:1px;border:1px dashed var(--dis-line);border-radius:12px;background:#fff}
-html[data-border="A"] .th::before,html[data-border="A"] .th::after{display:none}
-html[data-border="A"] .th.add{border-color:#2a2522;background:var(--tint-main)}
-html[data-border="A"] .calc-ex,html[data-border="A"] .view-img,html[data-border="A"] .crop{border:1px solid var(--line);border-radius:12px}
-html[data-border="A"] .conv,html[data-border="A"] .future,html[data-border="A"] .tagm{border-width:0}
-html[data-border="A"] .err::before{border:1px solid var(--dng-text)}
-html[data-border="A"] .toast::after{border-width:1px}
-html[data-border="A"] .badge{border-width:1px}
-html[data-border="A"] .pagehead.scrolled{border-bottom-color:var(--line)}
+.b:not(.pri):not(.dng):not(.play){--bw:1px;--bc:var(--dis-line);border-radius:10px;font-weight:600}
+.b:not(.pri):not(.dng):not(.play)::before{display:none}
+.b.chip:not(.play){border-radius:999px;font-weight:500}
+.b.chip.on:not(.play){--bc:#2a2522;background:var(--tint-main);font-weight:700}
+.b.chip.on:not(.play)::before{display:none}
+.b.ib{border-radius:12px;--bc:transparent}
+.b.ib svg{stroke:#2a2522}
+.b.ib.back{--bc:var(--dis-line)}
+.b:disabled{--bc:var(--dis-line);background:var(--dis-block)}
+.tg,.chk,.item,.cnt{border:1px solid var(--dis-line);border-radius:12px}
+.item{background:#fff}
+.item.sel{background:var(--tint-main)}
+.sw{border:1px solid var(--dis-line);border-radius:16px}
+.chk i{border:1px solid var(--dis-line);border-radius:6px}
+.dlg{border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px rgba(28,28,30,.18)}
+.th{--bw:1px;border:1px dashed var(--dis-line);border-radius:12px;background:#fff}
+.th::before,.th::after{display:none}
+.th.add{border-color:#2a2522;background:var(--tint-main)}
+.calc-ex,.view-img,.crop{border:1px solid var(--line);border-radius:12px}
+.conv,.future,.tagm{border-width:0}
+.err::before{border:1px solid var(--dng-text)}
+.toast::after{border-width:1px}
+.badge{border-width:1px}
+.pagehead.scrolled{border-bottom-color:var(--line)}
 /* 童趣小巧思 */
 .play{--bw:1.8px}
 .item .ic{background:var(--tint-main-lo);border-radius:var(--blob);width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:20px}
@@ -370,12 +363,11 @@ html[data-border="A"] .pagehead.scrolled{border-bottom-color:var(--line)}
 .coinb:focus-visible{outline:2px solid #1c1c1e;outline-offset:2px}
 .calcb{flex:none;width:48px;height:48px;min-height:48px!important;padding:0!important;display:flex;align-items:center;justify-content:center}
 
-@font-face{font-family:'HuninnTitle';src:url(huninn-title.woff2) format('woff2');font-display:swap}
 /* 第 6 輪：分類／回饋規則＝橢圓 pill（同一元件），選到＝⑤色塊＋黑框；A、B 外框模式下 chip 都照規範 §4.1 */
-html[data-border="A"] .b.chip:not(.play){--bw:1.6px;--bc:#2a2522;border-radius:19px 15px 20px 14px / 15px 20px 14px 19px}
-html[data-border="A"] .b.chip.on:not(.play){background:transparent;font-weight:700}
-html[data-border="A"] .b.chip.on:not(.play)::before{display:block}
-html[data-border="A"] .b.chip:not(.on):not(.play){--bc:#6b6b70}
+.b.chip:not(.play){--bw:1.6px;--bc:#2a2522;border-radius:19px 15px 20px 14px / 15px 20px 14px 19px}
+.b.chip.on:not(.play){background:transparent;font-weight:700}
+.b.chip.on:not(.play)::before{display:block}
+.b.chip:not(.on):not(.play){--bc:#6b6b70}
 .pills{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;padding:4px 18px 8px 2px;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
 .pills.drag{cursor:grabbing;scroll-snap-type:none}
 .pills::-webkit-scrollbar{display:none}
@@ -399,6 +391,19 @@ html[data-border="A"] .b.chip:not(.on):not(.play){--bc:#6b6b70}
 .dlg.calc .keys .cl{min-height:clamp(38px,5.4vh,44px)}
 .dlg.calc .df{padding:6px 16px 10px}
 .dlg.calc .df .b{min-height:clamp(44px,6vh,52px)}
+.ttl{display:block;height:42px;width:auto}
+@media (max-width:1023px){.ttl{height:32px}}
+
+/* 第 7 輪：pill／chip 一律橢圓（不受卡片樣式影響）；桌面分類換行全部顯示；手機邊緣淡出＋小箭頭 */
+.b.chip,.b.pill,.b.chip.play{border-radius:999px!important}
+.catwrap{position:relative}
+.catwrap::after{content:"›";position:absolute;right:6px;bottom:22px;font-size:26px;font-weight:800;line-height:1;color:#2a2522;pointer-events:none;opacity:.75}
+.catwrap[data-end="1"]::after{display:none}
+.catwrap[data-end="1"] .pills{-webkit-mask-image:none;mask-image:none}
+@media (min-width:1024px){
+  .pills:not(.wrap){flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;cursor:auto;padding-right:14px;row-gap:8px}
+  .catwrap::after{display:none}
+}
 /* ===== 手機 <1024 ===== */
 @media (max-width:1023px){
   .dlg,.dlg.sm,.dlg.lg{min-width:0}
@@ -406,7 +411,7 @@ html[data-border="A"] .b.chip:not(.on):not(.play){--bc:#6b6b70}
   .shell{display:block}
   .content{padding:0 16px 120px}
   .pagehead{top:0;margin:0 -16px;padding:0 16px;grid-template-columns:84px 1fr 84px}
-  .pagehead h1{grid-column:2;text-align:center;font-size:25px;font-weight:400;justify-content:center}
+  .pagehead h1{grid-column:2;text-align:center;font-size:17px;font-weight:500;justify-content:center}
   .pagehead .l{display:inline-flex;grid-column:1}
   .pagehead .r{display:inline-flex;grid-column:3;justify-self:end}
   .pagehead .only-d{display:none}
@@ -426,11 +431,6 @@ html[data-border="A"] .b.chip:not(.on):not(.play){--bc:#6b6b70}
 </head>
 <body>
 
-<div class="proto" role="group" aria-label="prototype 設定">
-  <b>卡片風格：</b>
-  <button type="button" class="b chip on" data-act="border" data-v="A" aria-pressed="true">A 簡潔細線</button>
-  <button type="button" class="b chip" data-act="border" data-v="B" aria-pressed="false">B 手繪黑框</button>
-</div>
 
 <header class="banner" id="banner">
   <img src="brand-wordmark.svg" alt="日記斗金">
@@ -534,8 +534,6 @@ if(P.type==='income'&&P.fill==='1'){S.cat={major:'薪資',sub:'',i:'💼'};S.amt
 if(P.inst==='1')S.inst.on=true;
 if(P.rate==='1'){S.inst.rateOn=true;S.inst.rate='5'}
 if(P.foreign==='1'){S.cur='USD';S.amt=S.amt||'100'}
-function setBorder(v){document.documentElement.dataset.border=v;document.querySelectorAll('.proto .chip').forEach(function(b){var on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
-if(P.border==='B')setBorder('B');
 
 function cats(){return CATS[S.type==='income'?'income':'expense']}
 function acct(id){return ACCS.filter(function(a){return a.id===id})[0]||null}
@@ -571,7 +569,7 @@ function render(){
  var amtColor=t==='expense'?'var(--exp)':t==='income'?'var(--inc)':'var(--trf)';
  var typeBtns=[['expense','支出'],['income','收入'],['transfer','轉帳']].map(function(r){return '<button type="button" role="tab" aria-selected="'+(t===r[0])+'" class="b chip play'+(t===r[0]?' on':'')+'" data-act="type" data-v="'+r[0]+'">'+r[1]+'</button>'}).join('');
  h+='<div class="pagehead" id="pagehead"><button type="button" class="b ib back l" aria-label="返回上一層" data-act="back">'+ICON_BACK+'<span class="bt">返回</span></button>'+
-    '<h1>記一筆<span class="only-d">'+infoBtn('page')+'</span></h1><span class="r">'+infoBtn('page')+'</span></div>';
+    '<h1><img class="ttl" src="title-記一筆.svg" alt="記一筆"><span class="only-d">'+infoBtn('page')+'</span></h1><span class="r">'+infoBtn('page')+'</span></div>';
  var srcCard=S.source?'<section class="src full-row"><h3 class="sh0">來源資訊</h3><dl><dt>來源</dt><dd>Gmail 通知信</dd><dt>寄件者</dt><dd>台新銀行</dd><dt>收到的時間</dt><dd>2026/12/8 21:14</dd><dt>原文</dt><dd>消費通知：範例商家 NT$1,200</dd></dl></section>':'';
 
  /* ① 關鍵資訊卡：類型＋金額（金額呈現同現行：NT$ 鈕＋置中 44px 數字，點了開計算機）*/
@@ -642,7 +640,7 @@ function render(){
  $('#content').innerHTML=h;
  renderModal();
  window.scrollTo(sx,sy);
- var pl2=$('#pills');if(pl2){pl2.scrollLeft=psl;var on=pl2.querySelector('.on');if(on&&!psl){var l=on.offsetLeft-24;if(l>0)pl2.scrollLeft=l}}
+ var pl2=$('#pills');if(pl2){pl2.scrollLeft=psl;setTimeout(function(){pillEnd(pl2)},0);var on=pl2.querySelector('.on');if(on&&!psl){var l=on.offsetLeft-24;if(l>0)pl2.scrollLeft=l}}
  var ph=$('#pagehead');if(ph)ph.classList.toggle('scrolled',window.scrollY>4);
  if(keepId&&!S.modal){var el=document.getElementById(keepId);if(el){el.focus({preventScroll:true});if(ss!=null&&el.setSelectionRange){try{el.setSelectionRange(ss,se)}catch(e){}}}}
 }
@@ -771,7 +769,6 @@ document.addEventListener('click',function(ev){
  var t=ev.target.closest('[data-act]');if(!t)return;var act=t.dataset.act,v=t.dataset.v;
  if(act==='ovclose'&&ev.target!==t)return;
  switch(act){
-  case 'border':setBorder(v);break;
   case 'type':S.type=v;S.errors={};if(v==='transfer'){S.cat=null;S.cur='TWD'}else if(S.cat&&!cats().some(function(c){return c.n===S.cat.major}))S.cat=null;render();break;
   case 'open':if(t.dataset.m==='calc'&&ev.type==='click'&&false){}if(t.dataset.m==='cat'){S.catMajor=null;S.catQ=''}if(t.dataset.m==='calc')S.calc.expr=S.amt||'';if(['acc','from','to'].indexOf(t.dataset.m)>-1)S.accQ='';if(t.dataset.m==='cur')S.curQ='';S.tplErr='';openModal(t.dataset.m,t);break;
   case 'info':S.infoKey=t.dataset.k;openModal('info',t);break;
@@ -856,6 +853,8 @@ document.addEventListener('keydown',function(ev){
  document.addEventListener('click',function(e){if(mv){e.stopPropagation();e.preventDefault()}},true);
  document.addEventListener('wheel',function(e){var p=e.target.closest&&e.target.closest('.pills:not(.wrap)');if(p&&p.scrollWidth>p.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){p.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
 })();
+function pillEnd(p){var w=p&&p.closest('.catwrap');if(w)w.dataset.end=(p.scrollLeft+p.clientWidth>=p.scrollWidth-4)?'1':'0'}
+document.addEventListener('scroll',function(e){if(e.target&&e.target.id==='pills')pillEnd(e.target)},true);
 window.addEventListener('scroll',function(){var h=$('#pagehead');if(h)h.classList.toggle('scrolled',window.scrollY>4)},{passive:true});
 
 /* ---------- 起始狀態 ---------- */
