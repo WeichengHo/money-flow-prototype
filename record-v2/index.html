@@ -13,6 +13,7 @@
     acc=card（選信用卡）  inst=1（分期開）  rate=1（有利息）  foreign=1（美元）  photos=0..5  bullet=sym（說明改用 • 符號）  tpl=0（無範本）  source=1（來源資訊）
     open=cat|catsub|catadd|acc|from|to|cur|calc|date|tpl|tplSave|photo|crop|viewer|info|confirm   del=1（照片刪除確認）  scroll=px
 -->
+<link rel="stylesheet" href="../shared/components.css">
 <style>:root{--fh:40px;--fch:36px;--frow:40px}
 :root{
   --bc:#2a2522; --bw:1.8px;
@@ -49,9 +50,6 @@ button{cursor:pointer;background:none;border:0}
 .b.chip.on{font-weight:700}
 .b.chip.on::before{display:block;--it:5px;--ir:-3px;--ib:-3px;--il:4px;--c:var(--paint-main)}
 .b.ib{width:48px;height:48px;padding:0;--c:var(--paint-now)}
-.b.back{--c:#f3cf5c}
-.b.ib.back{width:auto;min-width:48px;padding:0 12px 0 6px}
-.b.back .bt{font-size:14px;font-weight:700}
 .b.xl{min-height:52px;font-size:17px;padding:6px 28px}
 .b.sm{min-height:44px;font-size:14px;padding:6px 12px}
 .b.ib[data-act=info] img{width:26px;height:26px;display:block}
@@ -61,8 +59,6 @@ button{cursor:pointer;background:none;border:0}
 /* ===== 頂 banner（電腦；§4.3）===== */
 .banner{position:sticky;top:0;z-index:40;height:62px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 4px rgba(0,0,0,.05);display:flex;align-items:center;justify-content:space-between;padding:0 16px}
 .banner img{height:52px;width:auto;display:block}
-.bell{position:relative}
-.badge{position:absolute;z-index:2;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:#c8322a;border:1.8px solid var(--bc);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px}
 .shell{display:grid;grid-template-columns:200px minmax(0,1fr)}
 .side{position:sticky;top:62px;align-self:start;height:calc(100vh - 62px);border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:10px}
 .side .b{justify-content:flex-start;width:100%}
@@ -71,10 +67,6 @@ button{cursor:pointer;background:none;border:0}
 .content{max-width:960px;margin:0 auto;padding:0 24px 24px}
 
 /* ===== 頁首（§4.4：58px、捲動後才出髮線）===== */
-.pagehead{position:sticky;top:62px;z-index:30;height:58px;background:#fff;display:grid;grid-template-columns:1fr auto;align-items:center;border-bottom:1px solid transparent;margin:0 -24px;padding:0 24px}
-.pagehead.scrolled{border-bottom-color:var(--line)}
-.pagehead h1{grid-column:1;text-align:left;font-size:22px;font-weight:700;display:flex;align-items:center;gap:10px}
-.pagehead .l,.pagehead .r{display:none}
 
 /* ===== 卡片（定案：細線 #e5e5ea 1px、圓角 14px）===== */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-top:8px}
@@ -155,8 +147,6 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
 .sumerr{background:var(--tint-dng)}
 
 /* ===== 存檔列 ===== */
-.savebar{position:sticky;bottom:0;z-index:25;display:flex;justify-content:flex-end;align-items:center;gap:14px;padding:14px 0 16px;margin-top:20px;background:#fff;border-top:1px solid var(--line)}
-.savebar .b.xl{min-width:180px}
 
 /* ===== 對話框（電腦置中 480–560／手機底部抽屜）===== */
 .ov{position:fixed;inset:0;background:rgba(28,28,30,.4);z-index:100;display:flex;align-items:center;justify-content:center;padding:24px}
@@ -235,7 +225,6 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
 .bgrid{display:flex;flex-direction:column;gap:8px}
 @media (min-width:1024px){
   .side{height:calc(100vh - 62px)}
-  .pagehead{height:52px}
   .grid{gap:14px;margin-top:2px}
   .col{gap:14px}
   .card{padding:6px 14px 12px;gap:10px}
@@ -263,7 +252,6 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
   .sub{padding:10px;gap:10px}
   .thumbs{gap:10px}
   .th{width:60px;height:60px}
-  .savebar{padding:10px 0 12px;margin-top:12px}
   .conv{padding:8px 10px}
   .content{padding-bottom:12px}
 }
@@ -338,7 +326,6 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
 .b.chip.on:not(.play)::before{display:none}
 .b.ib{border-radius:12px;--bc:transparent}
 .b.ib svg{stroke:#2a2522}
-.b.ib.back{--bc:var(--dis-line)}
 .b:disabled{--bc:var(--dis-line);background:var(--dis-block)}
 .tg,.chk,.item,.cnt{border:1px solid var(--dis-line);border-radius:12px}
 .item{background:#fff}
@@ -353,7 +340,6 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
 .conv,.future,.tagm{border-width:0}
 .err::before{border:1px solid var(--dng-text)}
 .toast::after{border-width:1px}
-.badge{border-width:1px}
 .pagehead.scrolled{border-bottom-color:var(--line)}
 /* 童趣小巧思 */
 .play{--bw:1.8px}
@@ -438,13 +424,7 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
 .catwrap .pills{flex:1;min-width:0;padding-left:2px}
 .catwrap::after{top:50%;bottom:auto;transform:translateY(-50%)}
 @media (min-width:1024px){.catwrap{align-items:flex-start}.catwrap .k{padding-top:11px}}
-.savebar .tplb{min-width:150px;font-weight:600}
-@media (max-width:1023px){.savebar .tplb{flex:1;min-width:0;font-size:15px;padding:6px 8px}.savebar .b.pri{flex:1.5}}
 /* 第 12 輪：只有說明 ⓘ 與計算機維持純圖示（無框無底）；關閉 ×、上一層、待確認 退回第 9 輪有框樣式 */
-.b.ib[data-act=info],.b.calcb{background:none;box-shadow:none;border:0;min-width:44px}
-.b.ib[data-act=info]::before,.b.ib[data-act=info]::after,.b.calcb::before,.b.calcb::after{display:none}
-.b.ib[data-act=info]:active,.b.calcb:active{transform:none}
-.b.ib[data-act=info]:focus-visible,.b.calcb:focus-visible{outline:2px solid #1c1c1e;outline-offset:-4px;border-radius:50%}
 .b.calcb{min-width:48px;min-height:48px}
 /* ===== 手機 <1024 ===== */
 @media (max-width:1023px){
@@ -452,17 +432,9 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
   .banner,.side{display:none}
   .shell{display:block}
   .content{padding:0 16px 120px}
-  .pagehead{top:0;margin:0 -16px;padding:0 16px;grid-template-columns:84px 1fr 84px}
-  .pagehead h1{grid-column:2;text-align:center;font-size:17px;font-weight:500;justify-content:center}
-  .pagehead .l{display:inline-flex;grid-column:1}
-  .pagehead .r{display:inline-flex;grid-column:3;justify-self:end}
-  .pagehead .only-d{display:none}
   .grid{display:flex;flex-direction:column;align-items:stretch;gap:10px}
   .col{gap:10px}
   .content{padding-bottom:96px}
-  .savebar{position:fixed;left:0;right:0;bottom:0;margin:0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);z-index:60}
-  .savebar .b.xl{flex:1;min-width:0}
-  .savebar .only-d{display:none}
   .ov{align-items:flex-end;padding:0}
   .dlg{width:100%!important;max-width:none;border-radius:20px 20px 0 0;border-bottom:0;max-height:82vh}
   .dlg::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--dis-line);margin:8px auto 0}
