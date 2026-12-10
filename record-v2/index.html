@@ -624,7 +624,7 @@ function render(){
  var amtColor=t==='expense'?'var(--exp)':t==='income'?'var(--inc)':'var(--trf)';
  var typeBtns=[['expense','支出'],['income','收入'],['transfer','轉帳']].map(function(r){return '<button type="button" role="tab" aria-selected="'+(t===r[0])+'" class="b chip play'+(t===r[0]?' on':'')+'" data-act="type" data-v="'+r[0]+'">'+r[1]+'</button>'}).join('');
  h+='<div class="pagehead" id="pagehead"><button type="button" class="b ib back l" aria-label="返回上一層" data-act="back">'+ICON_BACK+'<span class="bt">返回</span></button>'+
-    '<h1><img class="ttl" src="title-記一筆.svg" alt="記一筆"><span class="only-d">'+infoBtn('page')+'</span></h1><span class="r">'+infoBtn('page')+'</span></div>';
+    '<h1><img class="ttl" src="title-記一筆.png" height="42" alt="記一筆"><span class="only-d">'+infoBtn('page')+'</span></h1><span class="r">'+infoBtn('page')+'</span></div>';
  var srcCard=S.source?'<section class="src full-row"><h3 class="sh0">來源資訊</h3><dl><dt>來源</dt><dd>Gmail 通知信</dd><dt>寄件者</dt><dd>台新銀行</dd><dt>收到的時間</dt><dd>2026/12/8 21:14</dd><dt>原文</dt><dd>消費通知：範例商家 NT$1,200</dd></dl></section>':'';
 
  /* ① 關鍵資訊卡：類型＋金額（金額呈現同現行：NT$ 鈕＋置中 44px 數字，點了開計算機）*/
