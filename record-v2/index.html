@@ -475,12 +475,12 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
 .accchips{display:flex;flex-wrap:wrap;gap:8px}
 .b.chip.accchip{min-height:36px;padding:4px 12px;font-size:15px;display:inline-flex;align-items:center;gap:6px}
 .accchip .ai{display:inline-flex;line-height:1}.accchip .ai .cic{width:22px;height:22px}.accchip small{font-size:11px;color:var(--muted)}
-@media (max-width:1023px){.dlg.accsheet{height:33.333vh;max-height:33.333vh}
- .dlg.accsheet::before{position:absolute;top:4px;left:50%;transform:translateX(-50%);margin:0;height:4px;width:40px}
- .dlg.accsheet>.dh{grid-template-columns:36px 1fr 36px;gap:4px;padding:8px 10px 2px;min-height:0}
- .dlg.accsheet>.dh h3{font-size:16px;line-height:1.2}
- .dlg.accsheet>.dh .ib{width:36px;height:36px;min-height:36px;min-width:36px;padding:0}
- .dlg.accsheet .db{padding-top:2px}}
+/* 913：選帳戶抽屜無標題、無拖拉條，只留右上 × */
+.dlg.accsheet::before{display:none!important}
+.dlg.accsheet>.accx{position:absolute;top:8px;right:8px;width:36px;height:36px;min-width:36px;min-height:36px;padding:0;z-index:2}
+.dlg.accsheet .db{padding-top:8px}
+.dlg.accsheet .accgrp:first-child .gh{padding-right:44px}
+@media (max-width:1023px){.dlg.accsheet{height:33.333vh;max-height:33.333vh}}
 </style>
 </head>
 <body>
@@ -702,8 +702,8 @@ function render(){
 /* ---------- 對話框 ---------- */
 function dlg(title,body,opt){opt=opt||{};
  return '<div class="ov" data-act="ovclose"><div class="dlg'+(opt.cls?' '+opt.cls:'')+'" role="dialog" aria-modal="true" aria-label="'+esc(title)+'" tabindex="-1">'+
- '<div class="dh">'+(opt.back?'<button type="button" class="b ib" data-act="mback" aria-label="上一層">'+ICON_BACK+'</button>':'<span></span>')+'<h3>'+title+'</h3>'+
- '<button type="button" class="b ib" data-act="close" aria-label="關閉">'+ICON_X+'</button></div>'+
+ (opt.cls==='accsheet'?'<button type="button" class="b ib accx" data-act="close" aria-label="關閉">'+ICON_X+'</button>':'<div class="dh">'+(opt.back?'<button type="button" class="b ib" data-act="mback" aria-label="上一層">'+ICON_BACK+'</button>':'<span></span>')+'<h3>'+title+'</h3>'+
+ '<button type="button" class="b ib" data-act="close" aria-label="關閉">'+ICON_X+'</button></div>')+
  (opt.search||'')+'<div class="db">'+body+'</div>'+(opt.foot||'')+'</div></div>'}
 function accImg(a){var f=a.type==='現金'?'money-bag':a.type==='信用卡'?'credit-card':'bank';return '<img class="cic" src="icons/'+f+'.svg" alt="" width="22" height="22">'}
 function accItem(a,sel){return '<button type="button" class="item'+(sel?' sel':'')+'" data-act="pickacc" data-v="'+a.id+'"><span class="ic">'+accImg(a)+'</span><span class="t">'+esc(a.label)+'<small>'+(a.bank?a.bank+'・':'')+a.type+(a.cur!=='TWD'?'・'+a.cur:'')+'</small></span>'+(sel?'<span class="ck">✓</span>':'')+'</button>'}
