@@ -447,6 +447,7 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
 /* 941 欄位矮一點 */.row .b.chip,.chiprow .b.chip,.b.chip.pill{min-height:var(--fch,36px)}.catback{min-height:36px;margin:2px 0 6px 12px}
 .catv{display:inline-flex;align-items:center;gap:6px}.catv .cic{width:24px;height:24px}
 .cur937.catchip .ai .cic{width:26px;height:26px}
+#pp-take,#pp-pick{display:flex;align-items:center;justify-content:center;gap:8px}#pp-take .cic,#pp-pick .cic{width:24px;height:24px;flex:none}.item .ic .cic{width:26px;height:26px;display:block}
 </style>
 </head>
 <body>
@@ -529,6 +530,7 @@ var CATS={
 };
 var ICONF={'🍱':'food-bento','🚇':'subway','🏠':'home','🛍️':'shopping-bag','🎬':'clapper','💊':'pill','📚':'books','🎁':'gift-card','🧾':'receipt','🏛️':'gov-building','📦':'box','💼':'coin','📈':'trend-bars','💰':'money-bag'};
 function ICONOF(n){var c=cats().filter(function(x){return x.n===n})[0];return c?c.i:(S.cat&&S.cat.i)||''}
+function sIcon(f,w){return '<img class="cic" src="../shared/icons/'+f+'.svg" alt="" width="'+(w||22)+'" height="'+(w||22)+'">'}
 function catImg(e){var f=ICONF[e]||'box';return '<img class="cic" src="icons/'+f+'.svg" alt="" width="26" height="26">'}
 var CURS=[['TWD','新台幣','NT$'],['USD','美元','US$'],['JPY','日圓','JP¥'],['EUR','歐元','€'],['GBP','英鎊','£'],['HKD','港幣','HK$'],['CNY','人民幣','CN¥'],['KRW','韓元','₩'],['AUD','澳幣','A$'],['SGD','新加坡幣','S$'],['THB','泰銖','฿'],['CAD','加幣','C$']];
 var TPLS=[{id:1,n:'每天早餐',s:'支出・60・飲食 › 早餐・永豐'},{id:2,n:'月薪',s:'收入・50,000・薪資 › 月薪・永豐'}];
@@ -536,8 +538,8 @@ var BONUS=[{id:'b1',n:'海外消費加碼 3%',s:'這張卡、海外商家'},{id:
 function curSym(c){var x=CURS.filter(function(r){return r[0]===c})[0];return x?x[2]:c}
 
 var P={};location.hash.slice(1).split('&').forEach(function(s){var a=s.split('=');if(a[0])P[a[0]]=decodeURIComponent(a[1]||'')});
-var TODAY=new Date(2026,11,9);
-function ymd(d){return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()}
+var TODAY=new Date(2026,11,10);
+function ymd(d){return d.getFullYear()+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+('0'+d.getDate()).slice(-2)}
 function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
 var S={
  type:P.type||'expense', cur:'TWD', amt:'', cat:null, acc:'sinopac', from:'sinopac', to:null,
@@ -591,7 +593,7 @@ function render(){
  var typeBtns=[['expense','支出'],['income','收入'],['transfer','轉帳']].map(function(r){return '<button type="button" role="tab" aria-selected="'+(t===r[0])+'" class="b chip play'+(t===r[0]?' on':'')+'" data-act="type" data-v="'+r[0]+'">'+r[1]+'</button>'}).join('');
  h+='<div class="pagehead" id="pagehead"><button type="button" class="b ib back l" aria-label="返回上一層" data-act="back">'+ICON_BACK+'<span class="bt">返回</span></button>'+
     '<h1><img class="ttl" src="title-記一筆.png" height="42" alt="記一筆"><span class="only-d">'+infoBtn('page')+'</span></h1><span class="r">'+infoBtn('page')+'</span></div>';
- var srcCard=S.source?'<section class="src full-row"><h3 class="sh0">來源資訊</h3><dl><dt>來源</dt><dd>Gmail 通知信</dd><dt>寄件者</dt><dd>台新銀行</dd><dt>收到的時間</dt><dd>2026/12/8 21:14</dd><dt>原文</dt><dd>消費通知：範例商家 NT$1,200</dd></dl></section>':'';
+ var srcCard=S.source?'<section class="src full-row"><h3 class="sh0">來源資訊</h3><dl><dt>來源</dt><dd>Gmail 通知信</dd><dt>寄件者</dt><dd>台新銀行</dd><dt>收到的時間</dt><dd>2026/12/08 21:14</dd><dt>原文</dt><dd>消費通知：範例商家 NT$1,200</dd></dl></section>':'';
 
  /* ① 關鍵資訊卡：類型＋金額（金額呈現同現行：NT$ 鈕＋置中 44px 數字，點了開計算機）*/
  var amtLabel=instOn()?'總金額（分期本金）':'金額';
@@ -690,7 +692,7 @@ function renderModal(){
   html=dlg(title,b,{search:search,foot:'<div class="df"><button type="button" class="b" data-act="catadd">＋ 新增分類</button></div>',back:back});
  }else if(m==='catadd'){
   var A=S.catAdd,parents=cats().map(function(c){return c.n}).concat(['新大類']);
-  html=dlg('新增分類','<div class="fld"><div class="lb">大類</div><div class="presets">'+parents.map(function(n){return '<button type="button" class="b chip'+(A.parent===n?' on':'')+'" data-act="addparent" data-v="'+n+'">'+(n==='新大類'?'＋ 新的大類':n)+'</button>'}).join('')+'</div></div>'+
+  html=dlg('新增分類','<div class="fld"><div class="lb">大類</div><div class="presets">'+parents.map(function(n){return '<button type="button" class="b chip accchip catchip cur937'+(A.parent===n?' on':'')+'" data-act="addparent" data-v="'+n+'">'+'<span class="ai" aria-hidden="true">'+(n==='新大類'?sIcon('box',22):catImg((cats().filter(function(c){return c.n===n})[0]||{}).i))+'</span>'+(n==='新大類'?'＋ 新的大類':n)+'</button>'}).join('')+'</div></div>'+
    '<div class="fld"><label for="cn">名稱</label><input id="cn" class="inp" data-in="catName" maxlength="10" placeholder="例如：寵物" value="'+esc(A.name)+'"></div>'+
    '<div class="fld"><div class="lb">圖示<span class="opt">（一定要選一個）</span></div><div class="ico-grid">'+['🐶','🍜','🚗','🎮','💡','🧴','🎓','✈️'].map(function(i){return '<button type="button" class="b chip'+(A.icon===i?' on':'')+'" data-act="addicon" data-v="'+i+'" aria-label="'+i+'">'+i+'</button>'}).join('')+'</div></div>'+
    (A.err?'<div class="err" role="alert">'+A.err+'</div>':''),{back:true,foot:'<div class="df right"><button type="button" class="b" data-act="mback">取消</button><button type="button" class="b pri" data-act="catsave">儲存並選用</button></div>'});
@@ -727,11 +729,11 @@ function renderModal(){
   var v=S.dateVal,iso=v.getFullYear()+'-'+('0'+(v.getMonth()+1)).slice(-2)+'-'+('0'+v.getDate()).slice(-2);
   html=MFCal.html({title:'日期',today:[TODAY.getFullYear(),TODAY.getMonth()+1,TODAY.getDate()],sel:v.getFullYear()+'/'+('0'+(v.getMonth()+1)).slice(-2)+'/'+('0'+v.getDate()).slice(-2),fut:true,iconX:ICON_X,onPick:function(t){var p=t.split('/');S.dateVal=new Date(+p[0],+p[1]-1,+p[2]);S.dateMode=(ymd(S.dateVal)===ymd(TODAY))?'today':(ymd(S.dateVal)===ymd(addDays(TODAY,-1)))?'yest':'pick';S.modal=null;render()},onClose:function(){closeModal()}});
  }else if(m==='tpl'){
-  html=dlg('選範本',S.tplCount?TPLS.slice(0,S.tplCount).map(function(t){return '<button type="button" class="item" data-act="applytpl" data-v="'+t.id+'" data-testid="tpl-item"><span class="ic">'+(t.id===2?'💰':'🧾')+'</span><span class="t">'+t.n+'<small>'+t.s+'</small></span></button>'}).join(''):'<div class="empty"><span class="dd" aria-hidden="true">✦</span>還沒有範本，填好後按「存成範本」</div>',{cls:'sm'});
+  html=dlg('選範本',S.tplCount?TPLS.slice(0,S.tplCount).map(function(t){return '<button type="button" class="item" data-act="applytpl" data-v="'+t.id+'" data-testid="tpl-item"><span class="ic">'+sIcon(t.id===2?'money-bag':'receipt',26)+'</span><span class="t">'+t.n+'<small>'+t.s+'</small></span></button>'}).join(''):'<div class="empty"><span class="dd" aria-hidden="true">✦</span>還沒有範本，填好後按「存成範本」</div>',{cls:'sm'});
  }else if(m==='tplSave'){
   html=dlg('存成範本','<div class="fld"><label for="tn">名稱</label><input id="tn" class="inp" data-in="tplName" maxlength="20" placeholder="例如：每天早餐" value="'+esc(S.tplName)+'"></div>'+(S.tplErr?'<div class="err" role="alert">'+S.tplErr+'</div>':''),{cls:'sm',foot:'<div class="df right"><button type="button" class="b" data-act="close">取消</button><button type="button" class="b pri" data-act="tplok">儲存範本</button></div>'});
  }else if(m==='photo'){
-  html=dlg('加照片','<button type="button" class="b pri xl full" data-act="photoadd" id="pp-take">拍照</button><button type="button" class="b xl full" data-act="photoadd" id="pp-pick">從相簿上傳</button>',{cls:'sm',foot:'<div class="df"><button type="button" class="b" data-act="close">取消</button></div>'});
+  html=dlg('加照片','<button type="button" class="b pri xl full" data-act="photoadd" id="pp-take">'+sIcon('camera',24)+'<span>拍照</span></button><button type="button" class="b xl full" data-act="photoadd" id="pp-pick">'+sIcon('album',24)+'<span>從相簿上傳</span></button>',{cls:'sm',foot:'<div class="df"><button type="button" class="b" data-act="close">取消</button></div>'});
  }else if(m==='crop'){
   html=dlg('裁切照片（1／1）','<div class="crop"><i></i></div>',{cls:'sm',foot:'<div class="df right"><button type="button" class="b" data-act="close">取消</button><button type="button" class="b" data-act="cropok">不裁切</button><button type="button" class="b pri" data-act="cropok">套用裁切</button></div>'});
  }else if(m==='viewer'){
