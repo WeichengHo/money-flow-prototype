@@ -819,7 +819,9 @@ body{padding-bottom:0}
 .bnk951 .ai{display:inline-flex;line-height:0}.bnk951 .ai img{width:26px;height:26px;display:block}
 .dlg.adjsheet{height:auto!important;max-height:86vh!important}
 .dlg.adjsheet>.dh{padding:12px 56px 8px}
-.dlg.adjsheet .db{padding:12px 16px 8px;gap:10px;overflow-y:auto}.dlg.adjsheet .fld{gap:4px}.adjsheet .ro{display:flex;align-items:center;min-height:40px;padding:0 2px;font-size:16px}
+.dlg.adjsheet .db{padding:12px 16px 8px;gap:12px;overflow-y:auto}.dlg.adjsheet .fld{gap:6px}.adjsheet .ro{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 2px;font-size:16px}.adjsheet .ro img{width:26px;height:26px;display:block;flex:none}
+.adjsheet .fld>.lb{align-self:flex-start;background:var(--tint-sec-lo);border-radius:8px;padding:2px 10px;min-height:24px;font-size:13px}
+.adjsheet .vv{display:flex;align-items:center;min-height:40px;padding:0 2px}.adjsheet .inl .cur{display:inline-flex;align-items:center;gap:4px;flex:none}.adjsheet .cur svg{width:28px;height:28px;display:block}.adjsheet .cur .cc{font-size:15px}
 .dlg.adjsheet .df{border-top:0;padding:4px 16px 16px}.dlg.adjsheet .df .b{flex:1}
 .adjsheet .cur{font-weight:700}.adjsheet .pv{font-size:14px;min-height:24px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 .adjsheet .pv b.neg{color:#c0392b}.adjsheet .pv b.pos{color:#2f7d4f}.adjsheet .bad{color:#c0392b}
@@ -907,14 +909,15 @@ document.addEventListener('click',function(){setTimeout(applyCur,60)});applyCur(
 r915();
 </script><script>document.addEventListener("click",function(e){var r=e.target.closest("#arcRow");if(!r)return;e.preventDefault();var l=document.getElementById("arcList");l.hidden=!l.hidden;r.setAttribute("aria-expanded",String(!l.hidden))},true)</script><script>(function(){var c=document.getElementById('t935');function ap(){document.body.classList.toggle('demo-del-no',c.checked);try{sessionStorage.setItem('del936',c.checked?'1':'0')}catch(e){}}var q=new URLSearchParams(location.search).get('del'),v=q||((function(){try{return sessionStorage.getItem('del936')}catch(e){}})());c.checked=!(v==='0'||v==='ok');ap();c.addEventListener('change',ap)})()</script><script id="s951">(function(){
 var num=function(t){return +String(t).replace(/[^\d]/g,'')};
-function fmt(n){return 'NT$'+Math.abs(n).toLocaleString('en-US')}
+function fmt(n){return (CTX?CTX.cu.sym:'NT$')+Math.abs(n).toLocaleString('en-US')}
 var CTX=null;
-function ctx(pg){var card=pg.id==='p03';
- if(card){var el=pg.querySelector('.a.neg');return {card:1,name:'永豐信用卡',cur:num(el.textContent),el:el}}
- var h=pg.querySelector('.hint');return {card:0,name:'永豐',cur:num(h.textContent.replace(/（.*/,'')),el:h}}
+function curOf(pg){var a=pg.querySelector('a.act[data-adj]'),code=(new URLSearchParams(location.search).get('adjcur')||(a&&a.dataset.cur)||pg.dataset.cur||'TWD').toUpperCase();var x=CURS2.filter(function(c){return c[0]===code})[0]||CURS2[0];return {code:x[0],name:x[1],sym:x[2]}}
+function ctx(pg){var card=pg.id==='p03',cu=curOf(pg);
+ if(card){var el=pg.querySelector('.a.neg');return {card:1,name:'永豐信用卡',icon:'credit-card',cu:cu,cur:num(el.textContent),el:el}}
+ var h=pg.querySelector('.hint');return {card:0,name:'永豐',icon:'bank',cu:cu,cur:num(h.textContent.replace(/（.*/,'')),el:h}}
 function open(pg){CTX=ctx(pg);var c=CTX,lab='調整後';
  var X='<button type="button" class="b ib accx" data-pkclose aria-label="關閉">'+ICON_X+'</button>';
- document.getElementById('layer').innerHTML='<div class="ov" data-pkclose><div class="dlg accsheet adjsheet" role="dialog" aria-modal="true" aria-label="調整餘額" tabindex="-1">'+X+'<div class="dh"><span></span><h3>調整餘額</h3><span></span></div><div class="db"><div class="fld"><div class="lb">帳戶</div><div class="ro">'+c.name+'</div></div><div class="fld"><div class="lb">'+'調整前'+'</div><div class="vv" id="adjcur">'+fmt(c.cur)+'</div></div><div class="fld"><div class="lb">'+lab+'</div><div class="inl"><span class="cur">台幣</span><input class="inp" id="adjin" inputmode="decimal" placeholder="'+(c.card?'銀行帳單上的欠款':'銀行／錢包裡實際的數字')+'" autocomplete="off"></div></div><div class="fld"><div class="lb">備註</div><input class="inp" id="adjnote" maxlength="200" placeholder="最多 200 字"></div><div class="pv" id="adjpv" aria-live="polite"><span class="hint">填入後會顯示差額</span></div></div><div class="df"><button type="button" class="b pri" id="adjsave" disabled>存檔</button></div></div></div>';
+ document.getElementById('layer').innerHTML='<div class="ov" data-pkclose><div class="dlg accsheet adjsheet" role="dialog" aria-modal="true" aria-label="調整餘額" tabindex="-1">'+X+'<div class="dh"><span></span><h3>調整餘額</h3><span></span></div><div class="db"><div class="fld"><div class="lb">帳戶</div><div class="ro"><img src="icons/'+c.icon+'.svg" alt="">'+c.name+'</div></div><div class="fld"><div class="lb">'+'調整前'+'</div><div class="vv" id="adjcur">'+fmt(c.cur)+'</div></div><div class="fld"><div class="lb">'+lab+'</div><div class="inl"><span class="cur" role="img" aria-label="幣別 '+c.cu.name+'">'+coinSvg(c.cu.sym)+'<span class="cc">'+c.cu.code+'</span></span><input class="inp" id="adjin" inputmode="decimal" placeholder="'+(c.card?'銀行帳單上的欠款':'銀行／錢包裡實際的數字')+'" autocomplete="off"></div></div><div class="fld"><div class="lb">備註</div><input class="inp" id="adjnote" maxlength="200" placeholder="最多 200 字"></div><div class="pv" id="adjpv" aria-live="polite"><span class="hint">填入後會顯示差額</span></div></div><div class="df"><button type="button" class="b pri" id="adjsave" disabled>存檔</button></div></div></div>';
  var d=document.querySelector('#layer .dlg');if(d)d.focus()}
 function calc(){var i=document.getElementById('adjin'),pv=document.getElementById('adjpv'),sv=document.getElementById('adjsave');if(!i)return;var t=i.value.replace(/,/g,'').trim(),c=CTX,lab='調整後';sv.disabled=true;sv.dataset.diff='';
  if(t===''){pv.innerHTML='<span class="hint">填入後會顯示差額</span>';return}
@@ -926,7 +929,7 @@ function calc(){var i=document.getElementById('adjin'),pv=document.getElementByI
 document.addEventListener('input',function(e){if(e.target.id==='adjin')calc()});
 document.addEventListener('click',function(e){
  var sv=e.target.closest('#adjsave');if(sv){e.preventDefault();e.stopPropagation();if(sv.disabled)return;var c=CTX,diff=+sv.dataset.diff,act=+sv.dataset.act;
-  if(c.card)c.el.textContent='$'+act.toLocaleString('en-US');else c.el.innerHTML='目前餘額 <span class="cs">NT$</span>'+act.toLocaleString('en-US')+'（期初＋記帳）';
+  if(c.card)c.el.textContent='$'+act.toLocaleString('en-US');else c.el.innerHTML='目前餘額 <span class="cs">'+c.cu.sym+'</span>'+act.toLocaleString('en-US')+'（期初＋記帳）';
   pkClose();toast('已調整「'+c.name+'」'+(diff<0?'−':'＋')+fmt(diff));return}
  if(e.target.closest('[data-info]'))return;
  var a=e.target.closest('a.act[data-adj]');if(a){e.preventDefault();e.stopPropagation();open(a.closest('.pg'))}},true);
