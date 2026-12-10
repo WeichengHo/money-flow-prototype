@@ -54,6 +54,7 @@ button{cursor:pointer;background:none;border:0}
 .b.back .bt{font-size:14px;font-weight:700}
 .b.xl{min-height:52px;font-size:17px;padding:6px 28px}
 .b.sm{min-height:44px;font-size:14px;padding:6px 12px}
+.b.ib[data-act=info] img{width:26px;height:26px;display:block}
 .b svg{width:22px;height:22px;stroke:#2a2522;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .b.full{width:100%}
 
@@ -526,7 +527,7 @@ function coinSvg(c){var sy=curSym(c),n=sy.length,fs=n>=4?10.5:n===3?12.5:n===2?1
 window.__coin=function(c){return coinSvg(c)};window.__CURS=function(){return CURS};
 function fmtAmt(t){if(!t)return '';var p=String(t).split('.');return Number(p[0]||0).toLocaleString('en-US')+(p.length>1?'.'+p[1]:'')}
 function fmt(n){return Number(n).toLocaleString('en-US')}
-var ICON_INFO='<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><path d="M24 22v10"/><circle cx="24" cy="15.5" r="1.2" fill="#2a2522"/></svg>';
+var ICON_INFO='<img src="icons/info.svg" alt="" aria-hidden="true">';
 var ICON_CALC='<svg viewBox="0 0 48 48"><rect x="11" y="7" width="26" height="34" rx="4"/><path d="M17 16h14"/><path d="M17 25h2M24 25h2M31 25h0M17 33h2M24 33h2M31 33h0"/></svg>';
 var ICON_BACK='<svg viewBox="0 0 48 48"><path d="M29 10 15 24l14 14"/></svg>';
 var ICON_X='<svg viewBox="0 0 48 48"><path d="M13 13l22 22M35 13 13 35"/></svg>';
