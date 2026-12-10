@@ -443,7 +443,8 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
 .cursheet .pksearch,.cursheet .dsearch{padding:0}.cursheet .dsearch{padding:10px 52px 0 16px}.cursheet .db .pksearch .inp,.cursheet .dsearch .inp{min-height:36px;padding:4px 12px;font-size:15px}
 .b.chip.cur937{min-height:36px;padding:3px 12px 3px 6px;font-size:15px;display:inline-flex;align-items:center;gap:6px;border-radius:999px}.cur937 .ai{display:inline-flex;line-height:0}.cur937 .ai svg{width:28px;height:28px}
 .dlg.cursheet .accchips{gap:8px}
-/* 941 欄位矮一點 */.row .b.chip,.chiprow .b.chip,.b.chip.pill{min-height:var(--fch,36px)}.catv{display:inline-flex;align-items:center;gap:6px}.catv .cic{width:24px;height:24px}
+/* 941 欄位矮一點 */.row .b.chip,.chiprow .b.chip,.b.chip.pill{min-height:var(--fch,36px)}.catback{min-height:36px;margin:2px 0 6px 12px}
+.catv{display:inline-flex;align-items:center;gap:6px}.catv .cic{width:24px;height:24px}
 .cur937.catchip .ai .cic{width:26px;height:26px}
 </style>
 </head>
@@ -611,7 +612,7 @@ function render(){
  if(t!=='transfer'){
   if(P.noacc==='1')L+='<div class="rw"><a class="row" href="#" id="pk-noacc"><span class="k">帳戶</span><span class="v ph">請先新增帳戶</span><span class="chev">›</span></a></div>';
   else L+=pickRow('acc','帳戶',a?esc(a.label)+(a.cur!=='TWD'?'<small>'+a.cur+'</small>':''):'','請選一個',E.account);
-  var cv=S.cat?('<span class="catv">'+catImg(ICONOF(S.cat.major))+'<span>'+esc(S.cat.major)+'</span></span>'):'';
+  var cv=S.cat?('<span class="catv">'+catImg(ICONOF(S.cat.major))+'<span>'+esc(S.cat.major+(S.cat.sub?'・'+S.cat.sub:''))+'</span></span>'):'';
   L+=pickRow('catsheet','分類',cv,'請選一個',E.cat).replace('<span class="chev" aria-hidden="true">›</span>','<span class="chev" aria-hidden="true">▾</span>').replace('class="rw','id="catrw" class="rw');
  }else{
   var f=acct(S.from),to=acct(S.to);
@@ -703,8 +704,14 @@ function renderModal(){
   S.pickFor=m;
   html=dlg(tt,bd,{cls:'accsheet'});
  }else if(m==='catsheet'){
+  var M2=S.catMajor&&cats().filter(function(c){return c.n===S.catMajor})[0];
+  if(M2){var sb='<button type="button" class="b lnk catback" data-act="mback"><span aria-hidden="true">‹</span> 返回</button><div class="accchips">';
+   var chp=function(lbl,sub,on){return '<button type="button" class="b chip accchip cur937 catchip'+(on?' on':'')+'" aria-pressed="'+!!on+'" data-act="pickcat" data-major="'+M2.n+'" data-sub="'+sub+'"><span class="ai" aria-hidden="true">'+catImg(M2.i)+'</span>'+lbl+'</button>'};
+   sb+=chp(M2.n+'（不細分）','',S.cat&&S.cat.major===M2.n&&!S.cat.sub)+M2.s.map(function(x){return chp(x,x,S.cat&&S.cat.major===M2.n&&S.cat.sub===x)}).join('')+'</div>';
+   html=dlg(M2.n,sb,{cls:'accsheet cursheet'});
+  }else{
   var cc=cats().map(function(c){var on=S.cat&&S.cat.major===c.n;return '<button type="button" class="b chip accchip cur937 catchip'+(on?' on':'')+'" aria-pressed="'+!!on+'" data-act="catpick2" data-major="'+c.n+'"><span class="ai" aria-hidden="true">'+catImg(c.i)+'</span>'+c.n+'</button>'}).join('')+'<button type="button" class="b chip accchip cur937 catchip" data-act="catadd0"><span>＋ 新增</span></button>';
-  html=dlg('選分類','<div class="accchips">'+cc+'</div>',{cls:'accsheet cursheet'});
+  html=dlg('選分類','<div class="accchips">'+cc+'</div>',{cls:'accsheet cursheet'});}
  }else if(m==='cur'){
   var qc=S.curQ.trim(),lst=CURS.filter(function(c){return !qc||(c[0]+c[1]).indexOf(qc)>-1});
   lst=lst.filter(function(c){return S.favs.indexOf(c[0])>-1}).concat(lst.filter(function(c){return S.favs.indexOf(c[0])<0}));
@@ -794,7 +801,7 @@ document.addEventListener('click',function(ev){
  if(act==='ovclose'&&ev.target!==t)return;
  switch(act){
   case 'type':S.type=v;S.errors={};if(v==='transfer'){S.cat=null;S.cur='TWD'}else if(S.cat&&!cats().some(function(c){return c.n===S.cat.major}))S.cat=null;render();break;
-  case 'open':if(t.dataset.m==='calc'&&ev.type==='click'&&false){}if(t.dataset.m==='cat'){S.catMajor=null;S.catQ=''}if(t.dataset.m==='calc')S.calc.expr=S.amt||'';if(['acc','from','to'].indexOf(t.dataset.m)>-1)S.accQ='';if(t.dataset.m==='cur')S.curQ='';S.tplErr='';openModal(t.dataset.m,t);break;
+  case 'open':if(t.dataset.m==='calc'&&ev.type==='click'&&false){}if(t.dataset.m==='cat'||t.dataset.m==='catsheet'){S.catMajor=null;S.catQ=''}if(t.dataset.m==='calc')S.calc.expr=S.amt||'';if(['acc','from','to'].indexOf(t.dataset.m)>-1)S.accQ='';if(t.dataset.m==='cur')S.curQ='';S.tplErr='';openModal(t.dataset.m,t);break;
   case 'info':S.infoKey=t.dataset.k;openModal('info',t);break;
   case 'close':case 'ovclose':closeModal();break;
   case 'mback':if(S.modal==='catadd'){if(catDirty()){askConfirm({title:'要放棄新增的分類嗎？',msg:'已輸入的名稱和圖示會不見。',no:'繼續編輯',yes:'放棄',danger:true,kind:'catdiscard'});break}S.modal='catsheet'}else{S.catMajor=null;S.catQ=''}renderModal();focusDialog();break;
@@ -820,7 +827,7 @@ document.addEventListener('click',function(ev){
   case 'delno':S.delAsk=false;renderModal();focusDialog();break;
   case 'delyes':S.photos=Math.max(0,S.photos-1);S.delAsk=false;S.modal=null;render();toast('已刪除照片');break;
   case 'more':S.more=!S.more;render();break;
-  case 'catpick2':S.cat={major:t.dataset.major,sub:'',i:ICONOF(t.dataset.major)};delete S.errors.cat;S.modal=null;render();var pk2=$('#pk-catsheet');if(pk2)pk2.focus();break;
+  case 'catpick2':var Mq=cats().filter(function(c){return c.n===t.dataset.major})[0];if(Mq&&Mq.s&&Mq.s.length){S.catMajor=Mq.n;renderModal();focusDialog();break}S.cat={major:t.dataset.major,sub:'',i:ICONOF(t.dataset.major)};delete S.errors.cat;S.modal=null;render();var pk2=$('#pk-catsheet');if(pk2)pk2.focus();break;
   case 'catpick':S.cat={major:t.dataset.major,sub:'',i:cats().filter(function(c){return c.n===t.dataset.major})[0].i};delete S.errors.cat;render();break;
   case 'catadd0':S.catAdd={parent:'',name:'',icon:'',err:''};S.catMajor=null;S.modal='catadd';renderModal();focusDialog();break;
   case 'quickcat':var M2=cats().filter(function(c){return c.n===t.dataset.major})[0];S.cat={major:M2.n,sub:t.dataset.sub,i:M2.i};delete S.errors.cat;render();break;
