@@ -13,7 +13,7 @@
     acc=card（選信用卡）  inst=1（分期開）  rate=1（有利息）  foreign=1（美元）  photos=0..5  bullet=sym（說明改用 • 符號）  tpl=0（無範本）  source=1（來源資訊）
     open=cat|catsub|catadd|acc|from|to|cur|calc|date|tpl|tplSave|photo|crop|viewer|info|confirm   del=1（照片刪除確認）  scroll=px
 -->
-<style>
+<style>:root{--fh:40px;--fch:36px;--frow:40px}
 :root{
   --bc:#2a2522; --bw:1.8px;
   --paint-main:#ffd60a; --paint-sec:#cfe8f0; --paint-now:#8fc9da; --paint-dng:#f5b5b0;
@@ -94,11 +94,11 @@ button{cursor:pointer;background:none;border:0}
 .fld{display:flex;flex-direction:column;gap:6px;min-width:0}
 .fld>label,.fld>.lb{font-size:14px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:6px}
 .fld>label .opt,.lb .opt{font-size:12px;color:var(--muted);font-weight:400}
-.inp{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:8px 12px;border:1.5px solid var(--muted);border-radius:10px;background:#fff;text-align:left;font-size:16px;position:relative}
+.inp{display:flex;align-items:center;gap:8px;width:100%;min-height:var(--fh,40px);padding:6px 12px;border:1.5px solid var(--muted);border-radius:10px;background:#fff;text-align:left;font-size:16px;position:relative}
 .inp::placeholder{color:var(--muted);opacity:.85;font-weight:400}
 .inp:focus,.inp:focus-visible{border-color:#2a2522;box-shadow:0 0 0 1px #2a2522;outline:none}
 textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
-.pick{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;padding:8px 12px;border:var(--bw) solid var(--bc);border-radius:var(--br);background:var(--tint-sec);text-align:left;font-size:16px;font-weight:600;position:relative}
+.pick{display:flex;align-items:center;gap:8px;width:100%;min-height:var(--fh,40px);padding:6px 12px;border:var(--bw) solid var(--bc);border-radius:var(--br);background:var(--tint-sec);text-align:left;font-size:16px;font-weight:600;position:relative}
 .pick .v{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pick .v.ph{color:var(--muted);font-weight:400}
 .pick .v small{color:var(--muted);font-weight:400;margin-left:6px;font-size:13px}
@@ -120,7 +120,7 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
 .conv{border:var(--bw) solid var(--bc);border-radius:11px 8px 12px 9px;background:var(--tint-sec-lo);padding:10px 12px;font-size:14px;line-height:1.55;display:flex;flex-direction:column;gap:8px}
 .conv b{font-size:16px}
 .twd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.twd .inp{flex:1;min-width:120px;min-height:44px}
+.twd .inp{flex:1;min-width:120px;min-height:var(--fh,40px)}
 .tagm{font-size:12px;font-weight:600;border:var(--bw) solid var(--bc);border-radius:9px 7px 10px 7px;padding:0 6px;background:var(--tint-main)}
 .tplrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}
 .tplrow .lbl{font-size:14px;font-weight:600}
@@ -251,7 +251,7 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
   .b{min-height:40px}
   .b.xl{min-height:48px}
   .b.chip{padding:4px 12px}
-  .inp,.pick,.tg,.chk{min-height:40px;padding-top:4px;padding-bottom:4px}
+  .inp,.pick,.tg,.chk{min-height:var(--fh,40px);padding-top:4px;padding-bottom:4px}
   .amt .curb,.amt .num{min-height:52px}
   .amt .num{font-size:30px}
   .tplrow{padding-top:8px;gap:8px}
@@ -279,7 +279,7 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
 .amt2 input{flex:1;min-width:0;border:0;outline:0;font-size:44px;font-weight:800;text-align:center;background:transparent;font-family:inherit;cursor:pointer;padding:0;line-height:1.2}
 .amt2 input::placeholder{color:var(--muted);opacity:.7}
 .amt2 input:focus-visible{outline:2px solid #1c1c1e;outline-offset:2px;border-radius:8px}
-.row{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 14px;border-bottom:1px solid var(--line);text-align:left;background:transparent;color:inherit;text-decoration:none}
+.row{display:flex;align-items:center;gap:10px;width:100%;min-height:var(--frow,40px);padding:0 14px;border-bottom:1px solid var(--line);text-align:left;background:transparent;color:inherit;text-decoration:none}
 .card.list .rw:last-child>.row{border-bottom:0}
 .row .k{flex:none;width:48px;font-weight:700;font-size:14px}
 .row .v{flex:1;min-width:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
@@ -297,7 +297,7 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
 .rowhint{padding:6px 14px;border-bottom:1px solid var(--line)}
 .chiprow-unused{display:flex;gap:8px;overflow-x:auto;padding:2px 14px 8px;border-bottom:1px solid var(--line);scrollbar-width:none}
 .chiprow::-webkit-scrollbar{display:none}
-.chiprow .b{flex:none;min-height:44px}
+.chiprow .b{flex:none;min-height:var(--fch,36px)}
 .conv{border:0;background:var(--tint-sec-lo);border-radius:12px}
 .sub{border:0;background:var(--tint-sec-lo);border-radius:12px}
 .errbar{background:var(--tint-dng);border-radius:12px;padding:8px 12px}
@@ -320,9 +320,9 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
   .more-toggle{min-height:48px;pointer-events:none;cursor:default}
   .more-toggle .sum,.more-toggle>span[aria-hidden]{display:none}
   .more-body{display:block}
-  .row{min-height:44px}
+  .row{min-height:var(--frow,40px)}
   .chiprow{padding-bottom:6px;flex-wrap:wrap;overflow:visible}
-  .chiprow .b,.dchips .b{min-height:40px}
+  .chiprow .b,.dchips .b{min-height:var(--fch,36px)}
   .amt2 input{font-size:40px}
   .sec .sh{min-height:40px}
 }
@@ -489,7 +489,7 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
 .cursheet .pksearch,.cursheet .dsearch{padding:0}.cursheet .dsearch{padding:10px 52px 0 16px}.cursheet .db .pksearch .inp,.cursheet .dsearch .inp{min-height:36px;padding:4px 12px;font-size:15px}
 .b.chip.cur937{min-height:36px;padding:3px 12px 3px 6px;font-size:15px;display:inline-flex;align-items:center;gap:6px;border-radius:999px}.cur937 .ai{display:inline-flex;line-height:0}.cur937 .ai svg{width:28px;height:28px}
 .dlg.cursheet .accchips{gap:8px}
-</style>
+/* 941 欄位矮一點 */.row .b.chip,.chiprow .b.chip,.b.chip.pill{min-height:var(--fch,36px)}</style>
 </head>
 <body>
 
