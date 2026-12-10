@@ -1,8 +1,34 @@
 /* 949 共用元件（記一筆與帳戶兩份 prototype 共用，各頁以 <link href="../shared/components.css"> 載入）
    內容：頁首（返回鈕＋標題＋右側鈕）、鈴鐺角標、ⓘ/計算機鈕基底、存檔列。
    返回鈕一律「圖示＋返回」二字；電腦版（≥1024）頁首的返回鈕不顯示（.pagehead .l 預設 none，只在 <1024 顯示）。 */
+/* ===== 949 按鈕 ⑤（規範 3 章「按鈕塗色規則」、4.1；值取自 按鈕定案-A.html）=====
+   框線 #2a2522 1.8px 在上層（::after）、色塊整塊 50%（::before，inset 4px -4px -4px 5px）、可偏出框外。
+   九種：主要 .pri（含整寬 .full 新增列）、次要（預設 .b）、危險 .dng、文字連結 .lnk、移除連結 .lnk.dng、chip、圖示鈕 .ib、返回 .back、記一筆（.pri.xl／分頁 plus）。 */
+.b{position:relative;z-index:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 14px;font-weight:700;font-size:15px;line-height:1.2;
+  color:var(--text);background:transparent;border:var(--bw) solid transparent;border-radius:var(--br);
+  --bc:#2a2522;--c:var(--paint-sec);--it:4px;--ir:-4px;--ib:-4px;--il:5px;white-space:nowrap;text-decoration:none}
+.b::before{content:"";position:absolute;z-index:-1;inset:var(--it) var(--ir) var(--ib) var(--il);background:var(--c);opacity:.5;border-radius:var(--blob);transform:rotate(-.6deg)}
+.b::after{content:"";position:absolute;z-index:1;inset:calc(-1*var(--bw));border:var(--bw) solid var(--bc);border-radius:inherit;pointer-events:none}
+.b.pri{--c:var(--paint-main)}
+.b.dng{--c:var(--paint-dng);color:var(--dng-text)}
+.b:active:not(:disabled){transform:translate(2px,2px);--it:2px;--ir:-1px;--ib:-1px;--il:2px}
+.b:disabled,.b.dis{--bc:var(--dis-line);--c:var(--dis-block);color:var(--dis-text);cursor:not-allowed}
+.b.lnk{min-width:64px;font-size:14px;font-weight:600}
+.b.chip{font-weight:400;--bw:1.6px;border-radius:19px 15px 20px 14px / 15px 20px 14px 19px}
+.b.chip::before{display:none}
+.b.chip.on{font-weight:700}
+.b.chip.on::before{display:block;--it:5px;--ir:-3px;--ib:-3px;--il:4px;--c:var(--paint-main)}
+.b.ib{width:48px;height:48px;padding:0;--c:var(--paint-now)}
+.b.xl{min-height:52px;font-size:17px;padding:6px 28px}
+.b.sm{min-height:44px;font-size:14px;padding:6px 12px}
+.b svg{width:22px;height:22px;stroke:#2a2522;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.b.full{width:100%}
+/* 返回鈕（⑤）：黃塊 #f3cf5c 50%＋深框，優先於頁面的「少框」覆蓋（.b:not(.pri)… 細灰框） */
+.b.ib.back:not(.pri):not(.dng):not(.play){--bw:1.8px;--bc:#2a2522;--c:#f3cf5c;border-radius:var(--br);font-weight:700}
+.b.ib.back:not(.pri):not(.dng):not(.play)::before{display:block}
+/* ===== 以下：頁首、鈴鐺、存檔列、ⓘ ===== */
 .b.back{--c:#f3cf5c}
-.b.ib.back{--c:#f3cf5c;width:auto;min-width:48px;padding:0 12px 0 6px;--bc:var(--dis-line)}
+.b.ib.back{--c:#f3cf5c;width:auto;min-width:48px;padding:0 12px 0 6px}
 .b.back .bt{font-size:14px;font-weight:700;display:inline}
 .bell{position:relative}
 .badge{position:absolute;z-index:2;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:#c8322a;border:1px solid var(--bc);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px}
