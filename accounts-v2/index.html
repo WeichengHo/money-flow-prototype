@@ -879,7 +879,9 @@ if(name==='幣別'){var draw=function(q){return CURS2.filter(function(c){return 
 L.innerHTML='<div class="ov" data-pkclose><div class="dlg accsheet cursheet" role="dialog" aria-modal="true" aria-label="選幣別" tabindex="-1">'+X+'<div class="db"><div id="pklist" class="accchips">'+draw('')+'</div></div></div></div>';
 return}
 var o=PKOPT[name];if(typeof o==='function')o=o();o=o||[cur];
-L.innerHTML='<div class="ov" data-pkclose><div class="dlg" role="dialog" aria-modal="true" aria-label="選'+esc(name)+'" tabindex="-1"><div class="dh"><span></span><h3>'+name+'</h3><button type="button" class="b ib" data-pkclose aria-label="關閉">'+ICON_X+'</button></div><div class="db">'+o.map(function(t){return '<button type="button" class="pkit'+(t===cur?' sel':'')+'" data-pkv="'+esc(t)+'"><span>'+t+'</span>'+(t===cur?'<span>✓</span>':'')+'</button>'}).join('')+'</div></div></div>'}
+var PKI={'結帳日':function(){return 'calendar'},'自動扣繳日':function(){return 'calendar'},'類型':function(t){return t==='加碼'?'gift':'coin'},'帳期':function(){return 'receipt'},'信用卡':function(){return 'credit-card'}};
+var pf=PKI[name]||function(){return 'box'};
+L.innerHTML='<div class="ov" data-pkclose><div class="dlg accsheet cursheet" role="dialog" aria-modal="true" aria-label="選'+esc(name)+'" tabindex="-1">'+X+'<div class="db"><div class="accchips">'+o.map(function(t){return '<button type="button" class="b chip accchip bnk951'+(t===cur?' on':'')+'" aria-pressed="'+(t===cur)+'" data-pkv="'+esc(t)+'"><span class="ai" aria-hidden="true"><img src="../shared/icons/'+pf(t)+'.svg" alt=""></span>'+t+'</button>'}).join('')+'</div></div></div></div>'}
 function toast(t){var d=document.createElement('div');d.className='t920';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},1600)}
 document.addEventListener('click',function(e){
 var cl=e.target.closest('[data-pkclose]');if(cl&&(cl.classList.contains('ov')?e.target===cl:true)){e.preventDefault();pkClose();return}
