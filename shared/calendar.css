@@ -1,0 +1,17 @@
+/* 954 共用月曆（配 calendar.js）：外觀＝帳戶 p12 記繳卡費月曆（947 版）的樣式原樣搬入 */
+.dlg.calsheet{height:auto!important;max-height:90vh!important}
+.dlg.calsheet .db{padding:8px 16px 14px;gap:8px;overflow-y:auto}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cal-nav .ttl2{font-weight:800;font-size:17px}
+.cal-nav button{min-width:44px;min-height:44px;border:1px solid var(--dis-line);border-radius:12px;background:#fff;font-size:20px;font-weight:700;cursor:pointer}
+.cal-nav button:disabled{background:var(--dis-block);color:var(--dis-text);cursor:not-allowed}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .wd{text-align:center;font-size:13px;color:var(--muted);padding:2px 0}
+.cal .cd{min-height:44px;border:1px solid transparent;border-radius:12px;background:#fff;font-size:16px;font-weight:600;cursor:pointer;position:relative}
+.cal .cd.today{border:2px solid #2a2522}
+.cal .cd.sel{background:#fff3b8}
+.cal .cd:disabled{background:var(--dis-block);color:var(--dis-text);cursor:not-allowed;font-weight:400}
+.cal .cd.blank{visibility:hidden}
+.cal-foot{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cal-foot .hint{margin:0;font-size:13px}
+.cal-foot .b{min-height:44px}
