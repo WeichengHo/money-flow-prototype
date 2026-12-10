@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><base href="../record-v2/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>記一筆（風格統一 prototype 810 第2輪）</title>
+<!--
+  任務 810 第 2 輪 prototype：靜態 HTML/CSS/JS，無建置。依 風格規範-日記斗金.md（§3 色彩 token、§4.1 按鈕⑤、§4.4 頁首、§4.5/§4.7 卡片框線、§5 loading）。
+  色值只用 §3 token（grep 檢查見報告）；半透明用 rgba(token,alpha)。
+  斷點：≥1024px＝電腦（banner＋側邊導覽＋兩欄＋置中對話框、無返回鍵）；<1024px＝手機（頁首返回＋單欄＋底部抽屜＋底部存檔列）。
+  網址 hash（& 串接）：
+    type=expense|income|transfer  fill=1 已填  err=1 驗證錯誤  saving=1 存檔中  done=1 已存  
+    acc=card（選信用卡）  inst=1（分期開）  rate=1（有利息）  foreign=1（美元）  photos=0..5  bullet=sym（說明改用 • 符號）  tpl=0（無範本）  source=1（來源資訊）
+    open=cat|catsub|catadd|acc|from|to|cur|calc|date|tpl|tplSave|photo|crop|viewer|info|confirm   del=1（照片刪除確認）  scroll=px
+-->
+<link rel="stylesheet" href="../shared/components.css"><link rel="stylesheet" href="../shared/calendar.css"><script src="../shared/calendar.js"></script>
+<style>:root{--fh:40px;--fch:36px;--frow:40px}
+:root{
+  --bc:#2a2522; --bw:1.8px;
+  --paint-main:#ffd60a; --paint-sec:#cfe8f0; --paint-now:#8fc9da; --paint-dng:#f5b5b0;
+  --text:#1c1c1e; --muted:#6b6b70; --line:#e5e5ea; --exp:#D93025; --inc:#188038; --trf:#555555;
+  --dis-line:#b9b3ad; --dis-text:#8e8a86; --dis-block:#ececef; --dng-text:#8a1c1c;
+  --tint-sec:rgba(207,232,240,.5); --tint-sec-lo:rgba(207,232,240,.35); --tint-main:rgba(255,214,10,.5); --tint-main-lo:rgba(255,214,10,.2); --tint-dng:rgba(245,181,176,.45);
+  --br:15px 11px 16px 10px / 11px 16px 10px 15px;
+  --blob:20px 28px 17px 26px / 24px 17px 26px 19px;
+  --cardc:#e5e5ea; --cardw:1px; --cardr:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-bottom:110px}
+body{background:#fff;color:var(--text);font:16px/1.5 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid #1c1c1e;outline-offset:2px}
+[hidden]{display:none!important}
+
+
+/* ===== 按鈕 ⑤（取自 按鈕定案-A.html）===== */
+.b.ib[data-act=info] img{width:26px;height:26px;display:block}
+
+/* ===== 頂 banner（電腦；§4.3）===== */
+.banner{position:sticky;top:0;z-index:40;height:62px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 4px rgba(0,0,0,.05);display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.banner img{height:52px;width:auto;display:block}
+.shell{display:grid;grid-template-columns:200px minmax(0,1fr)}
+.side{position:sticky;top:62px;align-self:start;height:calc(100vh - 62px);border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:10px}
+.side .b{justify-content:flex-start;width:100%}
+.side a.nav{display:block;padding:10px 14px;border-radius:12px;font-weight:600;color:var(--text);text-decoration:none;min-height:44px}
+.main{min-width:0}
+.content{max-width:960px;margin:0 auto;padding:0 24px 24px}
+
+/* ===== 頁首（§4.4：58px、捲動後才出髮線）===== */
+
+/* ===== 卡片（定案：細線 #e5e5ea 1px、圓角 14px）===== */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-top:8px}
+.col{display:flex;flex-direction:column;gap:20px;min-width:0}
+.full-row{grid-column:1/-1}
+.card{position:relative;background:#fff;border:var(--cardw) solid var(--cardc);border-radius:var(--br);padding:14px 18px 18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.card>.hd{display:flex;align-items:center;gap:8px;min-height:48px}
+.card>.hd h2{position:relative;z-index:0;font-size:17px;font-weight:700;padding:0 6px;line-height:1.3}
+.card>.hd h2::before{content:"";position:absolute;z-index:-1;left:-2px;right:-4px;bottom:-1px;height:12px;background:var(--tag,var(--paint-main));opacity:.6;border-radius:8px 12px 7px 11px;transform:rotate(-.8deg)}
+.card.t-blue{--tag:var(--paint-now)}
+.card.t-coral{--tag:#ff8a7a}
+.card.t-mint{--tag:#9fdcb4}
+.card>.hd .sp{flex:1}
+.cnt{font-size:13px;color:var(--muted);font-weight:600;border:var(--bw) solid var(--bc);border-radius:10px 8px 11px 7px;padding:0 8px;background:#fff}
+
+/* ===== 欄位：輸入＝灰框(#6b6b70 1.5px)＋標籤在上；選擇列＝黑框＋藍底＋▾（可點＝深框，§4.7）===== */
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fld>label,.fld>.lb{font-size:14px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:6px}
+.fld>label .opt,.lb .opt{font-size:12px;color:var(--muted);font-weight:400}
+.inp{display:flex;align-items:center;gap:8px;width:100%;min-height:var(--fh,40px);padding:6px 12px;border:1.5px solid var(--muted);border-radius:10px;background:#fff;text-align:left;font-size:16px;position:relative}
+.inp::placeholder{color:var(--muted);opacity:.85;font-weight:400}
+.inp:focus,.inp:focus-visible{border-color:#2a2522;box-shadow:0 0 0 1px #2a2522;outline:none}
+textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
+.pick{display:flex;align-items:center;gap:8px;width:100%;min-height:var(--fh,40px);padding:6px 12px;border:var(--bw) solid var(--bc);border-radius:var(--br);background:var(--tint-sec);text-align:left;font-size:16px;font-weight:600;position:relative}
+.pick .v{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pick .v.ph{color:var(--muted);font-weight:400}
+.pick .v small{color:var(--muted);font-weight:400;margin-left:6px;font-size:13px}
+.pick .go{flex:none;width:28px;height:28px;border:var(--bw) solid var(--bc);border-radius:9px 7px 10px 7px;background:var(--paint-now);display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1}
+.hint{font-size:13px;color:var(--muted);line-height:1.4}
+.err{display:flex;gap:6px;align-items:flex-start;font-size:14px;font-weight:600;color:var(--dng-text);line-height:1.35}
+.err::before{content:"!";flex:none;width:18px;height:18px;border-radius:50%;border:var(--bw) solid var(--bc);background:var(--paint-dng);color:var(--dng-text);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.fld.bad .inp,.fld.bad .pick{background:var(--tint-dng)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.seg .b{width:100%}
+.dates{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.dates .show{font-size:14px;color:var(--muted);margin-left:2px}
+.future{font-size:12px;font-weight:600;border:var(--bw) solid var(--bc);border-radius:9px 7px 10px 7px;padding:0 6px;background:var(--tint-sec)}
+
+.amt{display:flex;align-items:stretch;gap:10px}
+.amt .curb{flex:none;min-width:84px;min-height:64px}
+.amt .num{flex:1;min-width:0;font-size:34px;font-weight:800;text-align:right;min-height:64px;padding:6px 14px}
+.amt .calcb{flex:none;align-self:center}
+.conv{border:var(--bw) solid var(--bc);border-radius:11px 8px 12px 9px;background:var(--tint-sec-lo);padding:10px 12px;font-size:14px;line-height:1.55;display:flex;flex-direction:column;gap:8px}
+.conv b{font-size:16px}
+.twd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.twd .inp{flex:1;min-width:120px;min-height:var(--fh,40px)}
+.tagm{font-size:12px;font-weight:600;border:var(--bw) solid var(--bc);border-radius:9px 7px 10px 7px;padding:0 6px;background:var(--tint-main)}
+.tplrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}
+.tplrow .lbl{font-size:14px;font-weight:600}
+
+.tg{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;width:100%;padding:8px 12px;border:var(--bw) solid var(--bc);border-radius:var(--br);background:#fff;text-align:left}
+.tg .t{font-weight:600;flex:1}
+.sw{position:relative;width:54px;height:30px;border:var(--bw) solid var(--bc);border-radius:16px 14px 17px 13px;background:#fff;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;border:1.6px solid var(--bc);background:#fff;transition:left .15s}
+.sw span{position:absolute;inset:2px;border-radius:12px;background:var(--dis-block)}
+.tg[aria-pressed=true] .sw span{background:var(--paint-main)}
+.tg[aria-pressed=true] .sw::after{left:27px}
+.sub{border:1.5px solid var(--muted);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:12px}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.presets .b{min-width:56px;padding:4px 10px}
+.chk{display:flex;align-items:center;gap:10px;min-height:48px;width:100%;padding:6px 10px;border:var(--bw) solid var(--bc);border-radius:11px 9px 12px 8px;background:#fff;text-align:left}
+.chk i{flex:none;width:22px;height:22px;border:var(--bw) solid var(--bc);border-radius:7px 6px 8px 6px;background:#fff;position:relative}
+.chk[aria-pressed=true] i{background:var(--paint-main)}
+.chk[aria-pressed=true] i::after{content:"";position:absolute;left:6px;top:1px;width:6px;height:12px;border:solid var(--bc);border-width:0 2.4px 2.4px 0;transform:rotate(40deg)}
+.chk small{display:block;color:var(--muted);font-size:12px}
+
+/* 照片縮圖：框線在上層（::after），色塊在下層（::before） */
+.thumbs{display:flex;gap:12px;flex-wrap:wrap}
+.th{position:relative;z-index:0;width:72px;height:72px;border:var(--bw) solid transparent;border-radius:13px 10px 14px 9px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;background:#fff}
+.th::before{content:"";position:absolute;z-index:-1;inset:6px -4px -4px 6px;background:var(--paint-now);opacity:.5;border-radius:var(--blob)}
+.th::after{content:"";position:absolute;z-index:1;inset:calc(-1*var(--bw));border:var(--bw) solid var(--bc);border-radius:inherit;pointer-events:none}
+.th.add{flex-direction:column;gap:2px;font-size:12px}
+.th.add::before{background:var(--paint-main)}
+.th.add b{font-size:24px;line-height:1}
+
+.src dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.src dt{color:var(--muted)}.src dd{font-weight:600;overflow-wrap:anywhere}
+.sumerr{background:var(--tint-dng)}
+
+/* ===== 存檔列 ===== */
+
+/* ===== 對話框（電腦置中 480–560／手機底部抽屜）===== */
+.ov{position:fixed;inset:0;background:rgba(28,28,30,.4);z-index:100;display:flex;align-items:center;justify-content:center;padding:24px}
+.dlg{position:relative;background:#fff;border:var(--bw) solid var(--bc);border-radius:var(--br);width:min(520px,100%);min-width:min(480px,100%);max-height:min(720px,calc(100vh - 48px));display:flex;flex-direction:column}
+.dlg.sm{width:min(480px,100%)}
+.dlg.lg{width:min(560px,100%)}
+.dlg:focus{outline:none}
+.dlg>.dh{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:8px;padding:12px 14px 8px;border-bottom:1px solid var(--line)}
+.dlg>.dh h3{text-align:center;font-size:18px;font-weight:700;display:flex;gap:6px;justify-content:center;align-items:center}
+.dlg .dsearch{padding:12px 16px 4px}
+.coin-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:15px;line-height:1.6}
+.coin-list li{position:relative;padding-left:22px;overflow-wrap:anywhere}
+.coin-list li::before{content:"";position:absolute;left:0;top:.35em;width:13px;height:13px;background:url(coin.png) center/contain no-repeat}
+.coin-list.sym li::before{background:none;content:"•";width:auto;height:auto;top:0;left:4px;font-weight:700}
+.dlg .db{overflow-y:auto;padding:12px 16px 16px;display:flex;flex-direction:column;gap:10px}
+.dlg .df{display:flex;gap:12px;justify-content:flex-end;padding:12px 16px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.dlg .df .b{flex:1;min-width:120px}
+.dlg .df.right .b{flex:none}
+.dgr{border-top:1px solid var(--line);padding:12px 16px 0;display:flex;flex-direction:column;gap:8px}
+.dgr .lbl{font-size:12px;font-weight:700;color:var(--dng-text)}
+.dgr .row{display:flex;gap:12px}
+.dgr .row .b{flex:1}
+.gh{font-size:13px;font-weight:700;color:var(--muted);padding:6px 2px 0;display:flex;align-items:center;gap:6px;text-align:left;min-height:44px}
+.item{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 12px;border:var(--bw) solid var(--bc);border-radius:12px 9px 13px 10px;text-align:left;font-weight:600}
+.item{background:var(--tint-sec-lo)}
+.item:hover{background:var(--tint-main-lo)}
+.item.sel{background:var(--tint-main)}
+.item .ic{flex:none;width:34px;text-align:center;font-size:22px}
+.item .t{flex:1;min-width:0}
+.item .t small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.item .ck{font-weight:800;color:var(--inc)}
+.cur-row{display:flex;gap:8px;align-items:stretch}
+.cur-row .item{flex:1}
+.majors{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.empty{text-align:center;color:var(--muted);padding:18px 0}
+.ico-grid{display:flex;gap:8px;flex-wrap:wrap}
+.ico-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 8px;justify-items:center}.ico-grid .icc{display:flex;flex-direction:column;align-items:center;gap:4px}.ico-grid .icl{font-size:12px;line-height:1.2;color:#2a2522;white-space:nowrap}.ico-grid .b{width:48px;padding:0;font-size:20px;display:inline-flex;align-items:center;justify-content:center}.ico-grid .b .cic{display:block;pointer-events:none}
+
+.calc-ex{border:var(--bw) solid var(--bc);border-radius:var(--br);padding:8px 14px;text-align:right;font-size:34px;font-weight:800;min-height:64px;overflow-wrap:anywhere}
+.calc-res{text-align:right;min-height:22px;font-size:15px;color:var(--muted)}
+.calc-res.e{color:var(--dng-text);font-weight:600}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.keys .b{min-height:54px;font-size:20px;width:100%}
+.keys .b.op{--c:var(--paint-now)}
+.keys .cl{grid-column:1/-1;min-height:44px;font-size:16px}
+
+.crop{height:200px;border:var(--bw) solid var(--bc);border-radius:var(--br);background:var(--dis-block);position:relative}
+.crop i{position:absolute;left:18%;top:16%;width:62%;height:64%;border:2px dashed var(--bc)}
+.view-img{height:240px;border:var(--bw) solid var(--bc);border-radius:var(--br);background:var(--tint-sec);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted)}
+
+/* toast（框線在上層）*/
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:300;display:flex;align-items:center;gap:12px;background:#fff;border:var(--bw) solid transparent;border-radius:var(--br);padding:6px 8px 6px 20px;font-weight:700;min-height:48px;max-width:calc(100vw - 32px)}
+.toast::before{content:"";position:absolute;z-index:-1;inset:4px -4px -4px 5px;background:var(--paint-main);opacity:.5;border-radius:var(--blob)}
+.toast::after{content:"";position:absolute;z-index:1;inset:calc(-1*var(--bw));border:var(--bw) solid var(--bc);border-radius:inherit;pointer-events:none}
+.toast .b{z-index:2}
+
+/* loading：§5 同一顆 coin.png，兩層（暗線層＋灰填色層偏右下 5,4），換頁自轉 2s */
+.ld{position:fixed;inset:0;z-index:250;background:rgba(255,255,255,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;--coin:72px}
+@media (min-width:1024px){.ld{top:62px;left:200px}}
+.ld-txt{margin-top:26px;font-size:15px;color:var(--muted)}
+.ld-persp{perspective:500px;width:var(--coin);height:var(--coin)}
+.ld-spin{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:ld-cspin 2s cubic-bezier(.45,.05,.55,.95) infinite}
+.ld-cw{position:absolute;inset:0}
+.ld-fillw{position:absolute;inset:0;transform:translate(5px,4px)}
+.ld-fillw img,.ld-line{position:absolute;inset:0;width:var(--coin);height:var(--coin);display:block}
+.ld-fillw img{filter:url(#ld-fill)}
+.ld-line{filter:url(#ld-lines)}
+.ld-shadow{width:var(--coin);height:10px;margin-top:14px;border-radius:50%;background:rgba(28,28,30,.18);animation:ld-csh 2s ease-in-out infinite}
+@keyframes ld-cspin{to{transform:rotateY(360deg)}}
+@keyframes ld-csh{0%,50%,100%{transform:scaleX(1)}25%,75%{transform:scaleX(.2)}}
+@media (prefers-reduced-motion:reduce){.ld-spin,.ld-shadow{animation:none!important}}
+
+
+/* ===== 電腦 ≥1024：緊湊（owner：不要把手機直列拉長）===== */
+.two{display:contents}
+.bgrid{display:flex;flex-direction:column;gap:8px}
+@media (min-width:1024px){
+  .side{height:calc(100vh - 62px)}
+  .grid{gap:14px;margin-top:2px}
+  .col{gap:14px}
+  .card{padding:6px 14px 12px;gap:10px}
+  .card>.hd{min-height:44px}
+  .card>.hd h2{font-size:16px}
+  .card>.hd .b.ib{width:44px;height:44px}
+  .fld{gap:4px}
+  .fld>label,.fld>.lb{font-size:13px}
+  .fld.rowh{flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap}
+  .fld.rowh>.lb{min-width:52px}
+  .fld.rowh>.seg{flex:1}
+  .seg{gap:8px}
+  .b{min-height:40px}
+  .b.xl{min-height:48px}
+  .b.chip{padding:4px 12px}
+  .inp,.pick,.tg,.chk{min-height:var(--fh,40px);padding-top:4px;padding-bottom:4px}
+  .amt .curb,.amt .num{min-height:52px}
+  .amt .num{font-size:30px}
+  .tplrow{padding-top:8px;gap:8px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .two .n1{grid-column:auto}
+  textarea.inp{min-height:64px}
+  .bgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .chk small{font-size:11px}
+  .sub{padding:10px;gap:10px}
+  .thumbs{gap:10px}
+  .th{width:60px;height:60px}
+  .conv{padding:8px 10px}
+  .content{padding-bottom:12px}
+}
+
+/* ===== 第 4 輪：卡片只留 2 張（①類型＋金額 ②清單）；其餘是頁面分區 ===== */
+.card.key{border:0;background:transparent;padding:2px 0 0;gap:6px;border-radius:0}
+.card.list{padding:0;gap:0}
+.card.key .rw,.card.list .rw{display:block}
+.amtlbl.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.amtlbl{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.amt2{display:flex;align-items:center;gap:10px;padding:4px 0}
+.amt2 .curb{flex:none;min-width:72px;min-height:48px;font-size:16px}
+.amt2 input{flex:1;min-width:0;border:0;outline:0;font-size:44px;font-weight:800;text-align:center;background:transparent;font-family:inherit;cursor:pointer;padding:0;line-height:1.2}
+.amt2 input::placeholder{color:var(--muted);opacity:.7}
+.amt2 input:focus-visible{outline:2px solid #1c1c1e;outline-offset:2px;border-radius:8px}
+.row{display:flex;align-items:center;gap:10px;width:100%;min-height:var(--frow,40px);padding:0 14px;border-bottom:1px solid var(--line);text-align:left;background:transparent;color:inherit;text-decoration:none}
+.card.list .rw:last-child>.row{border-bottom:0}
+.row .k{flex:none;width:48px;font-weight:700;font-size:14px}
+.row .v{flex:1;min-width:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.row .v.ph{color:var(--muted);font-weight:400}
+.row .v small{color:var(--muted);font-weight:400;margin-left:6px;font-size:12px}
+.row .chev{flex:none;font-weight:800;font-size:18px}
+.row .rin{flex:1;min-width:0;min-height:36px;border:1.5px solid var(--muted);border-radius:10px;padding:0 10px;background:#fff;font-size:15px}
+.row .rin:focus{border-color:#2a2522;box-shadow:0 0 0 1px #2a2522;outline:none}
+.row.dr{padding-right:10px}
+.dchips{flex:1;display:flex;gap:6px;justify-content:flex-end;align-items:center}
+.dchips .b{min-height:44px;padding:4px 8px;flex:none}
+.dchips{gap:4px}
+.rw.bad{background:var(--tint-dng)}
+.rowerr{padding:0 14px 8px}
+.rowhint{padding:6px 14px;border-bottom:1px solid var(--line)}
+.chiprow-unused{display:flex;gap:8px;overflow-x:auto;padding:2px 14px 8px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.chiprow::-webkit-scrollbar{display:none}
+.chiprow .b{flex:none;min-height:var(--fch,36px)}
+.conv{border:0;background:var(--tint-sec-lo);border-radius:12px}
+.sub{border:0;background:var(--tint-sec-lo);border-radius:12px}
+.errbar{background:var(--tint-dng);border-radius:12px;padding:8px 12px}
+.more{gap:0;padding:0 18px}
+.more.open{padding-bottom:10px}
+.more-toggle{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:0;text-align:left}
+.more-toggle .sum{flex:1;min-width:0;color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
+.more-body{display:none}
+.more.open .more-body{display:block}
+.sec{padding:6px 0 10px;display:flex;flex-direction:column;gap:6px}
+.sec+.sec{border-top:1px solid var(--line)}
+.sec .sh{display:flex;align-items:center;gap:8px;min-height:44px}
+.sec .sh .sp{flex:1}
+.sec h3{position:relative;z-index:0;font-size:15px;font-weight:700;padding:0 4px}
+.sec h3::before{content:"";position:absolute;z-index:-1;left:-2px;right:-3px;bottom:-1px;height:10px;background:var(--paint-sec);opacity:.7;border-radius:8px 12px 7px 11px}
+.tplrow2{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.src{padding:6px 0}.src .sh0{font-size:15px;margin-bottom:6px}
+@media (min-width:1024px){
+  .more{padding:14px 18px 18px;gap:14px}
+  .more-toggle{min-height:48px;pointer-events:none;cursor:default}
+  .more-toggle .sum,.more-toggle>span[aria-hidden]{display:none}
+  .more-body{display:block}
+  .row{min-height:var(--frow,40px)}
+  .chiprow{padding-bottom:6px;flex-wrap:wrap;overflow:visible}
+  .chiprow .b,.dchips .b{min-height:var(--fch,36px)}
+  .amt2 input{font-size:40px}
+  .sec .sh{min-height:40px}
+}
+
+/* ===== 第 4 輪 · 簡潔俐落＋童趣小巧思（A＝簡潔細線；B＝手繪黑框，保留對照）===== */
+.card{border-radius:var(--cardr)}
+.card .row{border-bottom-color:var(--line)}
+/* 一般按鈕＝安靜的細線（童趣只留在：類型切換、存檔鈕、載入硬幣、分區標題螢光筆、分類圖示底、存檔 toast 彈跳） */
+/* 949：「少框」細灰框只留給規範列為例外的純圖示鈕（ⓘ、計算機、×、上一層、鈴鐺）；有字按鈕（次要、小鈕、連結）依規範 4.1「未定前沿用⑤」回到⑤ */
+.b.ib:not(.pri):not(.dng):not(.play),.b.calcb{--bw:1px;--bc:var(--dis-line);border-radius:10px;font-weight:600}
+.b.ib:not(.pri):not(.dng):not(.play)::before,.b.calcb::before{display:none}
+.b.chip:not(.play){border-radius:999px;font-weight:500}
+.b.chip.on:not(.play){--bc:#2a2522;background:var(--tint-main);font-weight:700}
+.b.chip.on:not(.play)::before{display:none}
+.b.ib{border-radius:12px;--bc:transparent}
+.b.ib svg{stroke:#2a2522}
+.b:disabled{--bc:var(--dis-line);background:var(--dis-block)}
+.tg,.chk,.item,.cnt{border:1px solid var(--dis-line);border-radius:12px}
+.item{background:#fff}
+.item.sel{background:var(--tint-main)}
+.sw{border:1px solid var(--dis-line);border-radius:16px}
+.chk i{border:1px solid var(--dis-line);border-radius:6px}
+.dlg{border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px rgba(28,28,30,.18)}
+.th{--bw:1px;border:1px dashed var(--dis-line);border-radius:12px;background:#fff}
+.th::before,.th::after{display:none}
+.th.add{border-color:#2a2522;background:var(--tint-main)}
+.calc-ex,.view-img,.crop{border:1px solid var(--line);border-radius:12px}
+.conv,.future,.tagm{border-width:0}
+.err::before{border:1px solid var(--dng-text)}
+.toast::after{border-width:1px}
+.pagehead.scrolled{border-bottom-color:var(--line)}
+/* 童趣小巧思 */
+.play{--bw:1.8px}
+.item .ic{background:var(--tint-main-lo);border-radius:var(--blob);width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.toast{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.toast .coin{display:inline-block;width:22px;height:22px;margin-right:2px;background:url(coin.png) center/contain no-repeat;animation:coinspin .8s ease-out}
+@keyframes pop{0%{transform:translateX(-50%) scale(.6);opacity:0}100%{transform:translateX(-50%) scale(1);opacity:1}}
+@keyframes coinspin{to{transform:rotateY(720deg)}}
+.empty .dd{display:block;font-size:22px;margin-bottom:4px;color:var(--paint-main);-webkit-text-stroke:1px #2a2522}
+@media (prefers-reduced-motion:reduce){.toast,.toast .coin{animation:none}}
+
+.coinb{flex:none;width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:transform .12s}
+.coinb:active:not(:disabled){transform:translate(2px,2px)}
+.coinb:disabled{opacity:.45;cursor:not-allowed}
+.coinb:focus-visible{outline:2px solid #1c1c1e;outline-offset:2px}
+.calcb{flex:none;width:48px;height:48px;min-height:48px!important;padding:0!important;display:flex;align-items:center;justify-content:center}
+
+/* 第 6 輪：分類／回饋規則＝橢圓 pill（同一元件），選到＝⑤色塊＋黑框；A、B 外框模式下 chip 都照規範 §4.1 */
+.b.chip:not(.play){--bw:1.6px;--bc:#2a2522;border-radius:19px 15px 20px 14px / 15px 20px 14px 19px}
+.b.chip.on:not(.play){background:transparent;font-weight:700}
+.b.chip.on:not(.play)::before{display:block}
+.b.chip:not(.on):not(.play){--bc:#6b6b70}
+.pills{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;padding:4px 18px 8px 2px;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+.pills.drag{cursor:grabbing;scroll-snap-type:none}
+.pills::-webkit-scrollbar{display:none}
+.pills.wrap{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;cursor:auto;touch-action:auto;padding:4px 4px 6px}
+.b.pill{flex:none;min-height:46px;padding:4px 16px 4px 10px;gap:6px;scroll-snap-align:start;font-size:15px}
+.pills.wrap .b.pill{padding:4px 16px}
+.b.pill .cic{display:block;width:26px;height:26px;flex:none;pointer-events:none}
+.b.pill.addpill{padding:4px 14px;font-weight:500}
+.catwrap{padding:8px 0 0}.catwrap .k{display:block;padding:0 14px 2px;font-weight:700;font-size:14px}.catwrap .pills{padding-left:14px}
+#catrw{border-bottom:1px solid var(--line)}
+.dchips .b.chip.on{background:transparent}
+
+/* 計算機：整個畫面一屏放得下（顯示＋鍵盤＋完成），不捲動；鍵高隨視窗高縮放 */
+.dlg.calc{max-height:none;overflow:visible}
+.dlg.calc .db{overflow:visible;padding:8px 16px 4px;gap:6px}
+.dlg.calc .dh{padding:6px 14px 4px}
+.dlg.calc .calc-ex{min-height:clamp(40px,7.5vh,56px);font-size:clamp(26px,4.6vh,34px);padding:4px 14px}
+.dlg.calc .calc-res{min-height:18px;font-size:14px}
+.dlg.calc .keys{gap:clamp(5px,1vh,10px)}
+.dlg.calc .keys .b{min-height:clamp(40px,6.6vh,54px);font-size:clamp(18px,2.8vh,20px)}
+.dlg.calc .keys .cl{min-height:clamp(38px,5.4vh,44px)}
+.dlg.calc .df{padding:6px 16px 10px}
+.dlg.calc .df .b{min-height:clamp(44px,6vh,52px)}
+.ttl{display:block;height:42px;width:auto}
+@media (max-width:1023px){.ttl{height:32px}}
+
+/* 第 7 輪：pill／chip 一律橢圓（不受卡片樣式影響）；桌面分類換行全部顯示；手機邊緣淡出＋小箭頭 */
+.b.chip,.b.pill,.b.chip.play{border-radius:999px!important}
+.catwrap{position:relative}
+.catwrap::after{content:"›";position:absolute;right:6px;bottom:22px;font-size:26px;font-weight:800;line-height:1;color:#2a2522;pointer-events:none;opacity:.75}
+.catwrap[data-end="1"]::after{display:none}
+.catwrap[data-end="1"] .pills{-webkit-mask-image:none;mask-image:none}
+@media (min-width:1024px){
+  .pills:not(.wrap){flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;cursor:auto;padding-right:14px;row-gap:8px}
+  .catwrap::after{display:none}
+}
+
+/* 第 8 輪：①日期鈕沿用第 6 輪上傳版（圓角 10px、1px 框）；②分類／回饋規則 pill 視覺高 36px、點擊區仍 44px */
+/* 954 日期快捷鈕＝與分類／回饋規則同一 pill chip（999px、框 1.6px、高 36、選中⑤黃塊） */
+.dchips .b.chip{min-height:36px;padding:3px 14px;font-weight:500}
+.dchips .b.chip.on{font-weight:700}
+.b.pill{min-height:44px;padding:2px 14px 2px 8px;font-size:14px;gap:5px}
+.b.pill .cic{width:20px;height:20px}
+.b.pill::after{inset:calc(4.6px - var(--bw)) calc(-1*var(--bw))}
+.b.chip.pill.on::before{--it:8px;--ir:-3px;--ib:-1px;--il:4px}
+.pills{padding:0 18px 0 2px}
+.pills.wrap{padding:0 4px}
+.pills.wrap .b.pill{padding:2px 14px}
+.b.pill.addpill{padding:2px 14px}
+.catwrap{padding:4px 0 0}
+.catwrap::after{bottom:8px}
+@media (min-width:1024px){
+  .pills:not(.wrap),.pills.wrap{row-gap:0}
+  .pills .b.pill{margin-block:-2px}
+  .pills{padding-top:2px;padding-bottom:2px}
+}
+
+/* 第 8 輪版面：分類標題在左、pill 在右同一行；從範本帶入在存檔列；加碼回饋在備註下 */
+.catwrap{display:flex;align-items:center;padding:6px 0 6px 14px}
+.catwrap .k{flex:none;width:48px;padding:0;font-size:14px;font-weight:700}
+.catwrap .pills{flex:1;min-width:0;padding-left:2px}
+.catwrap::after{top:50%;bottom:auto;transform:translateY(-50%)}
+@media (min-width:1024px){.catwrap{align-items:flex-start}.catwrap .k{padding-top:11px}}
+/* 第 12 輪：只有說明 ⓘ 與計算機維持純圖示（無框無底）；關閉 ×、上一層、待確認 退回第 9 輪有框樣式 */
+.b.calcb{min-width:48px;min-height:48px}
+/* ===== 手機 <1024 ===== */
+@media (max-width:1023px){
+  .dlg,.dlg.sm,.dlg.lg{min-width:0}
+  .banner,.side{display:none}
+  .shell{display:block}
+  .content{padding:0 16px 120px}
+  .grid{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+  .col{gap:10px}
+  .content{padding-bottom:96px}
+  .ov{align-items:flex-end;padding:0}
+  .dlg{width:100%!important;max-width:none;border-radius:20px 20px 0 0;border-bottom:0;max-height:82vh}
+  .dlg::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--dis-line);margin:8px auto 0}
+  .toast{bottom:auto;top:64px}
+  .amt .num{font-size:30px}
+}
+
+/* 894：選帳戶抽屜——手機只蓋 1/3 螢幕（844 高＝281px），無搜尋，小橢圓 chip 依銀行分組，內容多時只在抽屜內捲動 */
+.dlg.accsheet .db{gap:2px;padding:4px 16px 12px}
+.accgrp .gh{min-height:32px;padding:6px 2px 2px}
+.accchips{display:flex;flex-wrap:wrap;gap:8px}
+.b.chip.accchip{min-height:36px;padding:4px 12px;font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.accchip .ai{display:inline-flex;line-height:1}.accchip .ai .cic{width:22px;height:22px}.accchip small{font-size:11px;color:var(--muted)}
+/* 913：選帳戶抽屜無標題、無拖拉條，只留右上 × */
+.dlg.accsheet::before{display:none!important}
+.dlg.accsheet>.accx{position:absolute;top:8px;right:8px;width:36px;height:36px;min-width:36px;min-height:36px;padding:0;z-index:2}
+.dlg.accsheet .db{padding-top:8px}
+.dlg.accsheet .accgrp:first-child .gh{padding-right:44px}
+@media (max-width:1023px){.dlg.accsheet{height:33.333vh;max-height:33.333vh}}
+:root{--cp-t:10px;--cp-b:14px;--cg:10px;--rowh:48px;--hdh:40px}/* 937 緊湊：共用變數（帳戶＋記一筆同值）。卡與卡間距不動 */
+.card{padding:var(--cp-t) 14px var(--cp-b);gap:var(--cg)}.sec{padding:4px 0 8px;gap:4px}.sec .sh{min-height:var(--hdh)}.fld{gap:4px}
+/* 937 選幣別抽屜：矮、橢圓 chip（手繪幣＋字） */
+.dlg.cursheet{height:auto!important;max-height:50vh!important}.dlg.cursheet .db{overflow-y:auto;gap:8px;padding:12px 52px 12px 16px}
+.cursheet .pksearch,.cursheet .dsearch{padding:0}.cursheet .dsearch{padding:10px 52px 0 16px}.cursheet .db .pksearch .inp,.cursheet .dsearch .inp{min-height:36px;padding:4px 12px;font-size:15px}
+.b.chip.cur937{min-height:36px;padding:3px 12px 3px 6px;font-size:15px;display:inline-flex;align-items:center;gap:6px;border-radius:999px}.cur937 .ai{display:inline-flex;line-height:0}.cur937 .ai svg{width:28px;height:28px}
+.dlg.cursheet .accchips{gap:8px}
+/* 941 欄位矮一點 */.row .b.chip,.chiprow .b.chip,.b.chip.pill{min-height:var(--fch,36px)}.catback{min-height:36px;margin:2px 0 6px 12px}
+.catv{display:inline-flex;align-items:center;gap:6px}.catv .cic{width:24px;height:24px}
+.cur937.catchip .ai .cic{width:26px;height:26px}
+#pp-take,#pp-pick{display:flex;align-items:center;justify-content:center;gap:8px}#pp-take .cic,#pp-pick .cic{width:24px;height:24px;flex:none}.item .ic .cic{width:26px;height:26px;display:block}
+</style>
+<style>
+/* ===== 958 頁籤版：.seg 變成貼在卡片上緣的資料夾頁籤 ===== */
+html body .card.key{margin-top:48px;overflow:visible;border:1.8px solid #2a2522;border-radius:0 0 14px 14px / 0 0 12px 14px}
+html body .card.key .seg{position:absolute;left:-1px;right:-1px;top:-42px;height:44px;left:-1.8px;right:-1.8px;display:flex;align-items:flex-end;gap:5px;padding:0 12px;z-index:3;pointer-events:none}
+html body .card.key .seg .b.chip.play{pointer-events:auto;flex:1;width:auto;min-height:0;height:35px;margin:0 0 4px;padding:0 6px;font-size:16px;font-weight:600;
+  border:1.8px solid #2a2522;border-bottom:0;background:var(--tabbg,#f1ede8);border-radius:14px 10px 0 0 / 12px 14px 0 0!important;color:#5d5752;position:relative;z-index:1;--bc:#2a2522;display:flex;align-items:center;justify-content:center}
+html body .card.key .seg .b.chip.play:nth-child(2){border-radius:11px 15px 0 0 / 14px 11px 0 0!important}
+html body .card.key .seg .b.chip.play:nth-child(3){border-radius:15px 11px 0 0 / 11px 14px 0 0!important}
+html body .card.key .seg .b.chip.play::before,html body .card.key .seg .b.chip.play::after{display:none!important}
+html body .card.key .seg .b.chip.play.on{height:44px;margin-bottom:0;background:#fff;color:#1c1c1e;font-weight:800;z-index:4;padding-bottom:1px}
+
+/* 頁籤 1：中性。未選＝暖灰 #f1ede8；選中＝白，無色彩提示 */
+</style></head>
+<body>
+
+
+<header class="banner" id="banner">
+  <img src="brand-wordmark.svg" alt="日記斗金">
+  <div class="bell">
+    <button class="b ib" aria-label="待確認 1 筆" type="button">
+      <svg viewBox="0 0 48 48"><path d="M24 7c-7 0-11 5-11 12 0 9-4 11-5 14h32c-1-3-5-5-5-14 0-7-4-12-11-12z"/><path d="M19 38c1 3 3 4 5 4s4-1 5-4"/></svg>
+    </button>
+    <span class="badge">1</span>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="side" aria-label="主選單">
+    <a class="b pri full" href="#" aria-current="page">＋ 記一筆</a>
+    <a class="nav" href="#">證券</a>
+    <a class="nav" href="#">帳戶</a>
+    <a class="nav" href="#">記錄</a>
+    <a class="nav" href="#">更多</a>
+  </nav>
+  <main class="main"><div class="content" id="content"></div></main>
+</div>
+
+<div id="layer"></div>
+<div id="toastbox"></div>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+  <filter id="ld-lines" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -0.33 -0.33 -0.33 0 1"/><feComponentTransfer><feFuncA type="discrete" tableValues="0 0 0 0 1 1 1 1"/></feComponentTransfer><feComposite in2="SourceAlpha" operator="in"/></filter>
+  <filter id="ld-fill" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0.33 0.33 0.33 0 0"/><feComponentTransfer><feFuncA type="discrete" tableValues="0 0 0 0 1 1 1 1"/></feComponentTransfer><feComposite in2="SourceAlpha" operator="in"/></filter>
+</defs></svg>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function coinSvg(c){var sy=curSym(c),n=sy.length,fs=n>=4?10.5:n===3?12.5:n===2?15:19;
+ var inner='<text x="21" y="'+(21+fs*0.36)+'" text-anchor="middle" font-size="'+fs+'" font-weight="800" fill="#2a2522" font-family="-apple-system,PingFang TC,Helvetica,sans-serif" textLength="'+(n>=3?27:'')+'" lengthAdjust="spacingAndGlyphs" transform="rotate(-4 21 21)">'+sy+'</text>';
+ if(n<3)inner=inner.replace(' textLength="" lengthAdjust="spacingAndGlyphs"','');
+ return '<svg width="48" height="48" viewBox="0 0 44 44" aria-hidden="true"><circle cx="24" cy="24" r="17" fill="#8fc9da" opacity=".7"/><circle cx="21" cy="21" r="17" fill="#fff" stroke="#2a2522" stroke-width="1.8"/><path d="M8.5 21a12.5 12.5 0 0 1 6-10.6" fill="none" stroke="#2a2522" stroke-width="1" stroke-linecap="round" opacity=".35"/>'+inner+'</svg>'}
+window.__coin=function(c){return coinSvg(c)};window.__CURS=function(){return CURS};
+function fmtAmt(t){if(!t)return '';var p=String(t).split('.');return Number(p[0]||0).toLocaleString('en-US')+(p.length>1?'.'+p[1]:'')}
+function fmt(n){return Number(n).toLocaleString('en-US')}
+var ICON_INFO='<img src="icons/info.svg" alt="" aria-hidden="true">';
+var ICON_CALC='<svg viewBox="0 0 48 48"><rect x="11" y="7" width="26" height="34" rx="4"/><path d="M17 16h14"/><path d="M17 25h2M24 25h2M31 25h0M17 33h2M24 33h2M31 33h0"/></svg>';
+var ICON_BACK='<svg viewBox="0 0 48 48"><path d="M29 10 15 24l14 14"/></svg>';
+var ICON_X='<svg viewBox="0 0 48 48"><path d="M13 13l22 22M35 13 13 35"/></svg>';
+
+var ACCS=[
+ {id:'sinopac',label:'永豐 銀行',name:'永豐',type:'銀行',bank:'永豐',cur:'TWD'},
+ {id:'sinopac-c',label:'永豐 信用卡',name:'永豐信用卡',type:'信用卡',bank:'永豐',cur:'TWD'},
+ {id:'taishin',label:'台新 銀行',name:'台新',type:'銀行',bank:'台新',cur:'TWD'},
+ {id:'taishin-c',label:'台新 信用卡',name:'台新信用卡',type:'信用卡',bank:'台新',cur:'TWD'},
+ {id:'fubon-c',label:'富邦 信用卡',name:'富邦信用卡',type:'信用卡',bank:'富邦',cur:'TWD'},
+ {id:'cash',label:'現金',name:'現金',type:'現金',bank:'',cur:'TWD'},
+ {id:'usd',label:'美元帳戶',name:'美元帳戶',type:'銀行',bank:'玉山',cur:'USD'}
+];
+var RECENT=['sinopac','taishin-c'];
+var CATS={
+ expense:[
+  {n:'飲食',i:'🍱',s:['早餐','午餐','晚餐','飲料點心','聚餐']},
+  {n:'交通',i:'🚇',s:['大眾運輸','計程車','油資','停車費','etag']},
+  {n:'居住',i:'🏠',s:['房租','水電瓦斯','網路電信']},
+  {n:'購物',i:'🛍️',s:['日用品','服飾','3C']},
+  {n:'娛樂',i:'🎬',s:['電影','遊戲','旅遊']},
+  {n:'醫療保健',i:'💊',s:['看診','藥品']},
+  {n:'教育',i:'📚',s:['書籍','課程']},
+  {n:'人情',i:'🎁',s:['禮物','紅包']},
+  {n:'金融費用',i:'🧾',s:['手續費','年費','利息','海外手續費']},
+  {n:'稅費',i:'🏛️',s:['所得稅','牌照稅']},
+  {n:'其他支出',i:'📦',s:['其他']}
+ ],
+ income:[
+  {n:'薪資',i:'💼',s:['月薪','獎金']},
+  {n:'投資',i:'📈',s:['股利','利息收入']},
+  {n:'其他收入',i:'💰',s:['退款','回饋','其他']}
+ ]
+};
+var ICONF={'🍱':'food-bento','🚇':'subway','🏠':'home','🛍️':'shopping-bag','🎬':'clapper','💊':'pill','📚':'books','🎁':'gift-card','🧾':'receipt','🏛️':'gov-building','📦':'box','💼':'coin','📈':'trend-bars','💰':'money-bag','x-travel':'../shared/icons/travel','x-insurance':'../shared/icons/insurance','x-pet':'../shared/icons/pet','x-kid':'../shared/icons/kid','x-parents':'../shared/icons/parents','x-sport':'../shared/icons/sport','x-beauty':'../shared/icons/beauty','x-donate':'../shared/icons/donate','x-subscribe':'../shared/icons/subscribe','x-vehicle':'../shared/icons/vehicle','x-coffee':'../shared/icons/coffee','x-appliance':'../shared/icons/appliance','x-garden':'../shared/icons/garden','x-music':'../shared/icons/music','x-saving':'../shared/icons/saving','x-camera':'../shared/icons/camera'};
+var ICPICK=[["x-travel", "旅遊"], ["x-insurance", "保險"], ["x-pet", "寵物"], ["x-kid", "孩子"], ["x-parents", "孝親"], ["x-sport", "運動"], ["x-beauty", "美容"], ["x-donate", "捐款"], ["x-subscribe", "訂閱"], ["x-vehicle", "汽機車"], ["x-coffee", "咖啡"], ["x-appliance", "家電"], ["x-garden", "園藝"], ["x-music", "音樂"], ["x-saving", "儲蓄"], ["x-camera", "攝影"]];
+
+function ICONOF(n){var c=cats().filter(function(x){return x.n===n})[0];return c?c.i:(S.cat&&S.cat.i)||''}
+function sIcon(f,w){return '<img class="cic" src="../shared/icons/'+f+'.svg" alt="" width="'+(w||22)+'" height="'+(w||22)+'">'}
+function catImg(e){var f=ICONF[e]||'box';return '<img class="cic" src="'+(f.indexOf('../')===0?'':'icons/')+f+'.svg" alt="" width="26" height="26">'}
+var CURS=[['TWD','新台幣','NT$'],['USD','美元','US$'],['JPY','日圓','JP¥'],['EUR','歐元','€'],['GBP','英鎊','£'],['HKD','港幣','HK$'],['CNY','人民幣','CN¥'],['KRW','韓元','₩'],['AUD','澳幣','A$'],['SGD','新加坡幣','S$'],['THB','泰銖','฿'],['CAD','加幣','C$']];
+var TPLS=[{id:1,n:'每天早餐',s:'支出・60・飲食 › 早餐・永豐'},{id:2,n:'月薪',s:'收入・50,000・薪資 › 月薪・永豐'}];
+var BONUS=[{id:'b1',n:'海外消費加碼 3%',s:'這張卡、海外商家'},{id:'b2',n:'指定通路加碼 2%',s:'商家名稱符合時自動勾'}];
+function curSym(c){var x=CURS.filter(function(r){return r[0]===c})[0];return x?x[2]:c}
+
+var P={};location.hash.slice(1).split('&').forEach(function(s){var a=s.split('=');if(a[0])P[a[0]]=decodeURIComponent(a[1]||'')});
+var TODAY=new Date(2026,11,10);
+function ymd(d){return d.getFullYear()+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+('0'+d.getDate()).slice(-2)}
+function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+var S={
+ type:P.type||'expense', cur:'TWD', amt:'', cat:null, acc:'sinopac', from:'sinopac', to:null,
+ dateMode:'today', dateVal:new Date(TODAY), merchant:'', note:'', photos:0, twd:'', twdManual:false,
+ inst:{on:false,n:'12',fee:'0',rateOn:false,rate:''}, bonus:[], errors:{}, saving:false,
+ more:P.more==='1',tplCount:P.tpl==='0'?0:2, favs:['TWD','USD','JPY'], source:!!P.source,
+ modal:null, catMajor:null, catQ:'', accQ:'', curQ:'', calc:{expr:''}, pickFor:'acc', tplName:'', tplErr:'',
+ catAdd:{parent:'',name:'',icon:'',err:''}, delAsk:false, confirm:null, openerSel:null, infoKey:'page'
+};
+if(P.acc==='card')S.acc='taishin-c';
+if(P.fill==='1'){S.amt='1200';S.cat={major:'飲食',sub:'',i:'🍱'};S.merchant='公司附近便當';S.note='和同事一起';S.photos=2}
+if(P.photos!==undefined)S.photos=+P.photos;
+if(P.type==='transfer'&&P.fill==='1'){S.cat=null;S.amt='5000';S.to='taishin';S.merchant=''}
+if(P.type==='income'&&P.fill==='1'){S.cat={major:'薪資',sub:'',i:'💼'};S.amt='50000';S.merchant='範例公司';S.note=''}
+if(P.inst==='1')S.inst.on=true;
+if(P.rate==='1'){S.inst.rateOn=true;S.inst.rate='5'}
+if(P.foreign==='1'){S.cur='USD';S.amt=S.amt||'100'}
+
+function cats(){return CATS[S.type==='income'?'income':'expense']}
+function acct(id){return ACCS.filter(function(a){return a.id===id})[0]||null}
+function minor(){var n=parseFloat((S.amt||'').replace(/,/g,''));return isNaN(n)?0:n}
+function foreign(){return S.cur!=='TWD'&&S.type!=='transfer'}
+function instAvail(){var a=acct(S.acc);return S.type==='expense'&&a&&a.type==='信用卡'&&S.cur==='TWD'}
+function showBonus(){var a=acct(S.acc);return S.type==='expense'&&a&&a.type==='信用卡'}
+var RATE={USD:31.4,JPY:0.21,EUR:34.2,GBP:40.1,HKD:4.02,CNY:4.35,KRW:0.024,AUD:20.5,SGD:23.4,THB:0.9,CAD:23.1,TWD:1};
+function rate(){return RATE[S.cur]||1}
+function estTwd(){return Math.round(minor()*rate())}
+function isFuture(){return S.dateVal>TODAY}
+function dirty(){return !!(S.amt||S.cat||S.merchant||S.note||S.photos)}
+function instOn(){return instAvail()&&S.inst.on}
+
+/* ---------- 畫面 ---------- */
+function pickBtn(id,label,val,ph,opts){opts=opts||{};
+ return '<div class="fld'+(opts.err?' bad':'')+'"><label>'+label+'</label>'+
+ '<button type="button" class="pick" id="pk-'+id+'" data-act="open" data-m="'+id+'" aria-label="'+label+'：'+(val?esc(val.replace(/<[^>]+>/g,'')):ph)+'">'+
+ '<span class="v'+(val?'':' ph')+'">'+(val||ph)+'</span><span class="go" aria-hidden="true">▾</span></button>'+
+ (opts.err?'<div class="err" role="alert">'+esc(opts.err)+'</div>':'')+'</div>'}
+function infoBtn(k){return '<button type="button" class="b ib" data-act="info" data-k="'+(k||'page')+'" aria-label="說明">'+ICON_INFO+'</button>'}
+function pickRow(id,label,val,ph,err){
+ return '<div class="rw'+(err?' bad':'')+'"><button type="button" class="row" id="pk-'+id+'" data-act="open" data-m="'+id+'" aria-label="'+label+'：'+(val?esc(val.replace(/<[^>]+>/g,'')):ph)+'"><span class="k">'+label+'</span><span class="v'+(val?'':' ph')+'">'+(val||ph)+'</span><span class="chev" aria-hidden="true">›</span></button>'+(err?'<div class="err rowerr" role="alert">'+esc(err)+'</div>':'')+'</div>'}
+var RECENT_CATS={expense:[['飲食','午餐'],['飲食','早餐'],['飲食','晚餐'],['飲食','飲料點心'],['交通','大眾運輸'],['交通','計程車'],['購物','日用品'],['居住','房租']],income:[['薪資','月薪'],['薪資','獎金'],['投資','股利'],['其他收入','退款']]};
+function moreSummary(){
+ var p=[];if(S.note)p.push('備註');if(S.photos)p.push(S.photos+' 張照片');if(instOn())p.push('分期 '+S.inst.n+' 期');if(S.bonus.length)p.push('加碼 '+S.bonus.length);
+ return p.length?p.join('・'):(S.type==='transfer'?'備註、範本':showBonus()?'備註、照片、分期、加碼回饋、範本':'備註、照片、分期、範本')}
+
+function render(){
+ var act=document.activeElement,keepId=act&&act.id&&$('#content').contains(act)?act.id:null,ss=null,se=null;
+ if(keepId&&act.selectionStart!=null&&!act.readOnly){ss=act.selectionStart;se=act.selectionEnd}
+ var E=S.errors,t=S.type,a=acct(S.acc),h='';
+ var amtColor=t==='expense'?'var(--exp)':t==='income'?'var(--inc)':'var(--trf)';
+ var typeBtns=[['expense','支出'],['income','收入'],['transfer','轉帳']].map(function(r){return '<button type="button" role="tab" aria-selected="'+(t===r[0])+'" class="b chip play'+(t===r[0]?' on':'')+'" data-act="type" data-v="'+r[0]+'">'+r[1]+'</button>'}).join('');
+ h+='<div class="pagehead" id="pagehead"><button type="button" class="b ib back l" aria-label="返回上一層" data-act="back">'+ICON_BACK+'<span class="bt">返回</span></button>'+
+    '<h1><img class="ttl" src="title-記一筆.png" height="42" alt="記一筆"><span class="only-d">'+infoBtn('page')+'</span></h1><span class="r">'+infoBtn('page')+'</span></div>';
+ var srcCard=S.source?'<section class="src full-row"><h3 class="sh0">來源資訊</h3><dl><dt>來源</dt><dd>Gmail 通知信</dd><dt>寄件者</dt><dd>台新銀行</dd><dt>收到的時間</dt><dd>2026/12/08 21:14</dd><dt>原文</dt><dd>消費通知：範例商家 NT$1,200</dd></dl></section>':'';
+
+ /* ① 關鍵資訊卡：類型＋金額（金額呈現同現行：NT$ 鈕＋置中 44px 數字，點了開計算機）*/
+ var amtLabel=instOn()?'總金額（分期本金）':'金額';
+ var key='<section class="card key"><div class="seg" role="tablist" aria-label="類型">'+typeBtns+'</div>'+
+  '<div class="rw'+(E.amount?' bad':'')+'"><label class="amtlbl'+(instOn()?'':' sr')+'" for="amtin">'+amtLabel+'</label><div class="amt2">'+
+  '<button type="button" class="coinb" data-act="open" data-m="cur" aria-label="選幣別，目前 '+curSym(S.cur)+'"'+(t==='transfer'?' disabled':'')+'>'+coinSvg(S.cur)+'</button>'+
+  '<input id="amtin" readonly inputmode="none" data-act="open" data-m="calc" placeholder="0" aria-label="'+amtLabel+'（點一下開計算機）" value="'+esc(fmtAmt(S.amt))+'" style="color:'+amtColor+'"><button type="button" class="b calcb" data-act="open" data-m="calc" aria-label="開計算機"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" fill="none" stroke="#2a2522" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3" width="17" height="20" rx="3.5"/><rect x="8" y="6.5" width="10" height="4.5" rx="1" fill="#ffe27a"/><path d="M9 15h.01M13 15h.01M17 15h.01M9 19h.01M13 19h.01M17 19h.01" stroke-width="2.4"/></svg></button></div>'+
+  (E.amount?'<div class="err" role="alert">'+esc(E.amount)+'</div>':'')+'</div>';
+ if(instOn()&&minor()){var n=Math.max(2,parseInt(S.inst.n,10)||2);key+='<div class="conv" data-testid="inst-line">金額填總價，共 '+n+' 期，每期約 <b>$'+fmt(Math.round(minor()/n))+'</b></div>'}
+ if(foreign()&&minor()){
+  key+='<div class="conv" data-testid="conversion-hint"><div>約台幣 <b>$'+fmt(S.twdManual&&S.twd?S.twd:estTwd())+'</b>　<span style="color:var(--muted);font-size:13px">1 '+S.cur+' ＝ '+rate()+' TWD（示意匯率）</span></div>'+
+   '<div class="fld"><label for="twdin">台幣金額'+(S.twdManual?' <span class="tagm">已手動改</span>':'')+'</label><div class="twd"><input id="twdin" class="inp" inputmode="numeric" data-in="twd" value="'+(S.twdManual&&S.twd?fmt(S.twd):fmt(estTwd()))+'">'+(S.twdManual?'<button type="button" class="b lnk" data-act="recalc">重新估算</button>':'')+'</div></div>'+
+   (E.twd?'<div class="err" role="alert">'+E.twd+'</div>':'')+'</div>';
+ }
+ key+='</section>';
+
+ /* ② 清單卡：帳戶／分類／日期／商家（一列一項）*/
+ var L='';
+ if(t!=='transfer'){
+  if(P.noacc==='1')L+='<div class="rw"><a class="row" href="#" id="pk-noacc"><span class="k">帳戶</span><span class="v ph">請先新增帳戶</span><span class="chev">›</span></a></div>';
+  else L+=pickRow('acc','帳戶',a?esc(a.label)+(a.cur!=='TWD'?'<small>'+a.cur+'</small>':''):'','請選一個',E.account);
+  var cv=S.cat?('<span class="catv">'+catImg(ICONOF(S.cat.major))+'<span>'+esc(S.cat.major+(S.cat.sub?'・'+S.cat.sub:''))+'</span></span>'):'';
+  L+=pickRow('catsheet','分類',cv,'請選一個',E.cat).replace('<span class="chev" aria-hidden="true">›</span>','<span class="chev" aria-hidden="true">▾</span>').replace('class="rw','id="catrw" class="rw');
+ }else{
+  var f=acct(S.from),to=acct(S.to);
+  L+=pickRow('from','從',f?esc(f.label):'','請選轉出帳戶',E.from)+pickRow('to','到',to?esc(to.label):'','請選轉入帳戶',E.to);
+  if(S.from&&S.to&&S.from!==S.to)L+='<div class="hint rowhint" data-testid="transfer-fee">這筆會多記 $15 跨行手續費</div>';
+ }
+ L+='<div class="rw'+(E.date?' bad':'')+'"><div class="row dr"><span class="k">日期</span><span class="dchips">'+
+  '<button type="button" class="b chip'+(S.dateMode==='today'?' on':'')+'" data-act="date" data-v="today">今天</button>'+
+  '<button type="button" class="b chip'+(S.dateMode==='yest'?' on':'')+'" data-act="date" data-v="yest">昨天</button>'+
+  '<button type="button" class="b chip'+(S.dateMode==='pick'?' on':'')+'" id="pk-date" data-act="open" data-m="date">'+(S.dateMode==='pick'?ymd(S.dateVal):'選日期…')+'</button></span></div>'+
+  (isFuture()?'<div class="hint rowhint"><span class="future">未來日期</span> '+ymd(S.dateVal)+'</div>':'')+(E.date?'<div class="err rowerr" role="alert">'+E.date+'</div>':'')+'</div>';
+ if(t!=='transfer')L+='<div class="rw"><label class="row" for="mer"><span class="k">商家</span><input id="mer" class="rin" data-in="merchant" maxlength="60" value="'+esc(S.merchant)+'" placeholder="選填，例如：公司附近便當"></label></div>';
+ var list='<section class="card list">'+L+'</section>';
+
+ /* ③ 更多：卡片（同 .card 樣式）*/
+ var M='';
+ M+='<div class="sec"><div class="sh"><h3>備註</h3></div><textarea id="note" class="inp" rows="2" maxlength="200" data-in="note" aria-label="備註" placeholder="想記什麼都可以（選填）">'+esc(S.note)+'</textarea></div>';
+ if(showBonus()){
+  M+='<div class="sec"><div class="sh"><h3>加碼回饋</h3></div><div class="pills wrap" role="group" aria-label="回饋規則">'+BONUS.map(function(b,i){var on=S.bonus.indexOf(b.id)>-1||(i===0&&foreign());return '<button type="button" class="b chip pill'+(on?' on':'')+'" aria-pressed="'+on+'" data-act="bonus" data-v="'+b.id+'"><span>'+b.n+'</span></button>'}).join('')+'</div></div>';
+ }
+ if(t!=='transfer'){
+  var th='';for(var i=0;i<S.photos;i++)th+='<button type="button" class="th" data-act="open" data-m="viewer" aria-label="第 '+(i+1)+' 張照片">照片 '+(i+1)+'</button>';
+  if(S.photos<5)th+='<button type="button" class="th add" id="pk-photo" data-act="open" data-m="photo" aria-label="加照片"><b>＋</b>加照片</button>';
+  M+='<div class="sec"><div class="sh"><h3>照片</h3><span class="cnt">'+S.photos+' / 5</span><span class="sp"></span>'+infoBtn('photo')+'</div><div class="thumbs">'+th+'</div></div>';
+ }
+ if(instAvail()){
+  var I=S.inst,ib='<button type="button" class="tg" id="tg-inst" aria-pressed="'+I.on+'" data-act="inst"><span class="t">分期付款</span><span class="sw"><span></span></span></button>';
+  if(I.on){
+   var interest=0;if(I.rateOn&&parseFloat(I.rate)){interest=Math.round(minor()*parseFloat(I.rate)/100/12*(Number(I.n)+1)/2)}
+   ib+='<div class="sub"><div class="two"><div class="fld"><label for="instn">期數</label><input id="instn" class="inp" inputmode="numeric" data-in="instN" value="'+esc(I.n)+'"><div class="presets">'+['3','6','12','24'].map(function(n){return '<button type="button" class="b chip'+(I.n===n?' on':'')+'" data-act="instn" data-v="'+n+'">'+n+' 期</button>'}).join('')+'</div></div>'+
+    '<div class="fld"><label for="instfee">分期手續費<span class="opt">（元）</span></label><input id="instfee" class="inp" inputmode="numeric" data-in="instFee" placeholder="沒有就填 0" value="'+esc(I.fee)+'"></div></div>'+
+    '<button type="button" class="tg" id="tg-rate" aria-pressed="'+I.rateOn+'" data-act="rate"><span class="t">這筆分期有利息</span><span class="sw"><span></span></span></button>'+
+    (I.rateOn?'<div class="fld"><label for="instrate">年利率 %</label><input id="instrate" class="inp" inputmode="decimal" data-in="instRate" placeholder="例如 5" value="'+esc(I.rate)+'">'+(interest>0?'<div class="hint">利息約 $'+fmt(interest)+'（已併入各期手續費）</div>':'')+'</div>':'')+'</div>';
+  }
+  M+='<div class="sec"><div class="sh"><h3>分期</h3><span class="sp"></span>'+infoBtn('acc')+'</div>'+ib+'</div>';
+ }
+ M+='<div class="sec"><div class="sh"><h3>範本</h3></div><div class="tplrow2">'+
+   '<button type="button" class="b lnk" data-act="open" data-m="tplSave" id="pk-tplSave"'+(t==='transfer'||!S.acc?' disabled':'')+'>存成範本</button>'+(t==='transfer'?'<span class="hint">轉帳不能存成範本</span>':'')+'</div></div>';
+ var more='<section class="card more'+(S.more?' open':'')+'"><button type="button" class="more-toggle" id="more-toggle" data-act="more" aria-expanded="'+(!!S.more)+'"><b>更多</b><span class="sum">'+moreSummary()+'</span><span aria-hidden="true">'+(S.more?'▾':'›')+'</span></button><div class="more-body">'+M+'</div></section>';
+
+ var nErr=Object.keys(E).length,sumErr='';
+ if(nErr)sumErr='<div class="errbar full-row" role="alert"><div class="err">'+(Object.keys(E).length===1&&E.to&&S.to===S.from?'轉入帳戶不能和轉出相同':'還有 '+nErr+' 個欄位要補：'+Object.keys(E).map(function(k){return {amount:'金額',cat:'分類',account:'帳戶',from:'轉出帳戶',to:'轉入帳戶',twd:'台幣金額',date:'日期'}[k]||k}).join('、'))+'</div></div>';
+ var bar='<div class="savebar"><button type="button" class="b xl only-d" data-act="cancel">取消</button><button type="button" class="b xl tplb" data-act="open" data-m="tpl" id="pk-tpl" data-testid="pick-template">從範本帶入</button><button type="button" class="b pri xl" data-act="save" id="savebtn"'+(S.saving?' disabled':'')+'>'+(S.saving?'存檔中…':'存檔')+'</button></div>';
+ h+='<form class="grid" id="form" onsubmit="return false" novalidate>'+srcCard+sumErr+'<div class="col">'+key+list+'</div><div class="col">'+more+'</div></form>'+bar;
+ var sx=window.scrollX,sy=window.scrollY,pl=$('#pills'),psl=pl?pl.scrollLeft:0;
+ $('#content').innerHTML=h;
+ renderModal();
+ window.scrollTo(sx,sy);
+ var pl2=$('#pills');if(pl2){pl2.scrollLeft=psl;setTimeout(function(){pillEnd(pl2)},0);var on=pl2.querySelector('.on');if(on&&!psl){var l=on.offsetLeft-24;if(l>0)pl2.scrollLeft=l}}
+ var ph=$('#pagehead');if(ph)ph.classList.toggle('scrolled',window.scrollY>4);
+ if(keepId&&!S.modal){var el=document.getElementById(keepId);if(el){el.focus({preventScroll:true});if(ss!=null&&el.setSelectionRange){try{el.setSelectionRange(ss,se)}catch(e){}}}}
+}
+
+/* ---------- 對話框 ---------- */
+function dlg(title,body,opt){opt=opt||{};
+ return '<div class="ov" data-act="ovclose"><div class="dlg'+(opt.cls?' '+opt.cls:'')+'" role="dialog" aria-modal="true" aria-label="'+esc(title)+'" tabindex="-1">'+
+ (opt.cls==='accsheet'?'<button type="button" class="b ib accx" data-act="close" aria-label="關閉">'+ICON_X+'</button>':'<div class="dh">'+(opt.back?'<button type="button" class="b ib" data-act="mback" aria-label="上一層">'+ICON_BACK+'</button>':'<span></span>')+'<h3>'+title+'</h3>'+
+ '<button type="button" class="b ib" data-act="close" aria-label="關閉">'+ICON_X+'</button></div>')+
+ (opt.search||'')+'<div class="db">'+body+'</div>'+(opt.foot||'')+'</div></div>'}
+function accImg(a){var f=a.type==='現金'?'money-bag':a.type==='信用卡'?'credit-card':'bank';return '<img class="cic" src="icons/'+f+'.svg" alt="" width="22" height="22">'}
+function accItem(a,sel){return '<button type="button" class="item'+(sel?' sel':'')+'" data-act="pickacc" data-v="'+a.id+'"><span class="ic">'+accImg(a)+'</span><span class="t">'+esc(a.label)+'<small>'+(a.bank?a.bank+'・':'')+a.type+(a.cur!=='TWD'?'・'+a.cur:'')+'</small></span>'+(sel?'<span class="ck">✓</span>':'')+'</button>'}
+function renderModal(){
+ var m=S.modal,html='',L=$('#layer');
+ if(!m){L.innerHTML='';document.body.style.overflow='';return}
+ document.body.style.overflow='hidden';
+ if(m==='cat'){
+  var cl=cats(),q=S.catQ.trim(),b='',title='選分類',back=false;
+  var search='<div class="dsearch"><input class="inp" type="search" id="catq" data-in="catQ" placeholder="搜尋分類，例如：早餐" aria-label="搜尋分類" value="'+esc(S.catQ)+'"></div>';
+  if(q){var hits=[];cl.forEach(function(M){M.s.forEach(function(s){if((s+M.n).indexOf(q)>-1)hits.push([M,s])})});
+   b=hits.length?hits.map(function(x){return '<button type="button" class="item" data-act="pickcat" data-major="'+x[0].n+'" data-sub="'+x[1]+'"><span class="ic">'+x[0].i+'</span><span class="t">'+x[1]+'<small>'+x[0].n+'</small></span></button>'}).join(''):'<div class="empty">找不到分類</div>'}
+  else if(S.catMajor){var M=cl.filter(function(c){return c.n===S.catMajor})[0];title=M.i+' '+M.n;back=true;
+   b=M.s.map(function(s){var sel=S.cat&&S.cat.sub===s&&S.cat.major===M.n;return '<button type="button" class="item'+(sel?' sel':'')+'" data-act="pickcat" data-major="'+M.n+'" data-sub="'+s+'"><span class="ic">'+M.i+'</span><span class="t">'+s+'</span>'+(sel?'<span class="ck">✓</span>':'')+'</button>'}).join('')}
+  else b='<div class="majors">'+cl.map(function(M){return '<button type="button" class="item" data-act="major" data-v="'+M.n+'"><span class="ic">'+M.i+'</span><span class="t">'+M.n+'</span><span aria-hidden="true">›</span></button>'}).join('')+'</div>';
+  html=dlg(title,b,{search:search,foot:'<div class="df"><button type="button" class="b" data-act="catadd">＋ 新增分類</button></div>',back:back});
+ }else if(m==='catadd'){
+  var A=S.catAdd,parents=cats().map(function(c){return c.n}).concat(['新大類']);
+  html=dlg('新增分類','<div class="fld"><div class="lb">大類</div><div class="presets">'+parents.map(function(n){return '<button type="button" class="b chip accchip catchip cur937'+(A.parent===n?' on':'')+'" data-act="addparent" data-v="'+n+'">'+'<span class="ai" aria-hidden="true">'+(n==='新大類'?sIcon('box',22):catImg((cats().filter(function(c){return c.n===n})[0]||{}).i))+'</span>'+(n==='新大類'?'＋ 新的大類':n)+'</button>'}).join('')+'</div></div>'+
+   '<div class="fld"><label for="cn">名稱</label><input id="cn" class="inp" data-in="catName" maxlength="10" placeholder="例如：寵物" value="'+esc(A.name)+'"></div>'+
+   '<div class="fld"><div class="lb">圖示<span class="opt">（一定要選一個）</span></div><div class="ico-grid">'+ICPICK.map(function(p){var i=p[0];return '<div class="icc"><button type="button" class="b chip'+(A.icon===i?' on':'')+'" data-act="addicon" data-v="'+i+'" aria-label="'+p[1]+'" aria-pressed="'+(A.icon===i)+'">'+catImg(i)+'</button><span class="icl">'+p[1]+'</span></div>'}).join('')+'</div></div>'+
+   (A.err?'<div class="err" role="alert">'+A.err+'</div>':''),{back:true,foot:'<div class="df right"><button type="button" class="b" data-act="mback">取消</button><button type="button" class="b pri" data-act="catsave">儲存並選用</button></div>'});
+ }else if(m==='acc'||m==='from'||m==='to'){
+  var tt=m==='acc'?'選帳戶':m==='from'?'從哪個帳戶轉出':'轉到哪個帳戶';var cur=m==='acc'?S.acc:m==='from'?S.from:S.to;
+  var list=ACCS.filter(function(a){return m==='acc'||a.cur==='TWD'});
+  var bd='';
+  var chip=function(a,sel){return '<button type="button" class="b chip accchip'+(sel?' on':'')+'" data-act="pickacc" data-v="'+a.id+'" aria-pressed="'+!!sel+'"><span class="ai" aria-hidden="true">'+accImg(a)+'</span>'+esc(a.label)+(a.cur!=='TWD'?'<small>'+a.cur+'</small>':'')+'</button>'};
+  var rc=RECENT.map(acct).filter(function(a){return a&&list.indexOf(a)>-1});if(rc.length)bd+='<div class="accgrp"><div class="gh">最近用過</div><div class="accchips">'+rc.map(function(a){return chip(a,a.id===cur)}).join('')+'</div></div>';
+  var groups={};list.forEach(function(a){var k=a.bank||'其他';(groups[k]=groups[k]||[]).push(a)});
+  Object.keys(groups).forEach(function(k){bd+='<div class="accgrp"><div class="gh">'+k+'</div><div class="accchips">'+groups[k].map(function(a){return chip(a,a.id===cur)}).join('')+'</div></div>'});
+  S.pickFor=m;
+  html=dlg(tt,bd,{cls:'accsheet'});
+ }else if(m==='catsheet'){
+  var M2=S.catMajor&&cats().filter(function(c){return c.n===S.catMajor})[0];
+  if(M2){var sb='<button type="button" class="b lnk catback" data-act="mback"><span aria-hidden="true">‹</span> 返回</button><div class="accchips">';
+   var chp=function(lbl,sub,on){return '<button type="button" class="b chip accchip cur937 catchip'+(on?' on':'')+'" aria-pressed="'+!!on+'" data-act="pickcat" data-major="'+M2.n+'" data-sub="'+sub+'"><span class="ai" aria-hidden="true">'+catImg(M2.i)+'</span>'+lbl+'</button>'};
+   sb+=chp(M2.n+'（不細分）','',S.cat&&S.cat.major===M2.n&&!S.cat.sub)+M2.s.map(function(x){return chp(x,x,S.cat&&S.cat.major===M2.n&&S.cat.sub===x)}).join('')+'</div>';
+   html=dlg(M2.n,sb,{cls:'accsheet cursheet'});
+  }else{
+  var cc=cats().map(function(c){var on=S.cat&&S.cat.major===c.n;return '<button type="button" class="b chip accchip cur937 catchip'+(on?' on':'')+'" aria-pressed="'+!!on+'" data-act="catpick2" data-major="'+c.n+'"><span class="ai" aria-hidden="true">'+catImg(c.i)+'</span>'+c.n+'</button>'}).join('')+'<button type="button" class="b chip accchip cur937 catchip" data-act="catadd0"><span>＋ 新增</span></button>';
+  html=dlg('選分類','<div class="accchips">'+cc+'</div>',{cls:'accsheet cursheet'});}
+ }else if(m==='cur'){
+  var qc=S.curQ.trim(),lst=CURS.filter(function(c){return !qc||(c[0]+c[1]).indexOf(qc)>-1});
+  lst=lst.filter(function(c){return S.favs.indexOf(c[0])>-1}).concat(lst.filter(function(c){return S.favs.indexOf(c[0])<0}));
+  var cb=lst.map(function(c){return '<button type="button" class="b chip accchip cur937'+(S.cur===c[0]?' on':'')+'" aria-pressed="'+(S.cur===c[0])+'" data-act="pickcur" data-v="'+c[0]+'"><span class="ai" aria-hidden="true">'+coinSvg(c[0])+'</span>'+c[1]+'</button>'}).join('');
+  html=dlg('選幣別','<div class="accchips">'+(cb||'<div class="empty">找不到符合的幣別</div>')+'</div>',{cls:'accsheet cursheet'});
+ }else if(m==='calc'){
+  var ex=S.calc.expr,res=calcEval(ex);
+  var keys=['7','8','9','÷','4','5','6','×','1','2','3','−','.','0','⌫','+'];
+  html=dlg('計算機','<div class="calc-ex" data-testid="calc-expr">'+(ex?esc(ex):'0')+'</div><div class="calc-res'+(res.err?' e':'')+'" role="status">'+(res.err||res.line||'&nbsp;')+'</div><div class="keys">'+keys.map(function(k){return '<button type="button" class="b'+('÷×−+'.indexOf(k)>-1?' op':'')+'" data-act="key" data-v="'+k+'" aria-label="'+(k==='⌫'?'倒退':k)+'">'+k+'</button>'}).join('')+'<button type="button" class="b cl" data-act="key" data-v="C">清除</button></div>',
+   {cls:'sm calc',foot:'<div class="df"><button type="button" class="b pri xl" data-act="calcok"'+(res.val==null?' disabled':'')+'>算好了，帶入金額</button></div>'});
+ }else if(m==='date'){
+  var v=S.dateVal,iso=v.getFullYear()+'-'+('0'+(v.getMonth()+1)).slice(-2)+'-'+('0'+v.getDate()).slice(-2);
+  html=MFCal.html({title:'日期',today:[TODAY.getFullYear(),TODAY.getMonth()+1,TODAY.getDate()],sel:v.getFullYear()+'/'+('0'+(v.getMonth()+1)).slice(-2)+'/'+('0'+v.getDate()).slice(-2),fut:true,iconX:ICON_X,onPick:function(t){var p=t.split('/');S.dateVal=new Date(+p[0],+p[1]-1,+p[2]);S.dateMode=(ymd(S.dateVal)===ymd(TODAY))?'today':(ymd(S.dateVal)===ymd(addDays(TODAY,-1)))?'yest':'pick';S.modal=null;render()},onClose:function(){closeModal()}});
+ }else if(m==='tpl'){
+  html=dlg('選範本',S.tplCount?TPLS.slice(0,S.tplCount).map(function(t){return '<button type="button" class="item" data-act="applytpl" data-v="'+t.id+'" data-testid="tpl-item"><span class="ic">'+sIcon(t.id===2?'money-bag':'receipt',26)+'</span><span class="t">'+t.n+'<small>'+t.s+'</small></span></button>'}).join(''):'<div class="empty"><span class="dd" aria-hidden="true">✦</span>還沒有範本，填好後按「存成範本」</div>',{cls:'sm'});
+ }else if(m==='tplSave'){
+  html=dlg('存成範本','<div class="fld"><label for="tn">名稱</label><input id="tn" class="inp" data-in="tplName" maxlength="20" placeholder="例如：每天早餐" value="'+esc(S.tplName)+'"></div>'+(S.tplErr?'<div class="err" role="alert">'+S.tplErr+'</div>':''),{cls:'sm',foot:'<div class="df right"><button type="button" class="b" data-act="close">取消</button><button type="button" class="b pri" data-act="tplok">儲存範本</button></div>'});
+ }else if(m==='photo'){
+  html=dlg('加照片','<button type="button" class="b pri xl full" data-act="photoadd" id="pp-take">'+sIcon('camera',24)+'<span>拍照</span></button><button type="button" class="b xl full" data-act="photoadd" id="pp-pick">'+sIcon('album',24)+'<span>從相簿上傳</span></button>',{cls:'sm',foot:'<div class="df"><button type="button" class="b" data-act="close">取消</button></div>'});
+ }else if(m==='crop'){
+  html=dlg('裁切照片（1／1）','<div class="crop"><i></i></div>',{cls:'sm',foot:'<div class="df right"><button type="button" class="b" data-act="close">取消</button><button type="button" class="b" data-act="cropok">不裁切</button><button type="button" class="b pri" data-act="cropok">套用裁切</button></div>'});
+ }else if(m==='viewer'){
+  html=dlg('照片','<div class="view-img">照片預覽</div>',{cls:'sm',foot:'<div class="dgr"><div class="lbl">危險操作</div>'+(S.delAsk?'<div class="row"><button type="button" class="b" data-act="delno">不刪了</button><button type="button" class="b dng" data-act="delyes">確定刪除？</button></div>':'<button type="button" class="b dng" data-act="delask">刪除這張照片</button>')+'</div>'});
+ }else if(m==='confirm'){
+  var C=S.confirm;
+  html=dlg(C.title,'<p>'+esc(C.msg)+'</p>',{cls:'sm',foot:'<div class="df right"><button type="button" class="b" data-act="close">'+esc(C.no)+'</button><button type="button" class="b '+(C.danger?'dng':'pri')+'" data-act="confirmok">'+esc(C.yes)+'</button></div>'});
+ }else if(m==='info'){
+  var IT={page:['這頁在做什麼',['每記一筆就是一張帳。','先選類型、填金額，再選帳戶與分類，最後按「存檔」。','範本可以把常記的帳一鍵帶入，按存檔才會記。']],amount:['金額怎麼填',['直接打數字，或按旁邊的計算機算好再帶入。','外幣會顯示約台幣，可手動改台幣金額。']],photo:['照片',['最多 5 張，加進來可以先裁切。','轉帳不能加照片。']],acc:['帳戶與分期',['選信用卡（台幣）的支出才能分期：金額填總價，從購買日那個月起每月同一天記一期。','加碼回饋符合的會自動勾。']]};
+  var ik=IT[S.infoKey]||IT.page;
+  html=dlg(ik[0],'<ul class="coin-list'+(P.bullet==='sym'?' sym':'')+'">'+ik[1].map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>',{cls:'sm',foot:'<div class="df right"><button type="button" class="b pri" data-act="close">知道了</button></div>'});
+ }
+ L.innerHTML=html;
+}
+function focusDialog(){
+ var d=$('#layer .dlg');if(!d)return;
+ var f=window.innerWidth>=1024?d.querySelector('input.inp[type=search],#cn,#tn'):null;
+ (f||d).focus();
+}
+function openModal(name,opener){
+ $('#toastbox').innerHTML='';
+ S.modal=name;S.delAsk=false;
+ if(opener){S.openerSel=opener.id?'#'+opener.id:(opener.dataset&&opener.dataset.act==='info'?'[data-act="info"][data-k="'+opener.dataset.k+'"]':opener.dataset&&opener.dataset.m?'[data-act="open"][data-m="'+opener.dataset.m+'"]':null)}
+ renderModal();focusDialog();
+}
+function catDirty(){var A=S.catAdd;return !!(A.name.trim()||A.icon)}
+function closeModal(){
+ if(S.modal==='confirm'&&S.confirm&&S.confirm.kind==='catdiscard'){S.modal='catadd';renderModal();focusDialog();return}
+ if(S.modal==='catadd'&&catDirty()){askConfirm({title:'要放棄新增的分類嗎？',msg:'已輸入的名稱和圖示會不見。',no:'繼續編輯',yes:'放棄',danger:true,kind:'catdiscard'});return}
+ S.modal=null;S.delAsk=false;renderModal();
+ if(S.openerSel){var o=document.querySelector(S.openerSel);if(o)o.focus()}
+}
+function askConfirm(c){S.confirm=c;S.modal='confirm';renderModal();focusDialog()}
+
+function calcEval(ex){
+ if(!ex)return{val:null,line:''};
+ var s=ex.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-');
+ if(/[+\-*/.]$/.test(s)||!/^[0-9+\-*/. ]+$/.test(s))return{val:null,err:'算式不完整'};
+ var v;try{v=Function('"use strict";return ('+s+')')()}catch(e){return{val:null,err:'算式不完整'}}
+ if(!isFinite(v))return{val:null,err:'不能除以 0'};
+ if(v<=0)return{val:null,err:'結果要大於 0 才能帶入'};
+ var has=/[+\-*/]/.test(s.replace(/^-/,''));v=Math.round(v*100)/100;
+ return{val:v,line:has?ex+' ＝ '+fmt(v):''};
+}
+
+function validate(){
+ var e={},t=S.type;
+ if(!minor())e.amount='請先輸入金額';
+ if(t==='transfer'){if(!S.from)e.from='請選轉出帳戶';if(!S.to)e.to='請選轉入帳戶';else if(S.to===S.from)e.to='轉入和轉出不能是同一個帳戶'}
+ else{if(!S.cat)e.cat='請選一個分類';if(!S.acc)e.account='請選一個帳戶'}
+ if(foreign()&&S.twdManual&&!(parseInt(S.twd,10)>0))e.twd='台幣金額請填大於 0 的整數';
+ return e;
+}
+function toast(msg,actLabel){var b=$('#toastbox');b.innerHTML='<div class="toast" role="status">'+(actLabel?'<span class="coin" aria-hidden="true"></span>':'')+'<span>'+esc(msg)+'</span>'+(actLabel?'<button type="button" class="b lnk" data-act="toastgo">'+esc(actLabel)+'</button>':'')+'</div>';clearTimeout(toast.t);toast.t=setTimeout(function(){b.innerHTML=''},actLabel?6000:2600)}
+function showBusy(on){var l=document.getElementById('busy');if(on&&!l){var d=document.createElement('div');d.id='busy';d.className='ld';d.setAttribute('role','status');d.innerHTML='<div class="ld-persp"><div class="ld-spin"><div class="ld-cw"><div class="ld-fillw"><img src="coin.png" alt=""></div><img class="ld-line" src="coin.png" alt="十元硬幣"></div></div></div><div class="ld-shadow"></div><div class="ld-txt">載入中…</div>';document.body.appendChild(d)}else if(!on&&l)l.remove()}
+function doSave(){
+ var e=validate();S.errors=e;
+ if(Object.keys(e).length){render();toast(e.amount||e.cat||e.account||e.from||e.to||e.twd);
+   var bad=$('.err');if(bad&&bad.scrollIntoView)bad.scrollIntoView({block:'center'});return}
+ S.saving=true;render();showBusy(true);
+ setTimeout(function(){S.saving=false;showBusy(false);var tp=S.type;S.amt='';S.cat=null;S.merchant='';S.note='';S.photos=0;S.inst.on=false;render();toast(tp==='transfer'?'已記一筆轉帳':'已記一筆','查看')},1300);
+}
+function applyTpl(tp){S.type=tp===2?'income':'expense';S.amt=tp===2?'50000':'60';S.cat=tp===2?{major:'薪資',sub:'',i:'💼'}:{major:'飲食',sub:'',i:'🍱'};S.acc='sinopac';S.cur='TWD';S.errors={};S.modal=null;render();toast('已帶入「'+TPLS[tp-1].n+'」，確認後按存檔')}
+
+/* ---------- 事件 ---------- */
+document.addEventListener('click',function(ev){
+ var t=ev.target.closest('[data-act]');if(!t)return;var act=t.dataset.act,v=t.dataset.v;
+ if(act==='ovclose'&&ev.target!==t)return;
+ switch(act){
+  case 'type':S.type=v;S.errors={};if(v==='transfer'){S.cat=null;S.cur='TWD'}else if(S.cat&&!cats().some(function(c){return c.n===S.cat.major}))S.cat=null;render();break;
+  case 'open':if(t.dataset.m==='calc'&&ev.type==='click'&&false){}if(t.dataset.m==='cat'||t.dataset.m==='catsheet'){S.catMajor=null;S.catQ=''}if(t.dataset.m==='calc')S.calc.expr=S.amt||'';if(['acc','from','to'].indexOf(t.dataset.m)>-1)S.accQ='';if(t.dataset.m==='cur')S.curQ='';S.tplErr='';openModal(t.dataset.m,t);break;
+  case 'info':S.infoKey=t.dataset.k;openModal('info',t);break;
+  case 'close':case 'ovclose':closeModal();break;
+  case 'mback':if(S.modal==='catadd'){if(catDirty()){askConfirm({title:'要放棄新增的分類嗎？',msg:'已輸入的名稱和圖示會不見。',no:'繼續編輯',yes:'放棄',danger:true,kind:'catdiscard'});break}S.modal='catsheet'}else{S.catMajor=null;S.catQ=''}renderModal();focusDialog();break;
+  case 'major':S.catMajor=v;renderModal();focusDialog();break;
+  case 'pickcat':var M=cats().filter(function(c){return c.n===t.dataset.major})[0];S.cat={major:M.n,sub:t.dataset.sub,i:M.i};delete S.errors.cat;S.modal=null;render();var pk=$('#pk-cat');if(pk)pk.focus();break;
+  case 'catadd':S.catAdd={parent:S.catMajor||'',name:'',icon:'',err:''};S.modal='catadd';renderModal();focusDialog();break;
+  case 'addparent':S.catAdd.parent=v;renderModal();focusDialog();break;
+  case 'addicon':S.catAdd.icon=v;if(!S.catAdd.name.trim()){var pk=ICPICK.filter(function(x){return x[0]===v})[0];if(pk)S.catAdd.name=pk[1]}renderModal();focusDialog();break;
+  case 'catsave':var A=S.catAdd;if(!A.parent){A.err='請先選大類'}else if(!A.name.trim()){A.err='請輸入名稱'}else if(!A.icon){A.err='請選一個圖示'}else{S.cat={major:A.parent==='新大類'?A.name:A.parent,sub:'',i:A.icon};S.modal=null;delete S.errors.cat;render();toast('已新增分類');break}renderModal();focusDialog();break;
+  case 'pickacc':var m=S.pickFor;if(m==='acc'){S.acc=v;var a=acct(v);if(a)S.cur=a.cur;delete S.errors.account;if(!instAvail())S.inst.on=false}else if(m==='from'){S.from=v;delete S.errors.from}else{S.to=v;delete S.errors.to}S.modal=null;render();var pk2=$('#pk-'+m);if(pk2)pk2.focus();break;
+  case 'pickcur':S.cur=v;S.twdManual=false;S.modal=null;render();break;
+  case 'favadd':if(S.favs.indexOf(v)<0)S.favs.push(v);renderModal();focusDialog();break;
+  case 'favdel':S.favs=S.favs.filter(function(x){return x!==v});renderModal();focusDialog();break;
+  case 'key':calcKey(v);break;
+  case 'calcok':calcOk();break;
+  case 'date':S.dateMode=v;S.dateVal=v==='today'?new Date(TODAY):addDays(TODAY,-1);render();break;
+  case 'dateok':var iv=$('#dpick').value;if(iv){var p=iv.split('-');S.dateVal=new Date(+p[0],+p[1]-1,+p[2]);S.dateMode=(ymd(S.dateVal)===ymd(TODAY))?'today':(ymd(S.dateVal)===ymd(addDays(TODAY,-1)))?'yest':'pick'}S.modal=null;render();break;
+  case 'applytpl':var tp=+v;if(S.amt||S.cat){S.tplPending=tp;askConfirm({title:'要換成範本內容嗎？',msg:'目前填的金額、分類和帳戶會被範本取代。',no:'先不要',yes:'帶入',kind:'tpl'})}else applyTpl(tp);break;
+  case 'tplok':if(!S.amt&&!S.cat){S.tplErr='還沒填金額或分類，先填好再存成範本';renderModal();focusDialog();break}if(!S.tplName.trim()){S.tplErr='請輸入範本名稱';renderModal();focusDialog();break}S.tplCount=Math.min(2,S.tplCount+1);S.modal=null;render();toast('已存成範本「'+S.tplName.trim()+'」');S.tplName='';break;
+  case 'photoadd':S.modal='crop';renderModal();focusDialog();break;
+  case 'cropok':S.photos=Math.min(5,S.photos+1);S.modal=null;render();break;
+  case 'delask':S.delAsk=true;renderModal();focusDialog();break;
+  case 'delno':S.delAsk=false;renderModal();focusDialog();break;
+  case 'delyes':S.photos=Math.max(0,S.photos-1);S.delAsk=false;S.modal=null;render();toast('已刪除照片');break;
+  case 'more':S.more=!S.more;render();break;
+  case 'catpick2':var Mq=cats().filter(function(c){return c.n===t.dataset.major})[0];if(Mq&&Mq.s&&Mq.s.length){S.catMajor=Mq.n;renderModal();focusDialog();break}S.cat={major:t.dataset.major,sub:'',i:ICONOF(t.dataset.major)};delete S.errors.cat;S.modal=null;render();var pk2=$('#pk-catsheet');if(pk2)pk2.focus();break;
+  case 'catpick':S.cat={major:t.dataset.major,sub:'',i:cats().filter(function(c){return c.n===t.dataset.major})[0].i};delete S.errors.cat;render();break;
+  case 'catadd0':S.catAdd={parent:'',name:'',icon:'',err:''};S.catMajor=null;S.modal='catadd';renderModal();focusDialog();break;
+  case 'quickcat':var M2=cats().filter(function(c){return c.n===t.dataset.major})[0];S.cat={major:M2.n,sub:t.dataset.sub,i:M2.i};delete S.errors.cat;render();break;
+  case 'inst':S.inst.on=!S.inst.on;render();break;
+  case 'rate':S.inst.rateOn=!S.inst.rateOn;render();break;
+  case 'instn':S.inst.n=v;render();break;
+  case 'bonus':var ix=S.bonus.indexOf(v);if(ix>-1)S.bonus.splice(ix,1);else S.bonus.push(v);render();break;
+  case 'recalc':S.twdManual=false;S.twd='';render();break;
+  case 'save':doSave();break;
+  case 'toastgo':$('#toastbox').innerHTML='';toast('（prototype）會前往記錄頁');break;
+  case 'confirmok':var C=S.confirm;if(C&&C.kind==='tpl'){applyTpl(S.tplPending)}else if(C&&C.kind==='catdiscard'){S.catAdd={parent:'',name:'',icon:'',err:''};S.modal='catsheet';renderModal();focusDialog()}else if(C&&C.kind==='leave'){S.modal=null;S.amt='';S.cat=null;S.merchant='';S.note='';S.photos=0;render();toast('（prototype）已離開，內容沒存')}break;
+  case 'cancel':case 'back':if(dirty())askConfirm({title:'要離開嗎？',msg:'還沒存的內容會不見。',no:'繼續填',yes:'離開',danger:true,kind:'leave'});else toast('（prototype）回上一頁');break;
+ }
+});
+function calcKey(v){var ex=S.calc.expr;if(v==='C')ex='';else if(v==='⌫')ex=ex.slice(0,-1);else if('÷×−+'.indexOf(v)>-1){if(ex&&!/[÷×−+]$/.test(ex))ex+=v;else if(ex&&/[÷×−+]$/.test(ex))ex=ex.slice(0,-1)+v}else ex+=v;S.calc.expr=ex;renderModal();var d=$('#layer .dlg');if(d)d.focus()}
+function calcOk(){var r=calcEval(S.calc.expr);if(r.val!=null){S.amt=S.cur==='TWD'?String(Math.round(r.val)):String(r.val);delete S.errors.amount;S.modal=null;render();var i=$('#amtin');if(i)i.focus()}}
+document.addEventListener('input',function(ev){
+ var t=ev.target;if(!t.dataset||!t.dataset.in)return;var k=t.dataset.in,v=t.value;
+ if(k==='merchant')S.merchant=v;else if(k==='note')S.note=v;
+ else if(k==='amt'){v=S.cur==='TWD'?v.replace(/\D/g,''):v.replace(/[^\d.]/g,'').replace(/(\..*)\./g,'$1').replace(/(\.\d\d).*/,'$1');S.amt=v;if(v)delete S.errors.amount;render()}
+ else if(k==='twd'){S.twd=v.replace(/\D/g,'');S.twdManual=true;render()}
+ else if(k==='instN'){S.inst.n=v.replace(/\D/g,'');render()}else if(k==='instFee')S.inst.fee=v.replace(/\D/g,'');else if(k==='instRate'){S.inst.rate=v.replace(/[^\d.]/g,'');render()}
+ else if(k==='tplName')S.tplName=v;else if(k==='catName')S.catAdd.name=v;
+ else if(k==='catQ'||k==='accQ'||k==='curQ'){S[k]=v;renderModal();var f=document.querySelector('#layer input[type=search]');if(f){f.focus();f.setSelectionRange(v.length,v.length)}}
+});
+document.addEventListener('keydown',function(ev){
+ if(ev.key==='Escape'&&S.modal){closeModal();return}
+ if(!S.modal&&ev.target.id==='amtin'){var kk=ev.key;if(/^[0-9.]$/.test(kk)){S.calc.expr=kk;openModal('calc',ev.target);ev.preventDefault();return}if(kk==='Enter'||kk===' '){S.calc.expr=S.amt||'';openModal('calc',ev.target);ev.preventDefault();return}}
+ if(S.modal==='calc'&&!(ev.target.tagName==='BUTTON'&&(ev.key==='Enter'||ev.key===' '))){
+  var k=ev.key;
+  if(/^[0-9.]$/.test(k)){calcKey(k);ev.preventDefault();return}
+  if(k==='+'||k==='-'||k==='*'||k==='/'){calcKey({'+':'+','-':'−','*':'×','/':'÷'}[k]);ev.preventDefault();return}
+  if(k==='Backspace'){calcKey('⌫');ev.preventDefault();return}
+  if(k==='Enter'){calcOk();ev.preventDefault();return}
+ }
+ if(ev.key==='Tab'&&S.modal){
+  var d=$('#layer .dlg');if(!d)return;var fs=[].slice.call(d.querySelectorAll('button:not(:disabled),input,textarea,[tabindex]:not([tabindex="-1"])')).filter(function(e){return e.offsetParent!==null});
+  if(!fs.length)return;var first=fs[0],last=fs[fs.length-1];
+  if(ev.shiftKey&&(document.activeElement===first||document.activeElement===d)){last.focus();ev.preventDefault()}
+  else if(!ev.shiftKey&&document.activeElement===last){first.focus();ev.preventDefault()}
+  return;
+ }
+ if(ev.key==='Enter'){
+  var t=ev.target;
+  if(S.modal==='tplSave'&&t.id==='tn'){document.querySelector('[data-act="tplok"]').click();ev.preventDefault();return}
+  if(S.modal==='catadd'&&t.id==='cn'){document.querySelector('[data-act="catsave"]').click();ev.preventDefault();return}
+  if(!S.modal&&t.tagName==='INPUT'&&t.id!=='amtin'&&t.closest('#form')){ev.preventDefault();doSave()}
+ }
+});
+(function(){var dn=null,sx=0,sl=0,mv=false;
+ document.addEventListener('pointerdown',function(e){var p=e.target.closest&&e.target.closest('.pills:not(.wrap)');if(!p||e.pointerType==='touch')return;dn=p;sx=e.clientX;sl=p.scrollLeft;mv=false});
+ document.addEventListener('pointermove',function(e){if(!dn)return;var dx=e.clientX-sx;if(Math.abs(dx)>5){mv=true;dn.classList.add('drag')}if(mv)dn.scrollLeft=sl-dx});
+ document.addEventListener('pointerup',function(){if(dn){dn.classList.remove('drag');dn=null;if(mv)setTimeout(function(){mv=false},0)}});
+ document.addEventListener('click',function(e){if(mv){e.stopPropagation();e.preventDefault()}},true);
+ document.addEventListener('wheel',function(e){var p=e.target.closest&&e.target.closest('.pills:not(.wrap)');if(p&&p.scrollWidth>p.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){p.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+})();
+function pillEnd(p){var w=p&&p.closest('.catwrap');if(w)w.dataset.end=(p.scrollLeft+p.clientWidth>=p.scrollWidth-4)?'1':'0'}
+document.addEventListener('scroll',function(e){if(e.target&&e.target.id==='pills')pillEnd(e.target)},true);
+window.addEventListener('scroll',function(){var h=$('#pagehead');if(h)h.classList.toggle('scrolled',window.scrollY>4)},{passive:true});
+
+/* ---------- 起始狀態 ---------- */
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+window.scrollTo(0,0);
+render();
+if(P.err==='1'){S.errors=validate();render()}
+if(P.saving==='1'){S.saving=true;render();showBusy(true)}
+if(P.done==='1')toast('已記一筆','查看');
+if(P.open){
+ if(P.open==='catsub'){S.modal='cat';S.catMajor='飲食'}
+ else if(P.open==='confirm'){S.confirm={title:'要離開嗎？',msg:'還沒存的內容會不見。',no:'繼續填',yes:'離開',danger:true,kind:'leave'};S.modal='confirm'}
+ else S.modal=P.open;
+ if(P.open==='catadd')S.catAdd={parent:'飲食',name:'',icon:'',err:''};
+ if(P.open==='calc')S.calc.expr=S.amt||'1200';
+ if(P.open==='from'||P.open==='to')S.pickFor=P.open;if(P.open==='acc')S.pickFor='acc';
+ if(P.open==='info')S.infoKey='page';
+ if(P.del==='1')S.delAsk=true;
+ renderModal();
+}
+if(P.scroll){setTimeout(function(){window.scrollTo(0,+P.scroll);var h=$('#pagehead');if(h)h.classList.toggle('scrolled',+P.scroll>4)},120)}
+if(!P.open&&!P.saving&&window.innerWidth>=1024){var ai=$('#amtin');if(ai)ai.focus({preventScroll:true})}
+window.__S=S;
+})();
+</script>
+</body>
+</html>
