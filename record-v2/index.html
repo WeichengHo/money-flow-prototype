@@ -13,7 +13,7 @@
     acc=card（選信用卡）  inst=1（分期開）  rate=1（有利息）  foreign=1（美元）  photos=0..5  bullet=sym（說明改用 • 符號）  tpl=0（無範本）  source=1（來源資訊）
     open=cat|catsub|catadd|acc|from|to|cur|calc|date|tpl|tplSave|photo|crop|viewer|info|confirm   del=1（照片刪除確認）  scroll=px
 -->
-<link rel="stylesheet" href="../shared/components.css">
+<link rel="stylesheet" href="../shared/components.css"><link rel="stylesheet" href="../shared/calendar.css"><script src="../shared/calendar.js"></script>
 <style>:root{--fh:40px;--fch:36px;--frow:40px}
 :root{
   --bc:#2a2522; --bw:1.8px;
@@ -725,7 +725,7 @@ function renderModal(){
    {cls:'sm calc',foot:'<div class="df"><button type="button" class="b pri xl" data-act="calcok"'+(res.val==null?' disabled':'')+'>算好了，帶入金額</button></div>'});
  }else if(m==='date'){
   var v=S.dateVal,iso=v.getFullYear()+'-'+('0'+(v.getMonth()+1)).slice(-2)+'-'+('0'+v.getDate()).slice(-2);
-  html=dlg('選日期','<div class="fld"><label for="dpick">日期</label><input id="dpick" type="date" class="inp" value="'+iso+'"></div>',{cls:'sm',foot:'<div class="df right"><button type="button" class="b" data-act="close">取消</button><button type="button" class="b pri" data-act="dateok">確定</button></div>'});
+  html=MFCal.html({title:'日期',today:[TODAY.getFullYear(),TODAY.getMonth()+1,TODAY.getDate()],sel:v.getFullYear()+'/'+('0'+(v.getMonth()+1)).slice(-2)+'/'+('0'+v.getDate()).slice(-2),fut:true,iconX:ICON_X,onPick:function(t){var p=t.split('/');S.dateVal=new Date(+p[0],+p[1]-1,+p[2]);S.dateMode=(ymd(S.dateVal)===ymd(TODAY))?'today':(ymd(S.dateVal)===ymd(addDays(TODAY,-1)))?'yest':'pick';S.modal=null;render()},onClose:function(){closeModal()}});
  }else if(m==='tpl'){
   html=dlg('選範本',S.tplCount?TPLS.slice(0,S.tplCount).map(function(t){return '<button type="button" class="item" data-act="applytpl" data-v="'+t.id+'" data-testid="tpl-item"><span class="ic">'+(t.id===2?'💰':'🧾')+'</span><span class="t">'+t.n+'<small>'+t.s+'</small></span></button>'}).join(''):'<div class="empty"><span class="dd" aria-hidden="true">✦</span>還沒有範本，填好後按「存成範本」</div>',{cls:'sm'});
  }else if(m==='tplSave'){
