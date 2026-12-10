@@ -1,0 +1,35 @@
+/* 949 共用元件（記一筆與帳戶兩份 prototype 共用，各頁以 <link href="../shared/components.css"> 載入）
+   內容：頁首（返回鈕＋標題＋右側鈕）、鈴鐺角標、ⓘ/計算機鈕基底、存檔列。
+   返回鈕一律「圖示＋返回」二字；電腦版（≥1024）頁首的返回鈕不顯示（.pagehead .l 預設 none，只在 <1024 顯示）。 */
+.b.back{--c:#f3cf5c}
+.b.ib.back{--c:#f3cf5c;width:auto;min-width:48px;padding:0 12px 0 6px;--bc:var(--dis-line)}
+.b.back .bt{font-size:14px;font-weight:700;display:inline}
+.bell{position:relative}
+.badge{position:absolute;z-index:2;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:#c8322a;border:1px solid var(--bc);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.pagehead{position:sticky;top:62px;z-index:30;height:58px;background:#fff;display:grid;grid-template-columns:1fr auto;align-items:center;border-bottom:1px solid transparent;margin:0 -24px;padding:0 24px}
+.pagehead.scrolled{border-bottom-color:var(--line)}
+.pagehead h1{grid-column:1;text-align:left;font-size:22px;font-weight:700;display:flex;align-items:center;gap:10px}
+.pagehead .l,.pagehead .r{display:none}
+.savebar{position:sticky;bottom:0;z-index:25;display:flex;justify-content:flex-end;align-items:center;gap:14px;padding:14px 0 16px;margin-top:20px;background:#fff;border-top:1px solid var(--line)}
+.savebar .b.xl{min-width:180px}
+.savebar .tplb{min-width:150px;font-weight:600}
+.b.ib[data-act=info],.b.calcb{background:none;box-shadow:none;border:0;min-width:44px}
+.b.ib[data-act=info]::before,.b.ib[data-act=info]::after,.b.calcb::before,.b.calcb::after{display:none}
+.b.ib[data-act=info]:active,.b.calcb:active{transform:none}
+.b.ib[data-act=info]:focus-visible,.b.calcb:focus-visible{outline:2px solid #1c1c1e;outline-offset:-4px;border-radius:50%}
+@media (min-width:1024px){
+  .pagehead{height:52px}
+  .savebar{padding:10px 0 12px;margin-top:12px}
+}
+@media (max-width:1023px){
+  .pagehead{top:0;margin:0 -16px;padding:0 16px;grid-template-columns:84px 1fr 84px}
+  .pagehead h1{grid-column:2;text-align:center;font-size:17px;font-weight:500;justify-content:center}
+  .pagehead .l{display:inline-flex;grid-column:1}
+  .pagehead .r{display:inline-flex;grid-column:3;justify-self:end}
+  .pagehead .only-d{display:none}
+  .savebar{position:fixed;left:0;right:0;bottom:0;margin:0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);z-index:60}
+  .savebar .b.xl{flex:1;min-width:0}
+  .savebar .only-d{display:none}
+  .savebar .tplb{flex:1;min-width:0;font-size:15px;padding:6px 8px}
+  .savebar .b.pri{flex:1.5}
+}
