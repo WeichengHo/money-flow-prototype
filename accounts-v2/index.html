@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../shared/components.css"><style id="prod-chrome">/* 912：以下四段原樣取自正式版 app-release/src：app/globals.css（tokens、body、.brand、.tabs、.sidenav）、components/shell/shell.css、components/ui/button.css、components/pending-bell.css */
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../shared/components.css"><link rel="stylesheet" href="../shared/calendar.css"><script src="../shared/calendar.js"></script><style id="prod-chrome">/* 912：以下四段原樣取自正式版 app-release/src：app/globals.css（tokens、body、.brand、.tabs、.sidenav）、components/shell/shell.css、components/ui/button.css、components/pending-bell.css */
 :root {
   --text-muted: #6b6b70;
   --surface: #fff;
@@ -812,22 +812,6 @@ body{padding-bottom:0}
 .sub:has(.rulehd) .stamp,.rulehd .stamp{background:#d9f2e2;border:1.2px solid #2a2522;color:#1c5a35;font-size:12px;padding:0 8px}
 
 /* 947 月曆日期抽屜、記繳卡費入口 */
-.dlg.calsheet{height:auto!important;max-height:90vh!important}
-.dlg.calsheet .db{padding:8px 16px 14px;gap:8px;overflow-y:auto}
-.cal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.cal-nav .ttl2{font-weight:800;font-size:17px}
-.cal-nav button{min-width:44px;min-height:44px;border:1px solid var(--dis-line);border-radius:12px;background:#fff;font-size:20px;font-weight:700;cursor:pointer}
-.cal-nav button:disabled{background:var(--dis-block);color:var(--dis-text);cursor:not-allowed}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.cal .wd{text-align:center;font-size:13px;color:var(--muted);padding:2px 0}
-.cal .cd{min-height:44px;border:1px solid transparent;border-radius:12px;background:#fff;font-size:16px;font-weight:600;cursor:pointer;position:relative}
-.cal .cd.today{border:2px solid #2a2522}
-.cal .cd.sel{background:#fff3b8}
-.cal .cd:disabled{background:var(--dis-block);color:var(--dis-text);cursor:not-allowed;font-weight:400}
-.cal .cd.blank{visibility:hidden}
-.cal-foot{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.cal-foot .hint{margin:0;font-size:13px}
-.cal-foot .b{min-height:44px}
 .b.sm.payb{min-height:36px;padding:2px 12px;font-size:14px;flex:none;white-space:nowrap}
 </style><style id="p951">
 /* 951 銀行小橢圓加手繪圖示（同選幣別 chip 版型）＋調整餘額抽屜 */
@@ -876,21 +860,10 @@ var DATE_PK={'日期':{fut:false},'開始日期':{fut:true},'結束日期':{fut:
 function pad2(n){return (n<10?'0':'')+n}
 function ymd(y,m,d){return y+'/'+pad2(m)+'/'+pad2(d)}
 function calKey(y,m,d){return y*10000+m*100+d}
-function calDraw(name,y,m,selTxt){var o=DATE_PK[name],X='<button type="button" class="b ib accx" data-pkclose aria-label="關閉">'+ICON_X+'</button>';
- var first=new Date(y,m-1,1).getDay(),dim=new Date(y,m,0).getDate(),tk=calKey(TODAY[0],TODAY[1],TODAY[2]);
- var minK=0;if(name==='結束日期'&&pkTarget){var sf=[].slice.call(pkTarget.closest('.pg').querySelectorAll('.fld')).filter(function(f){var l=f.querySelector('.lb');return l&&l.firstChild.textContent.trim()==='開始日期'})[0],sm=sf&&/(\d{4})\/(\d{2})\/(\d{2})/.exec(sf.querySelector('.v').textContent);if(sm)minK=calKey(+sm[1],+sm[2],+sm[3])}
- var nextOff=!o.fut&&calKey(y,m,1)>=calKey(TODAY[0],TODAY[1],1);
- var h='<div class="cal-nav"><button type="button" data-calgo="-1" aria-label="上個月">‹</button><span class="ttl2">'+y+' 年 '+m+' 月</span><button type="button" data-calgo="1" aria-label="下個月"'+(nextOff?' disabled aria-disabled="true"':'')+'>›</button></div><div class="cal">';
- ['日','一','二','三','四','五','六'].forEach(function(w){h+='<span class="wd">'+w+'</span>'});
- for(var i=0;i<first;i++)h+='<span class="cd blank"></span>';
- for(var d=1;d<=dim;d++){var k=calKey(y,m,d),t=ymd(y,m,d),fut=(!o.fut&&k>tk)||k<minK;
-  h+='<button type="button" class="cd'+(k===tk?' today':'')+(selTxt===t?' sel':'')+'"'+(fut?' disabled aria-disabled="true"':' data-pkv="'+t+'"')+(k===tk?' aria-current="date"':'')+' aria-label="'+t+(k===tk?'（今天）':'')+'">'+d+'</button>'}
- h+='</div><div class="cal-foot"><span class="hint">'+(o.fut?'可選未來日期':'今天以後的日期不能選')+'</span>'+(o.none?'<button type="button" class="b" data-pkv="不選">不選</button>':'')+'</div>';
- return '<div class="ov" data-pkclose><div class="dlg accsheet calsheet" role="dialog" aria-modal="true" aria-label="選'+esc(name)+'" tabindex="-1" data-cy="'+y+'" data-cm="'+m+'" data-cname="'+esc(name)+'" data-csel="'+esc(selTxt)+'">'+X+'<div class="dh"><span></span><h3>'+name+'</h3><span></span></div><div class="db">'+h+'</div></div></div>'}
-function calOpen(name,cur){var mt=/(\d{4})\/(\d{2})\/(\d{2})/.exec(cur),y=TODAY[0],m=TODAY[1],sel='';if(mt){y=+mt[1];m=+mt[2];sel=mt[0]}
- document.getElementById('layer').innerHTML=calDraw(name,y,m,sel)}
-document.addEventListener('click',function(e){var g=e.target.closest('[data-calgo]');if(!g||g.disabled)return;e.preventDefault();e.stopPropagation();var dl=g.closest('.dlg'),y=+dl.getAttribute('data-cy'),m=+dl.getAttribute('data-cm')+(+g.getAttribute('data-calgo'));if(m<1){m=12;y--}if(m>12){m=1;y++}
- document.getElementById('layer').innerHTML=calDraw(dl.getAttribute('data-cname'),y,m,dl.getAttribute('data-csel'))},true);
+function calOpen(name,cur){var o=DATE_PK[name],min='';
+ if(name==='結束日期'&&pkTarget){var sf=[].slice.call(pkTarget.closest('.pg').querySelectorAll('.fld')).filter(function(f){var l=f.querySelector('.lb');return l&&l.firstChild.textContent.trim()==='開始日期'})[0],sm=sf&&/\d{4}\/\d{2}\/\d{2}/.exec(sf.querySelector('.v').textContent);if(sm)min=sm[0]}
+ var mt=/\d{4}\/\d{2}\/\d{2}/.exec(cur);
+ document.getElementById('layer').innerHTML=MFCal.html({title:name,today:TODAY,sel:mt?mt[0]:(cur==='不選'?'不選':''),fut:o.fut,min:min,none:o.none,iconX:ICON_X,onPick:function(t){pkSet(t)},onClose:function(){pkClose()}})}
 /* 947 p03 記繳卡費入口：帶入此卡、本期帳期、本期應繳金額 */
 document.addEventListener('click',function(e){var a=e.target.closest('[data-pay]');if(!a)return;var pg=document.getElementById('p12');if(!pg)return;
  pg.querySelectorAll('.fld').forEach(function(f){var l=f.querySelector('.lb'),n=l?l.firstChild.textContent.trim():'',v=f.querySelector('.pick .v');
