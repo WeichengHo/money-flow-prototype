@@ -164,7 +164,7 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
 .majors{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .empty{text-align:center;color:var(--muted);padding:18px 0}
 .ico-grid{display:flex;gap:8px;flex-wrap:wrap}
-.ico-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 8px;justify-items:center}.ico-grid .icc{display:flex;flex-direction:column;align-items:center;gap:4px}.ico-grid .icl{font-size:12px;line-height:1.2;color:#2a2522;white-space:nowrap}.ico-grid .b{width:48px;padding:0;font-size:20px;display:inline-flex;align-items:center;justify-content:center}.ico-grid .b .cic{display:block;pointer-events:none}
+.ico-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px 4px;justify-items:center}.ico-grid .icc{display:flex;flex-direction:column;align-items:center}.ico-grid .b{width:44px;padding:0;font-size:20px;display:inline-flex;align-items:center;justify-content:center}.ico-grid .b .cic{display:block;pointer-events:none}
 
 .calc-ex{border:var(--bw) solid var(--bc);border-radius:var(--br);padding:8px 14px;text-align:right;font-size:34px;font-weight:800;min-height:64px;overflow-wrap:anywhere}
 .calc-res{text-align:right;min-height:22px;font-size:15px;color:var(--muted)}
@@ -696,7 +696,7 @@ function renderModal(){
   var A=S.catAdd,parents=cats().map(function(c){return c.n}).concat(['新大類']);
   html=dlg('新增分類','<div class="fld"><div class="lb">大類</div><div class="presets">'+parents.map(function(n){return '<button type="button" class="b chip accchip catchip cur937'+(A.parent===n?' on':'')+'" data-act="addparent" data-v="'+n+'">'+'<span class="ai" aria-hidden="true">'+(n==='新大類'?sIcon('box',22):catImg((cats().filter(function(c){return c.n===n})[0]||{}).i))+'</span>'+(n==='新大類'?'＋ 新的大類':n)+'</button>'}).join('')+'</div></div>'+
    '<div class="fld"><label for="cn">名稱</label><input id="cn" class="inp" data-in="catName" maxlength="10" placeholder="例如：寵物" value="'+esc(A.name)+'"></div>'+
-   '<div class="fld"><div class="lb">圖示<span class="opt">（一定要選一個）</span></div><div class="ico-grid">'+ICPICK.map(function(p){var i=p[0];return '<div class="icc"><button type="button" class="b chip'+(A.icon===i?' on':'')+'" data-act="addicon" data-v="'+i+'" aria-label="'+p[1]+'" aria-pressed="'+(A.icon===i)+'">'+catImg(i)+'</button><span class="icl">'+p[1]+'</span></div>'}).join('')+'</div></div>'+
+   '<div class="fld"><div class="lb">圖示<span class="opt">（一定要選一個）</span></div><div class="ico-grid">'+ICPICK.map(function(p){var i=p[0];return '<div class="icc"><button type="button" class="b chip'+(A.icon===i?' on':'')+'" data-act="addicon" data-v="'+i+'" aria-label="'+p[1]+'" title="'+p[1]+'" aria-pressed="'+(A.icon===i)+'">'+catImg(i)+'</button></div>'}).join('')+'</div></div>'+
    (A.err?'<div class="err" role="alert">'+A.err+'</div>':''),{back:true,foot:'<div class="df right"><button type="button" class="b" data-act="mback">取消</button><button type="button" class="b pri" data-act="catsave">儲存並選用</button></div>'});
  }else if(m==='acc'||m==='from'||m==='to'){
   var tt=m==='acc'?'選帳戶':m==='from'?'從哪個帳戶轉出':'轉到哪個帳戶';var cur=m==='acc'?S.acc:m==='from'?S.from:S.to;
@@ -814,7 +814,7 @@ document.addEventListener('click',function(ev){
   case 'pickcat':var M=cats().filter(function(c){return c.n===t.dataset.major})[0];S.cat={major:M.n,sub:t.dataset.sub,i:M.i};delete S.errors.cat;S.modal=null;render();var pk=$('#pk-cat');if(pk)pk.focus();break;
   case 'catadd':S.catAdd={parent:S.catMajor||'',name:'',icon:'',err:''};S.modal='catadd';renderModal();focusDialog();break;
   case 'addparent':S.catAdd.parent=v;renderModal();focusDialog();break;
-  case 'addicon':S.catAdd.icon=v;if(!S.catAdd.name.trim()){var pk=ICPICK.filter(function(x){return x[0]===v})[0];if(pk)S.catAdd.name=pk[1]}renderModal();focusDialog();break;
+  case 'addicon':S.catAdd.icon=v;renderModal();focusDialog();break;
   case 'catsave':var A=S.catAdd;if(!A.parent){A.err='請先選大類'}else if(!A.name.trim()){A.err='請輸入名稱'}else if(!A.icon){A.err='請選一個圖示'}else{S.cat={major:A.parent==='新大類'?A.name:A.parent,sub:'',i:A.icon};S.modal=null;delete S.errors.cat;render();toast('已新增分類');break}renderModal();focusDialog();break;
   case 'pickacc':var m=S.pickFor;if(m==='acc'){S.acc=v;var a=acct(v);if(a)S.cur=a.cur;delete S.errors.account;if(!instAvail())S.inst.on=false}else if(m==='from'){S.from=v;delete S.errors.from}else{S.to=v;delete S.errors.to}S.modal=null;render();var pk2=$('#pk-'+m);if(pk2)pk2.focus();break;
   case 'pickcur':S.cur=v;S.twdManual=false;S.modal=null;render();break;
