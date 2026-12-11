@@ -1,0 +1,70 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>元件範本・按鈕</title>
+<link rel="stylesheet" href="../shared/components.css">
+<style>
+/* 變數、基底與 record-v2/index.html 的 :root 相同 */
+:root{
+  --bc:#2a2522; --bw:1.8px;
+  --paint-main:#ffd60a; --paint-sec:#cfe8f0; --paint-now:#8fc9da; --paint-dng:#f5b5b0;
+  --text:#1c1c1e; --muted:#6b6b70; --line:#e5e5ea;
+  --dis-line:#b9b3ad; --dis-text:#8e8a86; --dis-block:#ececef; --dng-text:#8a1c1c;
+  --br:15px 11px 16px 10px / 11px 16px 10px 15px;
+  --blob:20px 28px 17px 26px / 24px 17px 26px 19px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:var(--text);font:16px/1.5 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;padding:20px 16px 48px;max-width:960px;margin:0 auto}
+h1{font-size:24px;font-weight:700;margin-bottom:4px}
+.note{font-size:13px;color:var(--muted);margin-bottom:12px}
+section.kind{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:16px}
+section.kind>h2{font-size:15px;font-weight:700;margin-bottom:2px}
+.states{display:flex;flex-wrap:wrap;gap:20px 28px;align-items:flex-end;margin-top:10px}
+.st{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.st small{font-size:12px;color:var(--muted)}
+/* 「按下」狀態：與 components.css 的 .b:active 相同，供截圖固定呈現 */
+.b.prs:not(:disabled){transform:translate(2px,2px);--it:2px;--ir:-1px;--ib:-1px;--il:2px}
+/* 圖示鈕與上一層／關閉：record-v2 第 304 行的「少框」純圖示鈕規則 */
+.b.ib:not(.pri):not(.dng):not(.play):not(.back){--bw:1px;--bc:var(--dis-line);border-radius:10px;font-weight:600}
+.b.ib:not(.pri):not(.dng):not(.play):not(.back)::before{display:none}
+.b.ib:not(.back):disabled::after{border-color:var(--dis-line)}
+/* 頁首模擬：與 components.css .pagehead 相同（手機 <1024 顯示返回；電腦 ≥1024 不顯示） */
+.pagehead{position:static;margin:0;padding:0 8px}
+.pagehead .only-d{display:none}
+</style></head><body>
+<h1>元件範本・按鈕</h1>
+<p class="note">取自 shared/components.css 與 record-v2／accounts-v2 實際用法；每個元素帶 data-sample（編號＝種類-狀態）。</p>
+
+<section class="kind" id="sample-danger" data-sample="danger"><h2>危險鈕 .b.dng</h2>
+<div class="states">
+<div class="st"><button type="button" class="b dng" data-sample="danger-default">確定刪除？</button><small>預設</small></div>
+<div class="st"><button type="button" class="b dng prs" data-sample="danger-pressed">確定刪除？</button><small>按下</small></div>
+<div class="st"><button type="button" class="b dng" data-sample="danger-disabled" disabled>確定刪除？</button><small>不可按</small></div>
+</div></section>
+
+<section class="kind" id="sample-link" data-sample="link"><h2>文字連結鈕 .b.lnk</h2>
+<div class="states">
+<div class="st"><button type="button" class="b lnk" data-sample="link-default">存成範本</button><small>預設</small></div>
+<div class="st"><button type="button" class="b lnk prs" data-sample="link-pressed">存成範本</button><small>按下</small></div>
+<div class="st"><button type="button" class="b lnk" data-sample="link-disabled" disabled>存成範本</button><small>不可按</small></div>
+</div></section>
+
+<section class="kind" id="sample-remove" data-sample="remove"><h2>移除連結鈕 .b.lnk.dng</h2>
+<div class="states">
+<div class="st"><button type="button" class="b lnk dng" data-sample="remove-default">移除</button><small>預設</small></div>
+<div class="st"><button type="button" class="b lnk dng prs" data-sample="remove-pressed">移除</button><small>按下</small></div>
+<div class="st"><button type="button" class="b lnk dng" data-sample="remove-disabled" disabled>移除</button><small>不可按</small></div>
+</div></section>
+
+<section class="kind" id="sample-icon" data-sample="icon"><h2>圖示鈕 .b.ib（關閉 ×）</h2>
+<div class="states">
+<div class="st"><button type="button" class="b ib" data-sample="icon-default" aria-label="關閉"><svg viewBox="0 0 48 48"><path d="M13 13l22 22M35 13 13 35"/></svg></button><small>預設</small></div>
+<div class="st"><button type="button" class="b ib prs" data-sample="icon-pressed" aria-label="關閉"><svg viewBox="0 0 48 48"><path d="M13 13l22 22M35 13 13 35"/></svg></button><small>按下</small></div>
+<div class="st"><button type="button" class="b ib" data-sample="icon-disabled" aria-label="關閉" disabled><svg viewBox="0 0 48 48"><path d="M13 13l22 22M35 13 13 35"/></svg></button><small>不可按</small></div>
+</div></section>
+
+<section class="kind" id="sample-back" data-sample="back"><h2>返回鈕 .b.ib.back（圖示＋「返回」）</h2>
+<p class="note">手機 &lt;1024 在頁首左側；電腦 ≥1024 實際頁面不顯示（components.css 第 3 行）。此處兩種寬度都畫出，供比對。</p>
+<div class="states">
+<div class="st"><button type="button" class="b ib back" data-sample="back-default" aria-label="返回上一層"><svg viewBox="0 0 48 48"><path d="M29 10 15 24l14 14"/></svg><span class="bt">返回</span></button><small>預設</small></div>
+<div class="st"><button type="button" class="b ib back prs" data-sample="back-pressed" aria-label="返回上一層"><svg viewBox="0 0 48 48"><path d="M29 10 15 24l14 14"/></svg><span class="bt">返回</span></button><small>按下</small></div>
+<div class="st"><button type="button" class="b ib back" data-sample="back-disabled" aria-label="返回上一層" disabled><svg viewBox="0 0 48 48"><path d="M29 10 15 24l14 14"/></svg><span class="bt">返回</span></button><small>不可按</small></div>
+</div></section>
+</body></html>
