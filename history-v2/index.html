@@ -983,7 +983,7 @@ function closeLayer(){$('layer').innerHTML=''}
 function infoBtn(k,lbl){return '<span class="b ib info" role="button" tabindex="0" data-info="'+k+'" aria-label="說明：'+lbl+'"><img src="icons/info.svg" alt="" aria-hidden="true"></span>'}
 
 /* ---------- 假資料 ---------- */
-var ACC={a:{n:'永豐銀行 •1234',g:'永豐銀行',ic:'bank'},b:{n:'永豐信用卡 •9012',g:'永豐銀行',ic:'credit-card'},c:{n:'台北富邦銀行 •5678',g:'台北富邦銀行',ic:'bank'},d:{n:'現金',g:'現金',ic:'coin'}};
+var ACC={a:{n:'永豐銀行(1234)',g:'永豐銀行',ic:'bank'},b:{n:'永豐信用卡(9012)',g:'永豐銀行',ic:'credit-card'},c:{n:'台北富邦銀行(5678)',g:'台北富邦銀行',ic:'bank'},d:{n:'現金',g:'現金',ic:'coin'}};
 var CATS=[{k:'餐飲',ic:'food-bento'},{k:'交通',ic:'vehicle'},{k:'娛樂',ic:'music'},{k:'訂閱',ic:'subscribe'},{k:'購物',ic:'box'},{k:'日用品',ic:'receipt'},{k:'薪資',ic:'money-bag'},{k:'回饋',ic:'gift'}];
 function catIc(k){var c=CATS.filter(function(x){return x.k===k})[0];return c?c.ic:'box'}
 var R=[
