@@ -77,6 +77,7 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
 .pick .v small{color:var(--muted);font-weight:400;margin-left:6px;font-size:13px}
 .pick .go{flex:none;width:28px;height:28px;border:var(--bw) solid var(--bc);border-radius:9px 7px 10px 7px;background:var(--paint-now);display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1}
 .hint{font-size:13px;color:var(--muted);line-height:1.4}
+.feeln{display:flex;align-items:center;gap:4px}
 .err{display:flex;gap:6px;align-items:flex-start;font-size:14px;font-weight:600;color:var(--dng-text);line-height:1.35}
 .err::before{content:"!";flex:none;width:18px;height:18px;border-radius:50%;border:var(--bw) solid var(--bc);background:var(--paint-dng);color:var(--dng-text);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
 .fld.bad .inp,.fld.bad .pick{background:var(--tint-dng)}
@@ -622,7 +623,7 @@ function render(){
  }else{
   var f=acct(S.from),to=acct(S.to);
   L+=pickRow('from','從',f?esc(f.label):'','請選轉出帳戶',E.from)+pickRow('to','到',to?esc(to.label):'','請選轉入帳戶',E.to);
-  if(S.from&&S.to&&S.from!==S.to)L+='<div class="hint rowhint" data-testid="transfer-fee">這筆會多記 $15 跨行手續費</div>';
+  if(S.from&&S.to&&S.from!==S.to)L+='<div class="hint rowhint feeln" data-testid="transfer-fee">跨行手續費 $15'+infoBtn('tfee')+'</div>';
  }
  L+='<div class="rw'+(E.date?' bad':'')+'"><div class="row dr"><span class="k">日期</span><span class="dchips">'+
   '<button type="button" class="b chip'+(S.dateMode==='today'?' on':'')+'" data-act="date" data-v="today">今天</button>'+
@@ -650,12 +651,12 @@ function render(){
    ib+='<div class="sub"><div class="two"><div class="fld"><label for="instn">期數</label><input id="instn" class="inp" inputmode="numeric" data-in="instN" value="'+esc(I.n)+'"><div class="presets">'+['3','6','12','24'].map(function(n){return '<button type="button" class="b chip'+(I.n===n?' on':'')+'" data-act="instn" data-v="'+n+'">'+n+' 期</button>'}).join('')+'</div></div>'+
     '<div class="fld"><label for="instfee">分期手續費<span class="opt">（元）</span></label><input id="instfee" class="inp" inputmode="numeric" data-in="instFee" placeholder="沒有就填 0" value="'+esc(I.fee)+'"></div></div>'+
     '<button type="button" class="tg" id="tg-rate" aria-pressed="'+I.rateOn+'" data-act="rate"><span class="t">這筆分期有利息</span><span class="sw"><span></span></span></button>'+
-    (I.rateOn?'<div class="fld"><label for="instrate">年利率 %</label><input id="instrate" class="inp" inputmode="decimal" data-in="instRate" placeholder="例如 5" value="'+esc(I.rate)+'">'+(interest>0?'<div class="hint">利息約 $'+fmt(interest)+'（已併入各期手續費）</div>':'')+'</div>':'')+'</div>';
+    (I.rateOn?'<div class="fld"><label for="instrate">年利率 %</label><input id="instrate" class="inp" inputmode="decimal" data-in="instRate" placeholder="例如 5" value="'+esc(I.rate)+'">'+(interest>0?'<div class="hint feeln">利息約 $'+fmt(interest)+infoBtn('intr')+'</div>':'')+'</div>':'')+'</div>';
   }
   M+='<div class="sec"><div class="sh"><h3>分期</h3><span class="sp"></span>'+infoBtn('acc')+'</div>'+ib+'</div>';
  }
  M+='<div class="sec"><div class="sh"><h3>範本</h3></div><div class="tplrow2">'+
-   '<button type="button" class="b lnk" data-act="open" data-m="tplSave" id="pk-tplSave"'+(t==='transfer'||!S.acc?' disabled':'')+'>存成範本</button>'+(t==='transfer'?'<span class="hint">轉帳不能存成範本</span>':'')+'</div></div>';
+   '<button type="button" class="b lnk" data-act="open" data-m="tplSave" id="pk-tplSave"'+(t==='transfer'||!S.acc?' disabled':'')+'>存成範本</button>'+(t==='transfer'?infoBtn('tpl'):'')+'</div></div>';
  var more='<section class="card more'+(S.more?' open':'')+'"><button type="button" class="more-toggle" id="more-toggle" data-act="more" aria-expanded="'+(!!S.more)+'"><b>更多</b><span class="sum">'+moreSummary()+'</span><span aria-hidden="true">'+(S.more?'▾':'›')+'</span></button><div class="more-body">'+M+'</div></section>';
 
  var nErr=Object.keys(E).length,sumErr='';
@@ -744,7 +745,7 @@ function renderModal(){
   var C=S.confirm;
   html=dlg(C.title,'<p>'+esc(C.msg)+'</p>',{cls:'sm',foot:'<div class="df right"><button type="button" class="b" data-act="close">'+esc(C.no)+'</button><button type="button" class="b '+(C.danger?'dng':'pri')+'" data-act="confirmok">'+esc(C.yes)+'</button></div>'});
  }else if(m==='info'){
-  var IT={page:['這頁在做什麼',['每記一筆就是一張帳。','先選類型、填金額，再選帳戶與分類，最後按「存檔」。','範本可以把常記的帳一鍵帶入，按存檔才會記。']],amount:['金額怎麼填',['直接打數字，或按旁邊的計算機算好再帶入。','外幣會顯示約台幣，可手動改台幣金額。']],photo:['照片',['最多 5 張，加進來可以先裁切。','轉帳不能加照片。']],acc:['帳戶與分期',['選信用卡（台幣）的支出才能分期：金額填總價，從購買日那個月起每月同一天記一期。','加碼回饋符合的會自動勾。']]};
+  var IT={page:['這頁在做什麼',['每記一筆就是一張帳。','先選類型、填金額，再選帳戶與分類，最後按「存檔」。','範本可以把常記的帳一鍵帶入，按存檔才會記。']],amount:['金額怎麼填',['直接打數字，或按旁邊的計算機算好再帶入。','外幣會顯示約台幣，可手動改台幣金額。']],photo:['照片',['最多 5 張，加進來可以先裁切。','轉帳不能加照片。']],tfee:['跨行手續費',['這筆會多記 $15 跨行手續費。']],intr:['分期利息',['利息為估算，已併入各期手續費。']],tpl:['存成範本',['轉帳不能存成範本。']],acc:['帳戶與分期',['選信用卡（台幣）的支出才能分期：金額填總價，從購買日那個月起每月同一天記一期。','加碼回饋符合的會自動勾。']]};
   var ik=IT[S.infoKey]||IT.page;
   html=dlg(ik[0],'<ul class="coin-list'+(P.bullet==='sym'?' sym':'')+'">'+ik[1].map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>',{cls:'sm',foot:'<div class="df right"><button type="button" class="b pri" data-act="close">知道了</button></div>'});
  }
