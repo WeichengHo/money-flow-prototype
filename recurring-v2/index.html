@@ -935,7 +935,7 @@ body{padding-bottom:0}
 .rcday>.rcrm svg{width:22px;height:22px;display:block;margin:auto;fill:none;stroke:var(--text);stroke-width:3;stroke-linecap:round}
 </style><style id="p1391">/*1391 扣款列精簡：每組一行，標籤只在第一組*/
 #rc-days{gap:10px}
-.rcday{display:flex;align-items:flex-end;gap:10px}
+#rc-days>.rcday{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:flex-end;gap:10px}
 .rcday>.fld{min-width:0}
 .rcday>.fld:nth-child(1){flex:none;width:150px}
 .rcday>.fld:nth-child(2){flex:1}
