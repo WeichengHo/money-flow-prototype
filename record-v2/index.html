@@ -465,11 +465,11 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
 
 <div class="shell">
   <nav class="side" aria-label="主選單">
-    <a class="b pri full" href="#" aria-current="page">＋ 記一筆</a>
-    <a class="nav" href="#">證券</a>
-    <a class="nav" href="#">帳戶</a>
-    <a class="nav" href="#">記錄</a>
-    <a class="nav" href="#">更多</a>
+    <a class="b pri full" href="./" aria-current="page">＋ 記一筆</a>
+    <a class="nav" href="../stocks-v2/#01">證券</a>
+    <a class="nav" href="../accounts-v2/#01">帳戶</a>
+    <a class="nav" href="../history-v2/#01">記錄</a>
+    <a class="nav" href="../more-v2/#01">更多</a>
   </nav>
   <main class="main"><div class="content" id="content"></div></main>
 </div>
@@ -796,7 +796,7 @@ function doSave(){
  if(Object.keys(e).length){render();toast(e.amount||e.cat||e.account||e.from||e.to||e.twd);
    var bad=$('.err');if(bad&&bad.scrollIntoView)bad.scrollIntoView({block:'center'});return}
  S.saving=true;render();showBusy(true);
- setTimeout(function(){S.saving=false;showBusy(false);var tp=S.type;S.amt='';S.cat=null;S.merchant='';S.note='';S.photos=0;S.inst.on=false;render();toast(tp==='transfer'?'已記一筆轉帳':'已記一筆','查看')},1300);
+ setTimeout(function(){S.saving=false;showBusy(false);var tp=S.type;S.amt='';S.cat=null;S.merchant='';S.note='';S.photos=0;S.inst.on=false;render();toast(tp==='transfer'?'已記一筆轉帳':'已記一筆','查看');setTimeout(goSrc,1500)},1300);
 }
 function applyTpl(tp){S.type=tp===2?'income':'expense';S.amt=tp===2?'50000':'60';S.cat=tp===2?{major:'薪資',sub:'',i:'💼'}:{major:'飲食',sub:'',i:'🍱'};S.acc='sinopac';S.cur='TWD';S.errors={};S.modal=null;render();toast('已帶入「'+TPLS[tp-1].n+'」，確認後按存檔')}
 
@@ -842,11 +842,12 @@ document.addEventListener('click',function(ev){
   case 'bonus':var ix=S.bonus.indexOf(v);if(ix>-1)S.bonus.splice(ix,1);else S.bonus.push(v);render();break;
   case 'recalc':S.twdManual=false;S.twd='';render();break;
   case 'save':doSave();break;
-  case 'toastgo':$('#toastbox').innerHTML='';toast('（prototype）會前往記錄頁');break;
-  case 'confirmok':var C=S.confirm;if(C&&C.kind==='tpl'){applyTpl(S.tplPending)}else if(C&&C.kind==='catdiscard'){S.catAdd={parent:'',name:'',icon:'',err:''};S.modal='catsheet';renderModal();focusDialog()}else if(C&&C.kind==='leave'){S.modal=null;S.amt='';S.cat=null;S.merchant='';S.note='';S.photos=0;render();toast('（prototype）已離開，內容沒存')}break;
-  case 'cancel':case 'back':if(dirty())askConfirm({title:'要離開嗎？',msg:'還沒存的內容會不見。',no:'繼續填',yes:'離開',danger:true,kind:'leave'});else toast('（prototype）回上一頁');break;
+  case 'toastgo':$('#toastbox').innerHTML='';location.href='../history-v2/#01';break;
+  case 'confirmok':var C=S.confirm;if(C&&C.kind==='tpl'){applyTpl(S.tplPending)}else if(C&&C.kind==='catdiscard'){S.catAdd={parent:'',name:'',icon:'',err:''};S.modal='catsheet';renderModal();focusDialog()}else if(C&&C.kind==='leave'){S.modal=null;S.amt='';S.cat=null;S.merchant='';S.note='';S.photos=0;render();goSrc()}break;
+  case 'cancel':case 'back':if(dirty())askConfirm({title:'要離開嗎？',msg:'還沒存的內容會不見。',no:'繼續填',yes:'離開',danger:true,kind:'leave'});else goSrc();break;
  }
 });
+function goSrc(){var r=document.referrer||'',ok=/\/(accounts|stocks|history|more)-v2\//.test(r);location.href=ok?r:'../history-v2/#01'}
 function calcKey(v){var ex=S.calc.expr;if(v==='C')ex='';else if(v==='⌫')ex=ex.slice(0,-1);else if('÷×−+'.indexOf(v)>-1){if(ex&&!/[÷×−+]$/.test(ex))ex+=v;else if(ex&&/[÷×−+]$/.test(ex))ex=ex.slice(0,-1)+v}else ex+=v;S.calc.expr=ex;renderModal();var d=$('#layer .dlg');if(d)d.focus()}
 function calcOk(){var r=calcEval(S.calc.expr);if(r.val!=null){S.amt=S.cur==='TWD'?String(Math.round(r.val)):String(r.val);delete S.errors.amount;S.modal=null;render();var i=$('#amtin');if(i)i.focus()}}
 document.addEventListener('input',function(ev){
