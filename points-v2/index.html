@@ -1058,13 +1058,13 @@ function drawDetail(){var a=ACC[cur];if(!a)return;
  document.getElementById('pd-name').textContent=a.name;document.getElementById('pd-bal').textContent=a.code+' '+fmtNum(bal(a));
  var el=document.getElementById('pd-list'),emp=document.getElementById('pd-empty');
  if(!a.moves.length&&!a.opening){el.hidden=true;emp.hidden=false;return}el.hidden=false;emp.hidden=true;
- var h=a.moves.map(function(m){var sg=m.v>0?'+':'−';return '<div class="rw"><div class="row sb'+(m.plan?' plan':'')+'"><span class="t"><span>'+esc2(m.t)+(m.plan?' <span class="tagm">預計</span>':'')+'</span><small>'+m.d+'　'+esc2(m.r)+'</small></span><span class="a '+(m.v>0?'pos':'neg')+'">'+sg+fmtNum(Math.abs(m.v))+'</span></div></div>'}).join('');
+ var h=a.moves.map(function(m){var sg=m.v>0?'+':'−';return '<div class="rw"><div class="row sb'+(m.plan?' plan':'')+'"><span class="t"><span>'+esc2(m.t)+(m.plan?' <span class="tagm">預計</span>':'')+'</span><small>'+m.d+'｜'+esc2(m.r)+'</small></span><span class="a '+(m.v>0?'pos':'neg')+'">'+sg+fmtNum(Math.abs(m.v))+'</span></div></div>'}).join('');
  if(a.opening)h+='<div class="rw"><div class="row sb"><span class="t">期初</span><span class="a" style="color:var(--muted)">'+fmtNum(a.opening)+'</span></div></div>';
  el.innerHTML=h}
 function drawFx(){var el=document.getElementById('fx-rows');
  el.innerHTML=FX.map(function(f,i){var open=f.open;
-  var sub=f.date?(f.date+'　'+(f.manual?'<span class="tagm tg-man">手動</span>':'自動抓取')):'還沒有匯率';
-  var h='<div class="rw"><div class="row sb fxr" role="button" tabindex="0" aria-expanded="'+open+'" data-fx="'+i+'">'+ico('currency-exchange')+'<span class="t"><span>'+f.n+'　'+f.c+(f.use?' <span class="tagm tg-use">有帳戶在用</span>':'')+'</span><small>'+sub+'</small></span><span class="a">'+(f.rate||'—')+'</span><span class="chev">'+(open?'▾':'›')+'</span></div></div>';
+  var sub=f.date?(f.date+'｜'+(f.manual?'<span class="tagm tg-man">手動</span>':'自動抓取')):'還沒有匯率';
+  var h='<div class="rw"><div class="row sb fxr" role="button" tabindex="0" aria-expanded="'+open+'" data-fx="'+i+'">'+ico('currency-exchange')+'<span class="t"><span>'+f.n+'｜'+f.c+(f.use?' <span class="tagm tg-use">有帳戶在用</span>':'')+'</span><small>'+sub+'</small></span><span class="a">'+(f.rate||'—')+'</span><span class="chev">'+(open?'▾':'›')+'</span></div></div>';
   if(open){h+='<div class="fx-edit" data-edit="'+i+'"><div class="fld"><div class="lb">日期</div><button class="pick" type="button"><span class="v">2026/12/17</span><span class="go">▾</span></button></div>'
    +'<div class="fld"><div class="lb">匯率</div><input class="inp fx-in" inputmode="decimal" placeholder="例如：'+(f.auto||'32.10')+'"></div>'
    +'<div class="fx-btns"><button class="b" type="button" data-fxx>取消</button>'+(f.manual?'<button class="b" type="button" data-fxa>改回自動</button>':'')+'<button class="b pri" type="button" data-fxs>存成手動</button></div></div>'}
@@ -1101,7 +1101,7 @@ function redeemDlg(){var a=ACC[cur];
  +'<div class="fld"><div class="lb">折抵台幣金額（自己填）</div><input class="inp" id="rd-twd" inputmode="numeric" placeholder="例如 30"></div>'
  +'<div class="pt-sum" id="rd-sum" hidden></div><div class="err" id="rd-err" hidden></div>',
  '<button type="button" class="b" data-close>取消</button><button type="button" class="b pri" id="rd-save">確定折抵</button>')}
-function expLabel(e){return e.d+'　'+e.m+'　$'+fmtNum(e.a)}
+function expLabel(e){return e.d+'｜'+e.m+'｜$'+fmtNum(e.a)}
 function sumUpd(){var s=EXP[+document.getElementById('rd-src').getAttribute('data-i')],t=Number((document.getElementById('rd-twd').value||'').replace(/,/g,'')),el=document.getElementById('rd-sum');
  if(s&&Number.isInteger(t)&&t>0&&t<=s.a){el.hidden=false;el.innerHTML='應付 $'+fmtNum(s.a)+' − $'+fmtNum(t)+' ＝ <b>$'+fmtNum(s.a-t)+'</b>'}else el.hidden=true}
 function err(id,t){var e=document.getElementById(id);e.hidden=!t;e.textContent=t?'！'+t:''}
