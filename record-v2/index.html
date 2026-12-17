@@ -319,7 +319,7 @@ textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
 .th::before,.th::after{display:none}
 .th.add{border-color:#2a2522;background:var(--tint-main)}
 .calc-ex,.view-img,.crop{border:1px solid var(--line);border-radius:12px}
-.conv,.future,.tagm{border-width:0}
+.conv,.future{border-width:0}
 .err::before{border:1px solid var(--dng-text)}
 .toast::after{border-width:1px}
 .pagehead.scrolled{border-bottom-color:var(--line)}
@@ -535,7 +535,7 @@ function ICONOF(n){var c=cats().filter(function(x){return x.n===n})[0];return c?
 function sIcon(f,w){return '<img class="cic" src="../shared/icons/'+f+'.svg" alt="" width="'+(w||22)+'" height="'+(w||22)+'">'}
 function catImg(e){var f=ICONF[e]||'box';return '<img class="cic" src="'+(f.indexOf('../')===0?'':'icons/')+f+'.svg" alt="" width="26" height="26">'}
 var CURS=[['TWD','新台幣','NT$'],['USD','美元','US$'],['JPY','日圓','JP¥'],['EUR','歐元','€'],['GBP','英鎊','£'],['HKD','港幣','HK$'],['CNY','人民幣','CN¥'],['KRW','韓元','₩'],['AUD','澳幣','A$'],['SGD','新加坡幣','S$'],['THB','泰銖','฿'],['CAD','加幣','C$']];
-var TPLS=[{id:1,n:'每天早餐',s:'支出・60・飲食 › 早餐・永豐'},{id:2,n:'月薪',s:'收入・50,000・薪資 › 月薪・永豐'}];
+var TPLS=[{id:1,n:'每天早餐',s:'支出｜60｜飲食 › 早餐｜永豐'},{id:2,n:'月薪',s:'收入｜50,000｜薪資 › 月薪｜永豐'}];
 var BONUS=[{id:'b1',n:'海外消費加碼 3%',s:'這張卡、海外商家'},{id:'b2',n:'指定通路加碼 2%',s:'商家名稱符合時自動勾'}];
 function curSym(c){var x=CURS.filter(function(r){return r[0]===c})[0];return x?x[2]:c}
 
@@ -585,7 +585,7 @@ function pickRow(id,label,val,ph,err){
 var RECENT_CATS={expense:[['飲食','午餐'],['飲食','早餐'],['飲食','晚餐'],['飲食','飲料點心'],['交通','大眾運輸'],['交通','計程車'],['購物','日用品'],['居住','房租']],income:[['薪資','月薪'],['薪資','獎金'],['投資','股利'],['其他收入','退款']]};
 function moreSummary(){
  var p=[];if(S.note)p.push('備註');if(S.photos)p.push(S.photos+' 張照片');if(instOn())p.push('分期 '+S.inst.n+' 期');if(S.bonus.length)p.push('加碼 '+S.bonus.length);
- return p.length?p.join('・'):(S.type==='transfer'?'備註、範本':showBonus()?'備註、照片、分期、加碼回饋、範本':'備註、照片、分期、範本')}
+ return p.length?p.join('｜'):(S.type==='transfer'?'備註、範本':showBonus()?'備註、照片、分期、加碼回饋、範本':'備註、照片、分期、範本')}
 
 function render(){
  var act=document.activeElement,keepId=act&&act.id&&$('#content').contains(act)?act.id:null,ss=null,se=null;
@@ -617,7 +617,7 @@ function render(){
  if(t!=='transfer'){
   if(P.noacc==='1')L+='<div class="rw"><a class="row" href="#" id="pk-noacc"><span class="k">帳戶</span><span class="v ph">請先新增帳戶</span><span class="chev">›</span></a></div>';
   else L+=pickRow('acc','帳戶',a?esc(a.label)+(a.cur!=='TWD'?'<small>'+a.cur+'</small>':''):'','請選一個',E.account);
-  var cv=S.cat?('<span class="catv">'+catImg(ICONOF(S.cat.major))+'<span>'+esc(S.cat.major+(S.cat.sub?'・'+S.cat.sub:''))+'</span></span>'):'';
+  var cv=S.cat?('<span class="catv">'+catImg(ICONOF(S.cat.major))+'<span>'+esc(S.cat.major+(S.cat.sub?'｜'+S.cat.sub:''))+'</span></span>'):'';
   L+=pickRow('catsheet','分類',cv,'請選一個',E.cat).replace('<span class="chev" aria-hidden="true">›</span>','<span class="chev" aria-hidden="true">▾</span>').replace('class="rw','id="catrw" class="rw');
  }else{
   var f=acct(S.from),to=acct(S.to);
@@ -678,7 +678,7 @@ function dlg(title,body,opt){opt=opt||{};
  '<button type="button" class="b ib" data-act="close" aria-label="關閉">'+ICON_X+'</button></div>')+
  (opt.search||'')+'<div class="db">'+body+'</div>'+(opt.foot||'')+'</div></div>'}
 function accImg(a){var f=a.type==='現金'?'money-bag':a.type==='信用卡'?'credit-card':'bank';return '<img class="cic" src="icons/'+f+'.svg" alt="" width="22" height="22">'}
-function accItem(a,sel){return '<button type="button" class="item'+(sel?' sel':'')+'" data-act="pickacc" data-v="'+a.id+'"><span class="ic">'+accImg(a)+'</span><span class="t">'+esc(a.label)+'<small>'+(a.bank?a.bank+'・':'')+a.type+(a.cur!=='TWD'?'・'+a.cur:'')+'</small></span>'+(sel?'<span class="ck">✓</span>':'')+'</button>'}
+function accItem(a,sel){return '<button type="button" class="item'+(sel?' sel':'')+'" data-act="pickacc" data-v="'+a.id+'"><span class="ic">'+accImg(a)+'</span><span class="t">'+esc(a.label)+'<small>'+(a.bank?a.bank+'｜':'')+a.type+(a.cur!=='TWD'?'｜'+a.cur:'')+'</small></span>'+(sel?'<span class="ck">✓</span>':'')+'</button>'}
 function renderModal(){
  var m=S.modal,html='',L=$('#layer');
  if(!m){L.innerHTML='';document.body.style.overflow='';return}
