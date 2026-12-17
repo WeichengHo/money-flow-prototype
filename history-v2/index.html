@@ -939,7 +939,8 @@ body{padding-bottom:0}
 .rph .add{width:56px;height:56px;border:1.5px solid var(--muted);border-radius:11px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:24px;background:#fff}
 .rphn{padding:2px 14px 12px}
 #p02 .savebar{display:flex;gap:12px;align-items:stretch}#p02 .savebar .b{flex:1 1 0;min-width:0;min-height:48px}
-#p02 .edit-only{display:none}#p02.editing .edit-only{display:block}#p02.editing .view-only{display:none}
+#rdBox,#rdBox>.view-only{display:contents}#rdBox>.edit-only{display:none}#p02.editing #rdBox>.edit-only{display:contents}#p02.editing #rdBox>.view-only{display:none}
+#rdBox .card,#rdBox .act{margin-top:12px}#rdBox>.hero{margin-top:4px}
 #p02 .savebar .edit-only{display:none}#p02.editing .savebar .edit-only{display:inline-flex}#p02.editing .savebar .view-only{display:none}
 .rdet .row .rin{flex:1;min-width:0}
 .rdet .rdhint{font-size:13px;color:var(--muted);line-height:1.5;padding:0 4px}
