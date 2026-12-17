@@ -936,4 +936,4 @@ document.addEventListener('click',function(e){
   pkClose();toast('已調整「'+c.name+'」'+(diff<0?'−':'＋')+fmt(diff));return}
  if(e.target.closest('[data-info]'))return;
  var a=e.target.closest('a.act[data-adj]');if(a){e.preventDefault();e.stopPropagation();open(a.closest('.pg'))}},true);
-})()</script><script>/* 961 每期上限金額欄 */document.addEventListener("click",function(e){var c=e.target.closest("#cap961 .chip");if(!c)return;var on=c.textContent.trim()==="有上限";document.getElementById("capamt961").style.display=on?"":"none"})</script></body></html>
+})()</script><script>/* 961 每期上限金額欄 */document.addEventListener("click",function(e){var c=e.target.closest("#cap961 .chip");if(!c)return;var on=c.textContent.trim()==="有上限";document.getElementById("capamt961").style.display=on?"":"none"})</script><script>document.addEventListener("click",function(e){var a=e.target.closest('a[href^="../record-v2"]');if(a)try{sessionStorage.setItem("rv2src",location.href)}catch(x){}},true)</script></body></html>
