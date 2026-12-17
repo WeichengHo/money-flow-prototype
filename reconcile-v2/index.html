@@ -297,7 +297,11 @@ details.zgp{border-top:1px solid #e5e5ea}
 .ztwocol{display:flex;justify-content:space-between;gap:12px}
 .ztwocol>div{display:flex;flex-direction:column;gap:2px}.ztwocol .r{text-align:right}
 .zpgh{margin:6px 2px 0;font-size:20px;font-weight:700}
-.bk .rw.pad{padding:0 2px}
+.bk .rw.pad{padding:0 18px 8px}
+/* 1406：卡內左右距同 .card 18px；組間加粗分隔線＋上下留白，標題貼其明細 */
+.bk .rw.pad+.rw.pad{margin-top:6px}.bk .rw.pad>.zgr{padding-left:0;padding-right:0}
+.bk details.zgp{border-top:2px solid #d8d8de}.bk>.hd+.rw.pad details.zgp{border-top:0}.bk .zgh{padding:14px 0 6px;font-size:15px}.bk .zgp>.zgr:first-of-type{border-top:0}
+.bk .rw.pad:last-child{padding-bottom:12px}
 #p03 .bk>.hd{display:flex;align-items:center;gap:8px;grid-template-columns:none}
 #p03 .bk>.hd>.t{display:flex!important;flex-direction:column;align-items:flex-start;flex:1;min-width:0}
 #p03 .bk>.hd>.t small{display:block!important;padding-left:0}
