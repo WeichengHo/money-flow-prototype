@@ -1048,7 +1048,7 @@ function renderList(){
  if(!rs2.length)g+='<div class="empty">這天沒有記錄</div>';
  rs2.forEach(function(r){
   var amtCls=cls(r),pre=r.t==='T'?'轉 ':'';
-  g+='<div class="rw"><a class="row sb" href="#02" data-rec="'+r.id+'"><span class="ico"><img src="icons/'+icOf(r)+'.svg" alt="" width="26" height="26"></span><span class="t"><span class="tt">'+esc(r.title)+(r.m&&r.t!=='T'?'・'+esc(r.m):'')+(r.auto?'<span class="rtag">自動</span>':'')+(r.inst?'<span class="rtag">分期</span>':'')+'</span><small>'+esc(subOf(r))+'</small></span><span class="a '+amtCls+'">'+pre+money(r.amt)+(r.orig?'<small class="og">'+r.orig+'</small>':'')+'</span><span class="chev">›</span></a></div>'});
+  g+='<div class="rw"><a class="row sb" href="#02" data-rec="'+r.id+'"><span class="ico"><img src="icons/'+icOf(r)+'.svg" alt="" width="26" height="26"></span><span class="t"><span class="tt">'+esc(r.title)+(r.m&&r.t!=='T'?'・'+esc(r.m):'')+(r.auto?'<span class="rtag">自動</span>':'')+(r.inst?'<span class="rtag">分期</span>':'')+'</span><small>'+esc(subOf(r)).replace(' → ','<br>→ ')+'</small></span><span class="a '+amtCls+'">'+pre+money(r.amt)+(r.orig?'<small class="og">'+r.orig+'</small>':'')+'</span><span class="chev">›</span></a></div>'});
  $('rDay').innerHTML=g;
  $('rDay').className='card list t-'+(rs2.length?'blue':'blue');
 }
@@ -1085,7 +1085,7 @@ function renderDetail(){
  v+='<section class="card t-blue list"><div class="hd"><h2>這筆記錄</h2>'+(r.auto?infoBtn('r14','這筆是自動記的'):'')+'</div>'+rows+'</section>';
  if(r.inst)v+='<section class="card t-coral list"><div class="hd"><h2>這筆是分期</h2></div><div class="rw"><a class="row sb" href="#" data-demo="看分期"><span class="t">看這筆分期<small>各期明細</small></span><span class="chev">›</span></a></div><div class="rw"><a class="row sb" href="#" data-demo="提前結清"><span class="t">提前結清</span><span class="chev">›</span></a></div></section>';
  v+='<section class="card t-mint"><div class="hd"><h2>照片</h2>'+infoBtn('r10','照片')+'</div><div class="rph"><button type="button" class="add" data-demo="加照片" aria-label="加照片">＋</button></div></section>';
- if(r.rel){v+='<section class="card t-coral list"><div class="hd"><h2>跟這筆有關的自動記錄</h2>'+infoBtn('r11','跟這筆有關的自動記錄')+'</div>'+r.rel.map(function(id){var x=rec(id);return '<div class="rw"><a class="row sb" href="#02" data-rec="'+x.id+'"><span class="ico"><img src="icons/'+icOf(x)+'.svg" alt="" width="26" height="26"></span><span class="t">'+esc(x.title)+'<small>'+esc(subOf(x))+'</small></span><span class="a '+cls(x)+'">'+money(x.amt)+'</span><span class="chev">›</span></a></div>'}).join('')+'</section>'}
+ if(r.rel){v+='<section class="card t-coral list"><div class="hd"><h2>跟這筆有關的自動記錄</h2>'+infoBtn('r11','跟這筆有關的自動記錄')+'</div>'+r.rel.map(function(id){var x=rec(id);return '<div class="rw"><a class="row sb" href="#02" data-rec="'+x.id+'"><span class="ico"><img src="icons/'+icOf(x)+'.svg" alt="" width="26" height="26"></span><span class="t">'+esc(x.title)+'<small>'+esc(subOf(x)).replace(' → ','<br>→ ')+'</small></span><span class="a '+cls(x)+'">'+money(x.amt)+'</span><span class="chev">›</span></a></div>'}).join('')+'</section>'}
  v+='<a class="act dngc" href="#" data-del><span>刪除這一筆'+infoBtn('r12','刪除這一筆')+'</span><span class="go">›</span></a></div>';
  h+=v;
  /* 編輯 */
