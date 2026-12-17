@@ -917,12 +917,13 @@ body{padding-bottom:0}
 .pdseg{margin:4px 0 2px}
 .pdalert,.pdalert2{color:var(--dng-text)}
 .pdalert{margin-top:4px}
-.pdalert2{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border:var(--bw) solid var(--bc);border-radius:var(--br);background:var(--tint-dng,rgba(245,181,176,.45));text-decoration:none;font-weight:600}
+.pdwarn,.pdalert2{display:flex;flex-direction:column;gap:3px;padding:10px 14px;border-radius:12px;background:var(--tint-dng,rgba(245,181,176,.45));color:var(--dng-text);font-weight:600;font-size:14px;line-height:1.45;text-decoration:none}
+.pdwarn[hidden]{display:none}
+.content>.pdwarn,.content>.pdalert2{margin-top:12px}
 .pdalert2 small{font-weight:400;color:var(--text);font-size:13px;line-height:1.45}
 .pdhint{padding:2px 14px 6px}
 .pdnote{margin:6px 2px 0}
 .pdfold{width:100%;background:transparent;border:0;border-bottom:0;text-align:left}
-.pdwarn{padding:10px 14px;border-radius:12px;background:var(--tint-dng,rgba(245,181,176,.45));color:var(--dng-text);font-weight:600;font-size:14px;line-height:1.45}
 .pdkv.col{flex-direction:column;align-items:flex-start}
 .pdkv .pdv{font-weight:600;color:var(--text)}
 .pdorig{white-space:normal;line-height:1.45}
