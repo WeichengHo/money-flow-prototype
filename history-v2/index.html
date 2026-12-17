@@ -1152,4 +1152,4 @@ r();
  if(q.get('m')){S.m=q.get('m');}if(q.get('d')){S.d=q.get('d');S.m=S.d.slice(0,7)}if(q.get('acc'))S.acc=q.get('acc');if(q.get('cat'))S.cat=q.get('cat');
  if(q.get('m')||q.get('d')||q.get('acc')||q.get('cat'))r();
  if(q.get('del')==='1'){document.querySelector('[data-del]')&&document.querySelector('[data-del]').click()}})();
-</script></body></html>
+</script><script>document.addEventListener("click",function(e){var a=e.target.closest('a[href^="../record-v2"]');if(a)try{sessionStorage.setItem("rv2src",location.href)}catch(x){}},true)</script></body></html>
