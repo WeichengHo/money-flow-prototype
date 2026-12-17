@@ -920,7 +920,7 @@ body{padding-bottom:0}
 #layer2 .ov{z-index:110}
 .pg#p03 .card .hd .b.ib.info{margin-right:auto}
 #p01 .card.list{margin-top:0}
-.row .t .tagm{display:inline-block;width:auto;flex:none;margin-left:6px;vertical-align:middle}
+.row .t .tagm{display:inline-block!important;width:auto!important;flex:none;margin-left:6px;vertical-align:middle}
 #p02 .card.hero .t{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 #p02 .card.hero .t small{display:block}
 @media (max-width:1023px){#p01 .savebar,#p02 .savebar{bottom:89px}#p01 .content,#p02 .content{padding-bottom:230px}}
@@ -1139,6 +1139,7 @@ document.addEventListener('click',function(e){var t=e.target;
    f2.manual=1;f2.rate=rv;f2.date=ed.querySelector('.pick .v').textContent.trim();f2.open=0;drawFx();toast(f2.n+'匯率已存成手動');return}}
 },true);
 document.addEventListener('input',function(e){if(e.target.id==='rd-twd')sumUpd()});
+addEventListener('hashchange',function(){closeInfo();s2close()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')s2close();if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-fx]')){e.preventDefault();e.target.click()}});
 })();
 </script></body></html>
