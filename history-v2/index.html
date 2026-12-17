@@ -1130,6 +1130,7 @@ document.addEventListener('click',function(e){
   return}
  var fa=e.target.closest('[data-facc]');if(fa){e.preventDefault();FT.acc=fa.getAttribute('data-facc');drawFilter();return}
  var fc=e.target.closest('[data-fcat]');if(fc){e.preventDefault();FT.cat=fc.getAttribute('data-fcat');drawFilter();return}
+ if(e.target.closest('[data-realdel]')){e.preventDefault();var rr2=rec(S.cur);var drop=[rr2.id].concat(rr2.rel||[]);R=R.filter(function(x){return drop.indexOf(x.id)<0});S.m=rr2.d.slice(0,7);S.d=rr2.d;closeLayer();toast('已刪除');location.hash='#01';return}
  if(e.target.closest('#layer'))return;
  var mv=e.target.closest('[data-mv]');if(mv){e.preventDefault();var ix=MONTHS.indexOf(S.m)+(+mv.getAttribute('data-mv'));if(ix>=0&&ix<MONTHS.length){S.m=MONTHS[ix];S.d=S.m===TODAY.slice(0,7)?TODAY:S.m+'-28'}renderList();return}
  var dy=e.target.closest('[data-day]');if(dy){e.preventDefault();S.d=dy.getAttribute('data-day');renderList();return}
@@ -1140,7 +1141,6 @@ document.addEventListener('click',function(e){
  if(e.target.closest('[data-save]')){e.preventDefault();setEdit(false);toast('已存好這一筆');return}
  if(e.target.closest('[data-del]')){e.preventDefault();var rr=rec(S.cur);
   $('layer').innerHTML='<div class="ov" data-close><div class="dlg sm" role="dialog" aria-modal="true" aria-label="刪除確認" tabindex="-1"><div class="dh"><span></span><h3>刪除這一筆</h3><span></span></div><div class="db"><p>要刪除「'+esc(rr.title)+'」'+money(rr.amt)+'嗎？'+(rr.rel?'<br>連同自動記的海外手續費、照片與回饋一起刪掉。':'<br>照片與回饋也會一起刪掉。')+'</p></div><div class="df"><button type="button" class="b" data-close>取消</button><button type="button" class="b dng" data-realdel>刪除</button></div></div></div>';return}
- if(e.target.closest('[data-realdel]')){e.preventDefault();var rr2=rec(S.cur);var drop=[rr2.id].concat(rr2.rel||[]);R=R.filter(function(x){return drop.indexOf(x.id)<0});S.m=rr2.d.slice(0,7);S.d=rr2.d;closeLayer();toast('已刪除');location.hash='#01';return}
  var dm=e.target.closest('[data-demo]');if(dm){e.preventDefault();toast('示意：'+dm.getAttribute('data-demo')+'（尚未做）');return}
  var nav=e.target.closest('.tabs a[data-more],.sidenav a[data-more]');if(nav){e.preventDefault();toast('示意：這份設計稿只有記錄頁；「更多」另有 prototype');return}
 },true);
