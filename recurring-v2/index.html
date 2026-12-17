@@ -900,7 +900,9 @@ body{padding-bottom:0}
 .rtag{display:inline-block;font-size:12px;font-weight:600;line-height:1.5;padding:0 7px;border-radius:999px;background:var(--tint-dng);color:var(--dng-text,#8a1c1c);margin-left:2px}
 .row .t small .rl2{white-space:nowrap}.row .t small:has(.rl2){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .t small.rclast{display:block;margin-top:4px;color:var(--muted);font-size:13px;line-height:1.4}
 .row .t small:has(.rl2),.row .t small .rl2{white-space:normal;overflow:visible}
-.row .t small.rl3{display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .t small.rl3 .rtag{margin-left:0}
+.row .t small.rl3{display:block;margin-top:2px;white-space:normal;overflow:visible;text-overflow:clip}
+#p01 .row .t,#p01 .row .t *{text-overflow:clip!important}
+#p01 .row .t small,#p01 .row .t .nm,#p01 .row .t .nmt{white-space:normal;overflow:visible}.row .t small.rl3 .rtag{margin-left:0}
 .vsub{display:block;margin-top:4px;font-size:13px;font-weight:400;color:var(--muted);line-height:1.4}
 .inp.ro{line-height:1.5;padding-top:8px;padding-bottom:8px;height:auto}
 .rcrow .rc-unit{white-space:nowrap;padding:0 2px}
