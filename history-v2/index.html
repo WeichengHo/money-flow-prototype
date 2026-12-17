@@ -972,6 +972,7 @@ var INFO={
  r12:['刪除這一筆',['會連同自動記的海外手續費、照片與回饋一起刪掉','刪除前會再確認一次']],
  r13:['可以改的欄位',['類型、帳戶、幣別不能在這裡改','要改請刪除重記，或複製後重記']],
  r14:['這筆是自動記的',['金額或日期改了會標「已手改」','之後不再跟著原消費重算']],
+ r16:['可以改的欄位',['類型、帳戶、幣別不能在這裡改','要改請刪除重記，或複製後重記','「金額」是原幣金額，「台幣金額」可以另外改','兩邊互不影響；海外手續費依台幣金額重算']],
  r15:['外幣消費',['「金額」是原幣金額，「台幣金額」可以另外改','兩邊互不影響；海外手續費依台幣金額重算']]
 };
 function openInfo(k){var ik=INFO[k];if(!ik)return;
@@ -1090,12 +1091,12 @@ function renderDetail(){
  /* 編輯 */
  var ed='<div class="edit-only">';
  var f='';
- f+='<div class="rw"><div class="row sb"><span class="k" style="width:auto;min-width:48px">金額'+(r.orig?'（USD）':'')+'</span><input class="rin" style="text-align:right" readonly value="'+(r.orig?'12':r.amt)+'" aria-label="金額"></div></div>';
- if(r.orig)f+='<div class="rw"><div class="row sb"><span class="k" style="width:auto">台幣金額</span><input class="rin" style="text-align:right" readonly value="'+r.amt.toLocaleString('en-US')+'" aria-label="台幣金額"></div></div>';
- f+='<div class="rw"><a class="row sb" href="#" data-demo="選日期"><span class="k">日期</span><span class="v">'+fmtYmd(r.d)+'</span><span class="chev">›</span></a></div>';
- if(r.t!=='T')f+='<div class="rw"><a class="row sb" href="#" data-demo="選分類"><span class="k">分類</span><span class="v">'+(r.cat||'沒寫')+'</span><span class="chev">›</span></a></div>';
- f+='<div class="rw"><div class="row sb"><span class="k">備註</span><input class="rin" placeholder="沒寫" value="'+esc(r.note||'')+'" aria-label="備註"></div></div>';
- ed+='<section class="card t-blue list"><div class="hd"><h2>可以改的欄位</h2>'+infoBtn('r13','可以改的欄位')+(r.orig?infoBtn('r15','外幣消費'):'')+'</div>'+f+'</section></div>';
+ f+='<div class="rw"><div class="row sb"><span class="k" style="width:88px">金額'+(r.orig?'（USD）':'')+'</span><input class="rin" style="text-align:right" readonly value="'+(r.orig?'12':r.amt)+'" aria-label="金額"></div></div>';
+ if(r.orig)f+='<div class="rw"><div class="row sb"><span class="k" style="width:88px">台幣金額</span><input class="rin" style="text-align:right" readonly value="'+r.amt.toLocaleString('en-US')+'" aria-label="台幣金額"></div></div>';
+ f+='<div class="rw"><a class="row sb" href="#" data-demo="選日期"><span class="k" style="width:88px">日期</span><span class="v">'+fmtYmd(r.d)+'</span><span class="chev">›</span></a></div>';
+ if(r.t!=='T')f+='<div class="rw"><a class="row sb" href="#" data-demo="選分類"><span class="k" style="width:88px">分類</span><span class="v">'+(r.cat||'沒寫')+'</span><span class="chev">›</span></a></div>';
+ f+='<div class="rw"><div class="row sb"><span class="k" style="width:88px">備註</span><input class="rin" placeholder="沒寫" value="'+esc(r.note||'')+'" aria-label="備註"></div></div>';
+ ed+='<section class="card t-blue list"><div class="hd"><h2>可以改的欄位</h2>'+infoBtn(r.orig?'r16':'r13','可以改的欄位')+'</div>'+f+'</section></div>';
  h+=ed;
  $('rdBox').innerHTML=h;
  var sb='<button type="button" class="b xl view-only" data-demo="複製">複製</button><button type="button" class="b pri xl view-only" data-edit="1"'+(r.src==='證券'?' disabled':'')+'>修改</button><button type="button" class="b xl edit-only" data-edit="0">取消</button><button type="button" class="b pri xl edit-only" data-save>儲存</button>';
