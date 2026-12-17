@@ -998,4 +998,4 @@ function openDel(){
  var inp=document.getElementById('delete-confirm-input');
  inp.addEventListener('input',function(){document.getElementById('delete-confirm').disabled=inp.value.trim()!=='刪除'});
 }
-</script></body></html>
+</script><script>document.addEventListener("click",function(e){var a=e.target.closest('a[href^="../record-v2"]');if(a)try{sessionStorage.setItem("rv2src",location.href)}catch(x){}},true)</script></body></html>
