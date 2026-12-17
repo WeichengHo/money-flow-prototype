@@ -1075,4 +1075,4 @@ function sync(){var h=(location.hash||'').slice(1);
   setType('09',ty)}
  if(h==='10'){var b=document.querySelectorAll('#p10 .chip');setType('10',ty10);b.forEach(function(c){c.disabled=true;c.setAttribute('aria-disabled','true')});calc('10')}}
 addEventListener('hashchange',sync);sync();
-})()</script></body></html>
+})()</script><script>document.addEventListener("click",function(e){var a=e.target.closest('a[href^="../record-v2"]');if(a)try{sessionStorage.setItem("rv2src",location.href)}catch(x){}},true)</script></body></html>
