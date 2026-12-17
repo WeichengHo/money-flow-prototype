@@ -1,0 +1,1147 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../shared/components.css"><link rel="stylesheet" href="../shared/calendar.css"><script src="../shared/calendar.js"></script><style id="prod-chrome">/* 912：以下四段原樣取自正式版 app-release/src：app/globals.css（tokens、body、.brand、.tabs、.sidenav）、components/shell/shell.css、components/ui/button.css、components/pending-bell.css */
+:root {
+  --text-muted: #6b6b70;
+  --surface: #fff;
+  --text: #1c1c1e;
+  --line-soft: #f0f0f2;
+  --line: #e5e5ea;
+  --amount-expense: #d93025;
+  --accent-yellow: #ffd166;
+  --text-secondary: #555;
+  --amount-income: #188038;
+  --danger-bg: #fdecea;
+  --fill-muted: #eee;
+  --accent-pink: #ef476f;
+  --warn-text: #5c4a00;
+  --text-faint: #8e8e93;
+  --success-text: #1b7a3a;
+  --surface-alt: #fafafa;
+  --fill-subtle: #f2f2f7;
+  --accent-blue: #4cc9f0;
+  --text-soft: #3a3a3c;
+  --warn-bg: #fff4bf;
+  --line-strong: #d1d1d6;
+  --danger-badge: #c8322a;
+  --warn-bg-soft: #fffbe6;
+  --success-bg: #e3f4e8;
+  --danger-text: #8a1c1c;
+  --nav-on-bg: #fff8dc;
+  --warn-bg-strong: #fff3c4;
+  --line-faint: #ececf0;
+  --icon-faint: #c7c7cc;
+  --accent-green: #7bc67e;
+  --warn-text-strong: #7a5b00;
+  --danger-bg-soft: #fde7e9;
+  --success-bg-soft: #e6f4ea;
+  --info-bg: #e3f1fd;
+  --warn-bg-pale: #fff9db;
+  --warn-bg-deep: #fff3b0;
+  --tab-sun: #fff0a8;
+  --warn-bg-amber: #fef3c7;
+  --fill-subtle-pale: #f7f7fa;
+  --line-hairline: #ececef;
+  --warn-border-strong: #ecd36b;
+  --success-bg-chip: #e0f4e3;
+  --ink-faint: #b9b3ad;
+  --warn-amber: #b45309;
+  --ink-muted: #8e8a86;
+  --success-text-strong: #1b6b2b;
+  --warn-bg-cream: #fff8e1;
+  --danger-bg-pale: #fff5f5;
+  --warn-border: #ffe680;
+  --danger-bg-light: #fde8e8;
+  --tab-pink: #fcdde3;
+  --fill-hover: #f5f5f7;
+  --danger-border: #f5c6c2;
+  --tab-sun-dark: #f5c400;
+  --warn-border-pale: #f3e3a0;
+  --warn-border-gold: #f3cf5c;
+  --warn-border-mid: #f0dc7a;
+  --tab-pink-dark: #f08fa6;
+  --info-bg-soft: #eef5ff;
+  --line-divider: #e9e9ee;
+  --success-bg-pale: #e3f4e7;
+  --home-link-bg: #e3f1f6;
+  --tab-green: #d9f0d0;
+  --line-header: #d9d9de;
+  --danger-strong: #d70015;
+  --tab-sky: #d6ecf4;
+  --warn-border-dark: #c9a640;
+  --danger-hint: #c0392b;
+  --accent-slate: #9fb3c4;
+  --warn-text-light: #8a6d00;
+  --tab-green-dark: #7cc26a;
+  --warn-text-brown: #7a5d00;
+  --warn-text-deep: #6b5300;
+  --tab-sky-dark: #4fb3d4;
+  --text-nav: #4a4a50;
+  --success-mid: #2f7d5b;
+  --success-text-deep: #1b6e32;
+  --link-blue: #0a84ff;
+}
+html { background: var(--surface); }
+body {
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.5;
+  padding-bottom: 96px;
+}
+
+.brand {
+  position: sticky; top: 0; z-index: 8; height: 62px;
+  display: flex; align-items: center; padding: 0 16px;
+  background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: 0 1px 4px rgba(0,0,0,.05);
+}
+.brand img { display: block; margin-left: 2px; width: 168px; height: 56px; flex: none; max-width: none; } /* 775：標題圖尺寸由 CSS 固定，與內容、載入順序無關 */
+
+/* 250 塗色加框風格 tokens（246 核可）：細黑框 + 不規則圓角 + 偏移色塊（右5 下4，露出框外）；按鈕／chip／連結／分頁共用 */
+:root {
+  --bw: 1.8px; --bc: #2a2522;
+  --br: 15px 11px 16px 10px / 11px 16px 10px 15px;
+  --br-chip: 19px 15px 20px 14px / 15px 20px 14px 19px;
+  --blob-br: 20px 28px 17px 26px / 24px 17px 26px 19px;
+  --paint-main: #ffd60a; --paint-sec: #cfe8f0; --paint-dng: #c62828; --paint-dng-soft: #f5b5b0; --paint-now: #8fc9da;
+}
+.tabs {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 390px; background: var(--surface); border-top: var(--bw) solid var(--bc);
+  display: flex; padding: 4px 0 14px; z-index: 9;
+}
+.tabs a { flex: 1; text-align: center; font-size: 12px; color: var(--text-nav); padding-top: 2px; min-height: 60px; text-decoration: none; }
+.tabs a b { position: relative; z-index: 0; display: grid; place-items: center; width: 56px; height: 48px; margin: 0 auto; font-size: 20px; font-weight: 400; line-height: 26px; }
+.tabs a b svg { position: relative; z-index: 1; display: block; width: 26px; height: 26px; margin: 0 auto; }
+.tabs a b::after { content: ""; position: absolute; z-index: -1; inset: 3px 6px; border: var(--bw) solid var(--bc); border-radius: var(--br); }
+.tabs a b::before { content: ""; position: absolute; z-index: -2; inset: 7px 2px -1px 11px; background: var(--c); border-radius: var(--blob-br); transform: rotate(-.6deg); }
+.tabs a:nth-child(1) { --c: var(--tab-sun); --cd: var(--tab-sun-dark); }
+.tabs a:nth-child(2) { --c: var(--tab-sky); --cd: var(--tab-sky-dark); }
+.tabs a:nth-child(4) { --c: var(--tab-green); --cd: var(--tab-green-dark); }
+.tabs a:nth-child(5) { --c: var(--tab-pink); --cd: var(--tab-pink-dark); }
+.tabs a.on { color: var(--text); font-weight: 800; }
+.tabs a.on b::before { background: var(--cd); }
+.tabs a.on b::after { border-width: 2.2px; }
+.tabs a.plus { --c: var(--paint-main); --cd: var(--paint-main); color: var(--text); font-weight: 700; margin-top: -6px; }
+.tabs a.plus b { width: 64px; height: 56px; font-size: 28px; font-weight: 700; line-height: 1; }
+/* 記一筆（⑤）：框線在上層（z-index:1）、黃塊 50% 透明在下層（z-index:-1） */
+.tabs a.plus b::after { z-index: 1; inset: 3px 4px 5px; }
+.tabs a.plus b::before { z-index: -1; inset: 8px 0 1px 9px; opacity: .5; }
+.tabs a.plus:active b { transform: translate(2px, 2px); }
+.tabs a:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; border-radius: 10px; }
+
+/* 162：電腦寬版（≥1024）。手機 <1024 完全不變；側邊導覽固定在左，頁面自行決定是否放寬（目前只有記錄頁） */
+.sidenav { display: none; }
+@media (min-width: 1024px) {
+  .tabs { display: none; }
+  .sidenav {
+    display: flex; flex-direction: column; gap: 4px; position: fixed; top: 62px; bottom: 0; left: 0; width: 200px;
+    padding: 16px 12px; background: var(--surface); border-right: 1px solid var(--line); z-index: 9;
+  }
+  .sidenav a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; font-size: 16px; color: var(--text-soft); text-decoration: none; }
+  .sidenav a:hover { background: var(--fill-hover); }
+  .sidenav a b { display: block; width: 24px; height: 24px; flex: none; font-weight: 400; }
+  .sidenav a b svg { display: block; width: 24px; height: 24px; }
+  .sidenav a.on { background: var(--nav-on-bg); color: var(--text); font-weight: 700; }
+  /* 記一筆（⑤）：框線 ::after 在上層、黃塊 ::before 50% 透明在下層，不用 z-index: 0 */
+  .sidenav a.plus { position: relative; z-index: 0; background: transparent; color: var(--text); font-weight: 700; justify-content: center; margin-bottom: 12px; }
+  .sidenav a.plus:hover { background: transparent; }
+  .sidenav a.plus::before { content: ""; position: absolute; z-index: -1; inset: 4px -4px -4px 5px; background: var(--paint-main); opacity: .5; border-radius: var(--blob-br); transform: rotate(-.6deg); pointer-events: none; }
+  .sidenav a.plus::after { content: ""; position: absolute; z-index: 1; inset: 0; border: var(--bw) solid var(--bc); border-radius: var(--br); pointer-events: none; }
+  .sidenav a.plus b { width: auto; height: auto; font-size: 22px; line-height: 24px; }
+}
+
+/* 775：登入後全站共用外框（(shell)/layout.tsx）。電腦寬度的外框幾何只在這裡定義一次，頁面不得再自己改 body 寬度／左邊距。
+   頂端 banner 62px（globals.css .brand）、左側導覽 200px（globals.css .sidenav）、內容容器置中且最大寬度 --shell-max。 */
+:root { --shell-max: 960px; --shell-side: 200px; --shell-gap: 32px; }
+
+/* 手機 <1024：外框不變。包裝層不產生框；banner 只在有 .m-banner 標記的群組（(tabs)）顯示；導覽用底部分頁 */
+@media (max-width: 1023.98px) {
+  .shell-main, .shell-inner { display: contents; }
+  body:not(:has(.m-banner)) header.brand { display: none; }
+}
+
+@media (min-width: 1024px) {
+  /* 779：有無捲軸不改變版面寬度，切頁時外框（banner 寬度、內容置中位置）不會橫向跳。
+     scrollbar-gutter:stable 在真經典捲軸（Chromium 關閉 overlay scrollbar 旗標）有效，但在以 ::-webkit-scrollbar 自訂樣式的捲軸沒保留（短頁 sb=0、長頁 sb=15，容器左緣 340→332.5），所以再加 overflow-y:scroll 一律保留捲軸軌道 */
+  html { overflow-y: scroll; scrollbar-gutter: stable; }
+  body { max-width: none; margin: 0; padding-bottom: 0; }
+  .shell-main { margin-left: var(--shell-side); padding: 0 var(--shell-gap) 40px; box-sizing: border-box; }
+  .shell-inner { width: 100%; max-width: var(--shell-max); margin: 0 auto; }
+  /* 頁面自己的頁首（返回列）貼在全站 banner 下面，不被 banner 蓋住 */
+  /* 811：page-header.css 在元件內載入、後於本檔，同權重的 .pg-h{top:0;z-index:8} 會蓋掉這條，頁首捲動後壓住 banner 的鈴鐺。
+     加 .shell-main 提高權重；頁首（含 /categories 自訂頁首）低於 banner（z 8） */
+  .shell-main .pg-h, .shell-main [data-pg-sticky] { top: 62px; z-index: 7; }
+  /* 底部操作列對齊內容容器 */
+  .savebar { left: calc(var(--shell-side) + var(--shell-gap)); right: var(--shell-gap); width: auto; max-width: var(--shell-max); margin: 0 auto; transform: none; }
+}
+
+/* 共用按鈕 ⑤（風格規範 3「按鈕塗色規則（⑤）」、4.1、4.7；值全取自 按鈕定案-A.html）。
+   框線 ::after 在最上層（z-index:1）、色塊 ::before 在下層（z-index:-1、整塊 50% 透明、可偏出框）。
+   不要讓父層另開堆疊把 z-index:-1 的色塊畫到自己的 border 上（框線被蓋，352 查到）；框線一律用 ::after。
+   外觀屬性用 html body .b5.b5 提高權重，壓過各頁舊 CSS；版面屬性（display、width、margin、flex）留給 .b5 與各頁。 */
+.b5 {
+  --b5-w: 1.8px; --b5-bc: var(--bc); --b5-c: var(--paint-sec);
+  --b5-r: 15px 11px 16px 10px / 11px 16px 10px 15px;
+  --b5-bl: 20px 28px 17px 26px / 24px 17px 26px 19px;
+  --b5-rot: -.6deg; --b5-it: 4px; --b5-ir: -4px; --b5-ib: -4px; --b5-il: 5px;
+  position: relative; z-index: 0; display: inline-flex; align-items: center; justify-content: center;
+  text-align: center; text-decoration: none; cursor: pointer; white-space: nowrap; box-sizing: border-box;
+}
+html body .b5.b5 {
+  min-height: 44px; padding: 6px 8px; font-family: inherit; font-weight: 700; font-size: 15px; line-height: 1.2;
+  color: var(--text); background: transparent; border: var(--b5-w) solid transparent; border-radius: var(--b5-r);
+  box-shadow: none; opacity: 1;
+}
+.b5::before {
+  content: ""; position: absolute; z-index: -1; inset: var(--b5-it) var(--b5-ir) var(--b5-ib) var(--b5-il);
+  background: var(--b5-c); opacity: .5; border-radius: var(--b5-bl); transform: rotate(var(--b5-rot)); pointer-events: none;
+}
+.b5::after {
+  content: ""; position: absolute; z-index: 1; inset: calc(-1 * var(--b5-w)); border: var(--b5-w) solid var(--b5-bc);
+  border-radius: inherit; pointer-events: none;
+}
+/* 種類 */
+.b5-primary, .b5-fab { --b5-c: var(--paint-main); }
+html body .b5-danger.b5-danger, html body .b5-remove.b5-remove { color: var(--danger-text); }
+.b5-danger, .b5-remove { --b5-c: var(--paint-dng-soft); }
+html body .b5-link.b5-link, html body .b5-remove.b5-remove { min-height: 44px; min-width: 64px; padding: 6px 14px; font-weight: 600; font-size: 14px; }
+.b5-link { --b5-c: var(--paint-main); }
+.b5-chip { --b5-w: 1.6px; --b5-r: 19px 15px 20px 14px / 15px 20px 14px 19px; }
+html body .b5-chip.b5-chip { font-weight: 400; padding: 6px 16px; font-size: 15px; }
+.b5-chip::before { display: none; }
+.b5-chip.b5-on { --b5-it: 5px; --b5-ir: -3px; --b5-ib: -3px; --b5-il: 4px; --b5-c: var(--paint-main); }
+html body .b5-chip.b5-on { font-weight: 700; }
+.b5-chip.b5-on::before { display: block; }
+.b5-icon { --b5-c: var(--paint-now); }
+.b5-back { --b5-c: var(--warn-border-gold); }
+html body .b5.b5-ib { width: 48px; height: 48px; min-height: 48px; padding: 0; font-size: 22px; }
+.b5-ib svg { fill: none; stroke: var(--bc); overflow: visible; }
+html body .b5-fab.b5-fab { width: 100%; min-height: 52px; font-size: 17px; }
+/* 按下：整顆 translate(2px,2px)，色塊 inset 2px -1px -1px 2px */
+.b5:active:not(:disabled):not([aria-disabled="true"]) { transform: translate(2px, 2px); --b5-it: 2px; --b5-ir: -1px; --b5-ib: -1px; --b5-il: 2px; }
+/* 停用：框 #b9b3ad 淡色實線、字 #8e8a86、色塊 #ececef（危險鈕停用同，字不用白） */
+.b5:disabled, .b5[aria-disabled="true"] { --b5-bc: var(--ink-faint); --b5-c: var(--line-hairline); cursor: default; }
+html body .b5:disabled, html body .b5[aria-disabled="true"] { color: var(--ink-muted); }
+.b5-chip:disabled:not(.b5-on)::before, .b5-chip[aria-disabled="true"]:not(.b5-on)::before { display: none; }
+.b5:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+/* 整寬列式鈕（封存／刪除／調整餘額等，PLAN 22:0x「整寬列＝按鈕」）：主要／次要／危險 + className="b5-row"；色塊偏出框，所以外距留 12px */
+.b5-row { display: flex; width: calc(100% - 24px); margin: 8px 12px; justify-content: flex-start; gap: 12px; text-align: left; white-space: normal; }
+html body .b5-row.b5-row { min-height: 56px; padding: 10px 14px; font-weight: 400; font-size: 16px; }
+.b5-row .grow { flex: 1; min-width: 0; }
+.b5-row .s { display: block; font-size: 13px; color: var(--text-muted); }
+.b5-row .ac-dng { color: inherit; }
+.b5-row .chev { color: var(--text-muted); flex: none; }
+.b5 { scroll-margin-top: 72px; scroll-margin-bottom: 96px; }
+
+/* 477：鈴鐺的靜態行內樣式搬到這裡（原 PendingBell.tsx 的 style）。 */
+html body .pending-bell.pending-bell { margin-left: auto; }
+.pending-bell .pending-badge {
+  position: absolute;
+  top: -2px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: var(--danger-badge);
+  color: var(--surface);
+  border: 1.8px solid var(--bc);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 17px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+html body .i-icon.i-icon { vertical-align: -0.15em; flex: none; }
+header.brand img,.tabs svg,.sidenav svg{display:block}
+.tabs a,.sidenav a,.brand a{text-decoration:none}
+.inp.ro{background:var(--dis-block);border-color:var(--dis-line);color:var(--dis-text);cursor:not-allowed;box-shadow:none;user-select:none}
+</style><title>記錄（風格統一 prototype 1361）</title><!-- 898：帳戶 tab 全部頁面，套用記一筆 prototype（810）的 token/按鈕⑤/卡片/頁首/欄位。靜態 HTML，無建置；樣式取自 記一筆-風格統一/index.html。頁標題用系統字＝暫代（規範 4.4 要手繪 SVG，未做）。 --><style>:root{--fh:40px;--fch:36px}
+:root{
+  --bc:#2a2522; --bw:1.8px;
+  --paint-main:#ffd60a; --paint-sec:#cfe8f0; --paint-now:#8fc9da; --paint-dng:#f5b5b0;
+  --text:#1c1c1e; --muted:#6b6b70; --line:#e5e5ea; --exp:#D93025; --inc:#188038; --trf:#555555;
+  --dis-line:#b9b3ad; --dis-text:#8e8a86; --dis-block:#ececef; --dng-text:#8a1c1c;
+  --tint-sec:rgba(207,232,240,.5); --tint-sec-lo:rgba(207,232,240,.35); --tint-main:rgba(255,214,10,.5); --tint-main-lo:rgba(255,214,10,.2); --tint-dng:rgba(245,181,176,.45);
+  --br:15px 11px 16px 10px / 11px 16px 10px 15px;
+  --blob:20px 28px 17px 26px / 24px 17px 26px 19px;
+  --cardc:#e5e5ea; --cardw:1px; --cardr:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-bottom:110px}
+body{background:#fff;color:var(--text);font:16px/1.5 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid #1c1c1e;outline-offset:2px}
+[hidden]{display:none!important}
+
+
+/* ===== 按鈕 ⑤（取自 按鈕定案-A.html）===== */
+
+/* ===== 頂 banner（電腦；§4.3）===== */
+.banner{position:sticky;top:0;z-index:40;height:62px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 4px rgba(0,0,0,.05);display:flex;align-items:center;justify-content:space-between;padding:0 16px}
+.banner img{height:52px;width:auto;display:block}
+.shell{display:grid;grid-template-columns:200px minmax(0,1fr)}
+.side{position:sticky;top:62px;align-self:start;height:calc(100vh - 62px);border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:10px}
+.side .b{justify-content:flex-start;width:100%}
+.side a.nav{display:block;padding:10px 14px;border-radius:12px;font-weight:600;color:var(--text);text-decoration:none;min-height:44px}
+.main{min-width:0}
+.content{max-width:960px;margin:0 auto;padding:0 24px 24px}
+
+/* ===== 頁首（§4.4：58px、捲動後才出髮線）===== */
+
+/* ===== 卡片（定案：細線 #e5e5ea 1px、圓角 14px）===== */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-top:8px}
+.col{display:flex;flex-direction:column;gap:20px;min-width:0}
+.full-row{grid-column:1/-1}
+.card{position:relative;background:#fff;border:var(--cardw) solid var(--cardc);border-radius:var(--br);padding:14px 18px 18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.card>.hd{display:flex;align-items:center;gap:8px;min-height:48px}
+.card>.hd h2{position:relative;z-index:0;font-size:17px;font-weight:700;padding:0 6px;line-height:1.3}
+.card>.hd h2::before{content:"";position:absolute;z-index:-1;left:-2px;right:-4px;bottom:-1px;height:12px;background:var(--tag,var(--paint-main));opacity:.6;border-radius:8px 12px 7px 11px;transform:rotate(-.8deg)}
+.card.t-blue{--tag:var(--paint-now)}
+.card.t-coral{--tag:#ff8a7a}
+.card.t-mint{--tag:#9fdcb4}
+.card>.hd .sp{flex:1}
+.cnt{font-size:13px;color:var(--muted);font-weight:600;border:var(--bw) solid var(--bc);border-radius:10px 8px 11px 7px;padding:0 8px;background:#fff}
+
+/* ===== 欄位：輸入＝灰框(#6b6b70 1.5px)＋標籤在上；選擇列＝黑框＋藍底＋▾（可點＝深框，§4.7）===== */
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fld>label,.fld>.lb{font-size:14px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:6px}
+.fld>label .opt,.lb .opt{font-size:12px;color:var(--muted);font-weight:400}
+.inp{display:flex;align-items:center;gap:8px;width:100%;min-height:var(--fh,40px);padding:6px 12px;border:1.5px solid var(--muted);border-radius:10px;background:#fff;text-align:left;font-size:16px;position:relative}
+.inp::placeholder{color:var(--muted);opacity:.85;font-weight:400}
+.inp:focus,.inp:focus-visible{border-color:#2a2522;box-shadow:0 0 0 1px #2a2522;outline:none}
+textarea.inp{min-height:84px;resize:vertical;line-height:1.5;display:block}
+.pick{display:flex;align-items:center;gap:8px;width:100%;min-height:var(--fh,40px);padding:6px 12px;border:var(--bw) solid var(--bc);border-radius:var(--br);background:var(--tint-sec);text-align:left;font-size:16px;font-weight:600;position:relative}
+.pick .v{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pick .v.ph{color:var(--muted);font-weight:400}
+.pick .v small{color:var(--muted);font-weight:400;margin-left:6px;font-size:13px}
+.pick .go{flex:none;width:28px;height:28px;border:var(--bw) solid var(--bc);border-radius:9px 7px 10px 7px;background:var(--paint-now);display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1}
+.hint{font-size:13px;color:var(--muted);line-height:1.4}
+.err{display:flex;gap:6px;align-items:flex-start;font-size:14px;font-weight:600;color:var(--dng-text);line-height:1.35}
+.err::before{content:"!";flex:none;width:18px;height:18px;border-radius:50%;border:var(--bw) solid var(--bc);background:var(--paint-dng);color:var(--dng-text);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.fld.bad .inp,.fld.bad .pick{background:var(--tint-dng)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.seg .b{width:100%}
+.dates{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.dates .show{font-size:14px;color:var(--muted);margin-left:2px}
+.future{font-size:12px;font-weight:600;border:var(--bw) solid var(--bc);border-radius:9px 7px 10px 7px;padding:0 6px;background:var(--tint-sec)}
+
+.amt{display:flex;align-items:stretch;gap:10px}
+.amt .curb{flex:none;min-width:84px;min-height:64px}
+.amt .num{flex:1;min-width:0;font-size:34px;font-weight:800;text-align:right;min-height:64px;padding:6px 14px}
+.amt .calcb{flex:none;align-self:center}
+.conv{border:var(--bw) solid var(--bc);border-radius:11px 8px 12px 9px;background:var(--tint-sec-lo);padding:10px 12px;font-size:14px;line-height:1.55;display:flex;flex-direction:column;gap:8px}
+.conv b{font-size:16px}
+.twd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.twd .inp{flex:1;min-width:120px;min-height:var(--fh,40px)}
+.tagm{font-size:12px;font-weight:600;border:var(--bw) solid var(--bc);border-radius:9px 7px 10px 7px;padding:0 6px;background:var(--tint-main)}
+.tplrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px}
+.tplrow .lbl{font-size:14px;font-weight:600}
+
+.tg{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;width:100%;padding:8px 12px;border:var(--bw) solid var(--bc);border-radius:var(--br);background:#fff;text-align:left}
+.tg .t{font-weight:600;flex:1}
+.sw{position:relative;width:54px;height:30px;border:var(--bw) solid var(--bc);border-radius:16px 14px 17px 13px;background:#fff;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;border:1.6px solid var(--bc);background:#fff;transition:left .15s}
+.sw span{position:absolute;inset:2px;border-radius:12px;background:var(--dis-block)}
+.tg[aria-pressed=true] .sw span{background:var(--paint-main)}
+.tg[aria-pressed=true] .sw::after{left:27px}
+.sub{border:1.5px solid var(--muted);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:12px}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.presets .b{min-width:56px;padding:4px 10px}
+.chk{display:flex;align-items:center;gap:10px;min-height:48px;width:100%;padding:6px 10px;border:var(--bw) solid var(--bc);border-radius:11px 9px 12px 8px;background:#fff;text-align:left}
+.chk i{flex:none;width:22px;height:22px;border:var(--bw) solid var(--bc);border-radius:7px 6px 8px 6px;background:#fff;position:relative}
+.chk[aria-pressed=true] i{background:var(--paint-main)}
+.chk[aria-pressed=true] i::after{content:"";position:absolute;left:6px;top:1px;width:6px;height:12px;border:solid var(--bc);border-width:0 2.4px 2.4px 0;transform:rotate(40deg)}
+.chk small{display:block;color:var(--muted);font-size:12px}
+
+/* 照片縮圖：框線在上層（::after），色塊在下層（::before） */
+.thumbs{display:flex;gap:12px;flex-wrap:wrap}
+.th{position:relative;z-index:0;width:72px;height:72px;border:var(--bw) solid transparent;border-radius:13px 10px 14px 9px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;background:#fff}
+.th::before{content:"";position:absolute;z-index:-1;inset:6px -4px -4px 6px;background:var(--paint-now);opacity:.5;border-radius:var(--blob)}
+.th::after{content:"";position:absolute;z-index:1;inset:calc(-1*var(--bw));border:var(--bw) solid var(--bc);border-radius:inherit;pointer-events:none}
+.th.add{flex-direction:column;gap:2px;font-size:12px}
+.th.add::before{background:var(--paint-main)}
+.th.add b{font-size:24px;line-height:1}
+
+.src dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.src dt{color:var(--muted)}.src dd{font-weight:600;overflow-wrap:anywhere}
+.sumerr{background:var(--tint-dng)}
+
+/* ===== 存檔列 ===== */
+
+/* ===== 對話框（電腦置中 480–560／手機底部抽屜）===== */
+.ov{position:fixed;inset:0;background:rgba(28,28,30,.4);z-index:100;display:flex;align-items:center;justify-content:center;padding:24px}
+.dlg{position:relative;background:#fff;border:var(--bw) solid var(--bc);border-radius:var(--br);width:min(520px,100%);min-width:min(480px,100%);max-height:min(720px,calc(100vh - 48px));display:flex;flex-direction:column}
+.dlg.sm{width:min(480px,100%)}
+.dlg.lg{width:min(560px,100%)}
+.dlg:focus{outline:none}
+.dlg>.dh{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:8px;padding:12px 14px 8px;border-bottom:1px solid var(--line)}
+.dlg>.dh h3{text-align:center;font-size:18px;font-weight:700;display:flex;gap:6px;justify-content:center;align-items:center}
+.dlg .dsearch{padding:12px 16px 4px}
+.coin-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:15px;line-height:1.6}
+.coin-list li{position:relative;padding-left:22px;overflow-wrap:anywhere}
+.coin-list li::before{content:"";position:absolute;left:0;top:.35em;width:13px;height:13px;background:url(coin.png) center/contain no-repeat}
+.coin-list.sym li::before{background:none;content:"•";width:auto;height:auto;top:0;left:4px;font-weight:700}
+.dlg .db{overflow-y:auto;padding:12px 16px 16px;display:flex;flex-direction:column;gap:10px}
+.dlg .df{display:flex;gap:12px;justify-content:flex-end;padding:12px 16px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.dlg .df .b{flex:1;min-width:120px}
+.dlg .df.right .b{flex:none}
+.dgr{border-top:1px solid var(--line);padding:12px 16px 0;display:flex;flex-direction:column;gap:8px}
+.dgr .lbl{font-size:12px;font-weight:700;color:var(--dng-text)}
+.dgr .row{display:flex;gap:12px}
+.dgr .row .b{flex:1}
+.gh{font-size:13px;font-weight:700;color:var(--muted);padding:6px 2px 0;display:flex;align-items:center;gap:6px;text-align:left;min-height:44px}
+.item{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 12px;border:var(--bw) solid var(--bc);border-radius:12px 9px 13px 10px;text-align:left;font-weight:600}
+.item{background:var(--tint-sec-lo)}
+.item:hover{background:var(--tint-main-lo)}
+.item.sel{background:var(--tint-main)}
+.item .ic{flex:none;width:34px;text-align:center;font-size:22px}
+.item .t{flex:1;min-width:0}
+.item .t small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.item .ck{font-weight:800;color:var(--inc)}
+.cur-row{display:flex;gap:8px;align-items:stretch}
+.cur-row .item{flex:1}
+.majors{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.empty{text-align:center;color:var(--muted);padding:18px 0}
+.ico-grid{display:flex;gap:8px;flex-wrap:wrap}
+.ico-grid .b{width:48px;padding:0;font-size:20px}
+
+.calc-ex{border:var(--bw) solid var(--bc);border-radius:var(--br);padding:8px 14px;text-align:right;font-size:34px;font-weight:800;min-height:64px;overflow-wrap:anywhere}
+.calc-res{text-align:right;min-height:22px;font-size:15px;color:var(--muted)}
+.calc-res.e{color:var(--dng-text);font-weight:600}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.keys .b{min-height:54px;font-size:20px;width:100%}
+.keys .b.op{--c:var(--paint-now)}
+.keys .cl{grid-column:1/-1;min-height:44px;font-size:16px}
+
+.crop{height:200px;border:var(--bw) solid var(--bc);border-radius:var(--br);background:var(--dis-block);position:relative}
+.crop i{position:absolute;left:18%;top:16%;width:62%;height:64%;border:2px dashed var(--bc)}
+.view-img{height:240px;border:var(--bw) solid var(--bc);border-radius:var(--br);background:var(--tint-sec);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted)}
+
+/* toast（框線在上層）*/
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:300;display:flex;align-items:center;gap:12px;background:#fff;border:var(--bw) solid transparent;border-radius:var(--br);padding:6px 8px 6px 20px;font-weight:700;min-height:48px;max-width:calc(100vw - 32px)}
+.toast::before{content:"";position:absolute;z-index:-1;inset:4px -4px -4px 5px;background:var(--paint-main);opacity:.5;border-radius:var(--blob)}
+.toast::after{content:"";position:absolute;z-index:1;inset:calc(-1*var(--bw));border:var(--bw) solid var(--bc);border-radius:inherit;pointer-events:none}
+.toast .b{z-index:2}
+
+/* loading：§5 同一顆 coin.png，兩層（暗線層＋灰填色層偏右下 5,4），換頁自轉 2s */
+.ld{position:fixed;inset:0;z-index:250;background:rgba(255,255,255,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;--coin:72px}
+@media (min-width:1024px){.ld{top:62px;left:200px}}
+.ld-txt{margin-top:26px;font-size:15px;color:var(--muted)}
+.ld-persp{perspective:500px;width:var(--coin);height:var(--coin)}
+.ld-spin{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:ld-cspin 2s cubic-bezier(.45,.05,.55,.95) infinite}
+.ld-cw{position:absolute;inset:0}
+.ld-fillw{position:absolute;inset:0;transform:translate(5px,4px)}
+.ld-fillw img,.ld-line{position:absolute;inset:0;width:var(--coin);height:var(--coin);display:block}
+.ld-fillw img{filter:url(#ld-fill)}
+.ld-line{filter:url(#ld-lines)}
+.ld-shadow{width:var(--coin);height:10px;margin-top:14px;border-radius:50%;background:rgba(28,28,30,.18);animation:ld-csh 2s ease-in-out infinite}
+@keyframes ld-cspin{to{transform:rotateY(360deg)}}
+@keyframes ld-csh{0%,50%,100%{transform:scaleX(1)}25%,75%{transform:scaleX(.2)}}
+@media (prefers-reduced-motion:reduce){.ld-spin,.ld-shadow{animation:none!important}}
+
+
+/* ===== 電腦 ≥1024：緊湊（owner：不要把手機直列拉長）===== */
+.two{display:contents}
+.bgrid{display:flex;flex-direction:column;gap:8px}
+@media (min-width:1024px){
+  .side{height:calc(100vh - 62px)}
+  .grid{gap:14px;margin-top:2px}
+  .col{gap:14px}
+  .card{padding:6px 14px 12px;gap:10px}
+  .card>.hd{min-height:44px}
+  .card>.hd h2{font-size:16px}
+  .card>.hd .b.ib{width:44px;height:44px}
+  .fld{gap:4px}
+  .fld>label,.fld>.lb{font-size:13px}
+  .fld.rowh{flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap}
+  .fld.rowh>.lb{min-width:52px}
+  .fld.rowh>.seg{flex:1}
+  .seg{gap:8px}
+  .b{min-height:40px}
+  .b.xl{min-height:48px}
+  .b.chip{padding:4px 12px}
+  .inp,.pick,.tg,.chk{min-height:var(--fh,40px);padding-top:4px;padding-bottom:4px}
+  .amt .curb,.amt .num{min-height:52px}
+  .amt .num{font-size:30px}
+  .tplrow{padding-top:8px;gap:8px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .two .n1{grid-column:auto}
+  textarea.inp{min-height:64px}
+  .bgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .chk small{font-size:11px}
+  .sub{padding:10px;gap:10px}
+  .thumbs{gap:10px}
+  .th{width:60px;height:60px}
+  .conv{padding:8px 10px}
+  .content{padding-bottom:12px}
+}
+
+/* ===== 第 4 輪：卡片只留 2 張（①類型＋金額 ②清單）；其餘是頁面分區 ===== */
+.card.key{border:0;background:transparent;padding:2px 0 0;gap:6px;border-radius:0}
+.card.list{padding:0;gap:0}
+.card.key .rw,.card.list .rw{display:block}
+.amtlbl.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.amtlbl{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.amt2{display:flex;align-items:center;gap:10px;padding:4px 0}
+.amt2 .curb{flex:none;min-width:72px;min-height:48px;font-size:16px}
+.amt2 input{flex:1;min-width:0;border:0;outline:0;font-size:44px;font-weight:800;text-align:center;background:transparent;font-family:inherit;cursor:pointer;padding:0;line-height:1.2}
+.amt2 input::placeholder{color:var(--muted);opacity:.7}
+.amt2 input:focus-visible{outline:2px solid #1c1c1e;outline-offset:2px;border-radius:8px}
+.row{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 14px;border-bottom:1px solid var(--line);text-align:left;background:transparent;color:inherit;text-decoration:none}
+.card.list .rw:last-child>.row{border-bottom:0}
+.row .k{flex:none;width:48px;font-weight:700;font-size:14px}
+.row .v{flex:1;min-width:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.row .v.ph{color:var(--muted);font-weight:400}
+.row .v small{color:var(--muted);font-weight:400;margin-left:6px;font-size:12px}
+.row .chev{flex:none;font-weight:800;font-size:18px}
+.row .rin{flex:1;min-width:0;min-height:36px;border:1.5px solid var(--muted);border-radius:10px;padding:0 10px;background:#fff;font-size:15px}
+.row .rin:focus{border-color:#2a2522;box-shadow:0 0 0 1px #2a2522;outline:none}
+.row.dr{padding-right:10px}
+.dchips{flex:1;display:flex;gap:6px;justify-content:flex-end;align-items:center}
+.dchips .b{min-height:44px;padding:4px 8px;flex:none}
+.dchips{gap:4px}
+.rw.bad{background:var(--tint-dng)}
+.rowerr{padding:0 14px 8px}
+.rowhint{padding:6px 14px;border-bottom:1px solid var(--line)}
+.chiprow-unused{display:flex;gap:8px;overflow-x:auto;padding:2px 14px 8px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.chiprow::-webkit-scrollbar{display:none}
+.chiprow .b{flex:none;min-height:44px}
+.conv{border:0;background:var(--tint-sec-lo);border-radius:12px}
+.sub{border:0;background:var(--tint-sec-lo);border-radius:12px}
+.errbar{background:var(--tint-dng);border-radius:12px;padding:8px 12px}
+.more{gap:0;padding:0 18px}
+.more.open{padding-bottom:10px}
+.more-toggle{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:0;text-align:left}
+.more-toggle .sum{flex:1;min-width:0;color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
+.more-body{display:none}
+.more.open .more-body{display:block}
+.sec{padding:6px 0 10px;display:flex;flex-direction:column;gap:6px}
+.sec+.sec{border-top:1px solid var(--line)}
+.sec .sh{display:flex;align-items:center;gap:8px;min-height:44px}
+.sec .sh .sp{flex:1}
+.sec h3{position:relative;z-index:0;font-size:15px;font-weight:700;padding:0 4px}
+.sec h3::before{content:"";position:absolute;z-index:-1;left:-2px;right:-3px;bottom:-1px;height:10px;background:var(--paint-sec);opacity:.7;border-radius:8px 12px 7px 11px}
+.tplrow2{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.src{padding:6px 0}.src .sh0{font-size:15px;margin-bottom:6px}
+@media (min-width:1024px){
+  .more{padding:14px 18px 18px;gap:14px}
+  .more-toggle{min-height:48px;pointer-events:none;cursor:default}
+  .more-toggle .sum,.more-toggle>span[aria-hidden]{display:none}
+  .more-body{display:block}
+  .row{min-height:44px}
+  .chiprow{padding-bottom:6px;flex-wrap:wrap;overflow:visible}
+  .chiprow .b,.dchips .b{min-height:40px}
+  .amt2 input{font-size:40px}
+  .sec .sh{min-height:40px}
+}
+
+/* ===== 第 4 輪 · 簡潔俐落＋童趣小巧思（A＝簡潔細線；B＝手繪黑框，保留對照）===== */
+.card{border-radius:var(--cardr)}
+.card .row{border-bottom-color:var(--line)}
+/* 一般按鈕＝安靜的細線（童趣只留在：類型切換、存檔鈕、載入硬幣、分區標題螢光筆、分類圖示底、存檔 toast 彈跳） */
+/* 949：「少框」細灰框只留給規範列為例外的純圖示鈕（ⓘ、計算機、×、上一層、鈴鐺）；有字按鈕（次要、小鈕、連結）依規範 4.1「未定前沿用⑤」回到⑤ */
+.b.ib:not(.pri):not(.dng):not(.play),.b.calcb{--bw:1px;--bc:var(--dis-line);border-radius:10px;font-weight:600}
+.b.ib:not(.pri):not(.dng):not(.play)::before,.b.calcb::before{display:none}
+.b.chip:not(.play){border-radius:999px;font-weight:500}
+.b.chip.on:not(.play){--bc:#2a2522;background:var(--tint-main);font-weight:700}
+.b.chip.on:not(.play)::before{display:none}
+.b.ib{border-radius:12px;--bc:transparent}
+.b.ib svg{stroke:#2a2522}
+.b:disabled{--bc:var(--dis-line);background:var(--dis-block)}
+.tg,.chk,.item,.cnt{border:1px solid var(--dis-line);border-radius:12px}
+.item{background:#fff}
+.item.sel{background:var(--tint-main)}
+.sw{border:1px solid var(--dis-line);border-radius:16px}
+.chk i{border:1px solid var(--dis-line);border-radius:6px}
+.dlg{border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px rgba(28,28,30,.18)}
+.th{--bw:1px;border:1px dashed var(--dis-line);border-radius:12px;background:#fff}
+.th::before,.th::after{display:none}
+.th.add{border-color:#2a2522;background:var(--tint-main)}
+.calc-ex,.view-img,.crop{border:1px solid var(--line);border-radius:12px}
+.conv,.future,.tagm{border-width:0}
+.err::before{border:1px solid var(--dng-text)}
+.toast::after{border-width:1px}
+.pagehead.scrolled{border-bottom-color:var(--line)}
+/* 童趣小巧思 */
+.play{--bw:1.8px}
+.item .ic{background:var(--tint-main-lo);border-radius:var(--blob);width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.toast{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.toast .coin{display:inline-block;width:22px;height:22px;margin-right:2px;background:url(coin.png) center/contain no-repeat;animation:coinspin .8s ease-out}
+@keyframes pop{0%{transform:translateX(-50%) scale(.6);opacity:0}100%{transform:translateX(-50%) scale(1);opacity:1}}
+@keyframes coinspin{to{transform:rotateY(720deg)}}
+.empty .dd{display:block;font-size:22px;margin-bottom:4px;color:var(--paint-main);-webkit-text-stroke:1px #2a2522}
+@media (prefers-reduced-motion:reduce){.toast,.toast .coin{animation:none}}
+
+.coinb{flex:none;width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:50%;transition:transform .12s}
+.coinb:active:not(:disabled){transform:translate(2px,2px)}
+.coinb:disabled{opacity:.45;cursor:not-allowed}
+.coinb:focus-visible{outline:2px solid #1c1c1e;outline-offset:2px}
+.calcb{flex:none;width:48px;height:48px;min-height:48px!important;padding:0!important;display:flex;align-items:center;justify-content:center}
+
+/* 第 6 輪：分類／回饋規則＝橢圓 pill（同一元件），選到＝⑤色塊＋黑框；A、B 外框模式下 chip 都照規範 §4.1 */
+.b.chip:not(.play){--bw:1.6px;--bc:#2a2522;border-radius:19px 15px 20px 14px / 15px 20px 14px 19px}
+.b.chip.on:not(.play){background:transparent;font-weight:700}
+.b.chip.on:not(.play)::before{display:block}
+.b.chip:not(.on):not(.play){--bc:#6b6b70}
+.pills{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;padding:4px 18px 8px 2px;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+.pills.drag{cursor:grabbing;scroll-snap-type:none}
+.pills::-webkit-scrollbar{display:none}
+.pills.wrap{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;cursor:auto;touch-action:auto;padding:4px 4px 6px}
+.b.pill{flex:none;min-height:46px;padding:4px 16px 4px 10px;gap:6px;scroll-snap-align:start;font-size:15px}
+.pills.wrap .b.pill{padding:4px 16px}
+.b.pill .cic{display:block;width:26px;height:26px;flex:none;pointer-events:none}
+.b.pill.addpill{padding:4px 14px;font-weight:500}
+.catwrap{padding:8px 0 0}.catwrap .k{display:block;padding:0 14px 2px;font-weight:700;font-size:14px}.catwrap .pills{padding-left:14px}
+#catrw{border-bottom:1px solid var(--line)}
+.dchips .b.chip.on{background:transparent}
+
+/* 計算機：整個畫面一屏放得下（顯示＋鍵盤＋完成），不捲動；鍵高隨視窗高縮放 */
+.dlg.calc{max-height:none;overflow:visible}
+.dlg.calc .db{overflow:visible;padding:8px 16px 4px;gap:6px}
+.dlg.calc .dh{padding:6px 14px 4px}
+.dlg.calc .calc-ex{min-height:clamp(40px,7.5vh,56px);font-size:clamp(26px,4.6vh,34px);padding:4px 14px}
+.dlg.calc .calc-res{min-height:18px;font-size:14px}
+.dlg.calc .keys{gap:clamp(5px,1vh,10px)}
+.dlg.calc .keys .b{min-height:clamp(40px,6.6vh,54px);font-size:clamp(18px,2.8vh,20px)}
+.dlg.calc .keys .cl{min-height:clamp(38px,5.4vh,44px)}
+.dlg.calc .df{padding:6px 16px 10px}
+.dlg.calc .df .b{min-height:clamp(44px,6vh,52px)}
+.ttl{display:block;height:42px;width:auto}
+@media (max-width:1023px){.ttl{height:32px}}
+
+/* 第 7 輪：pill／chip 一律橢圓（不受卡片樣式影響）；桌面分類換行全部顯示；手機邊緣淡出＋小箭頭 */
+.b.chip,.b.pill,.b.chip.play{border-radius:999px!important}
+.catwrap{position:relative}
+.catwrap::after{content:"›";position:absolute;right:6px;bottom:22px;font-size:26px;font-weight:800;line-height:1;color:#2a2522;pointer-events:none;opacity:.75}
+.catwrap[data-end="1"]::after{display:none}
+.catwrap[data-end="1"] .pills{-webkit-mask-image:none;mask-image:none}
+@media (min-width:1024px){
+  .pills:not(.wrap){flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;cursor:auto;padding-right:14px;row-gap:8px}
+  .catwrap::after{display:none}
+}
+
+/* 第 8 輪：①日期鈕沿用第 6 輪上傳版（圓角 10px、1px 框）；②分類／回饋規則 pill 視覺高 36px、點擊區仍 44px */
+.dchips .b.chip{border-radius:10px!important;--bw:1px;font-weight:600}
+.dchips .b.chip.on{font-weight:700}
+.b.pill{min-height:44px;padding:2px 14px 2px 8px;font-size:14px;gap:5px}
+.b.pill .cic{width:20px;height:20px}
+.b.pill::after{inset:calc(4.6px - var(--bw)) calc(-1*var(--bw))}
+.b.chip.pill.on::before{--it:8px;--ir:-3px;--ib:-1px;--il:4px}
+.pills{padding:0 18px 0 2px}
+.pills.wrap{padding:0 4px}
+.pills.wrap .b.pill{padding:2px 14px}
+.b.pill.addpill{padding:2px 14px}
+.catwrap{padding:4px 0 0}
+.catwrap::after{bottom:8px}
+@media (min-width:1024px){
+  .pills:not(.wrap),.pills.wrap{row-gap:0}
+  .pills .b.pill{margin-block:-2px}
+  .pills{padding-top:2px;padding-bottom:2px}
+}
+
+/* 第 8 輪版面：分類標題在左、pill 在右同一行；從範本帶入在存檔列；加碼回饋在備註下 */
+.catwrap{display:flex;align-items:center;padding:6px 0 6px 14px}
+.catwrap .k{flex:none;width:48px;padding:0;font-size:14px;font-weight:700}
+.catwrap .pills{flex:1;min-width:0;padding-left:2px}
+.catwrap::after{top:50%;bottom:auto;transform:translateY(-50%)}
+@media (min-width:1024px){.catwrap{align-items:flex-start}.catwrap .k{padding-top:11px}}
+/* 第 12 輪：只有說明 ⓘ 與計算機維持純圖示（無框無底）；關閉 ×、上一層、待確認 退回第 9 輪有框樣式 */
+.b.calcb{min-width:48px;min-height:48px}
+/* ===== 手機 <1024 ===== */
+@media (max-width:1023px){
+  .dlg,.dlg.sm,.dlg.lg{min-width:0}
+  .banner,.side{display:none}
+  .shell{display:block}
+  .content{padding:0 16px 120px}
+  .grid{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+  .col{gap:10px}
+  .content{padding-bottom:96px}
+  .ov{align-items:flex-end;padding:0}
+  .dlg{width:100%!important;max-width:none;border-radius:20px 20px 0 0;border-bottom:0;max-height:82vh}
+  .dlg::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--dis-line);margin:8px auto 0}
+  .toast{bottom:auto;top:64px}
+  .amt .num{font-size:30px}
+}
+
+/* 894：選帳戶抽屜——手機只蓋 1/3 螢幕（844 高＝281px），無搜尋，小橢圓 chip 依銀行分組，內容多時只在抽屜內捲動 */
+.dlg.accsheet .db{gap:2px;padding:4px 16px 12px}
+.accgrp .gh{min-height:32px;padding:6px 2px 2px}
+.accchips{display:flex;flex-wrap:wrap;gap:8px}
+.b.chip.accchip{min-height:36px;padding:4px 12px;font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.accchip .ai{font-size:15px;line-height:1}.accchip small{font-size:11px;color:var(--muted)}
+@media (max-width:1023px){.dlg.accsheet{height:33.333vh;max-height:33.333vh}}
+</style>
+
+<style>
+/* 898 帳戶頁專用（只用 記一筆 prototype 的 token 與元件，沒有新色） */
+.pagehead .r .b.ib{width:44px;height:44px}
+.crumb{display:none;font-size:13px;color:var(--muted);margin:2px 0 2px}
+.crumb a{color:var(--muted);text-decoration:none;font-weight:600}.crumb b{color:var(--text)}
+@media (min-width:1024px){.crumb{display:block}.mnav{display:none!important}.only-m{display:none!important}}
+@media (max-width:1023px){.only-d{display:none!important}}
+.mnav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:6px 6px calc(8px + env(safe-area-inset-bottom))}
+.mnav a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--text);text-decoration:none;min-height:48px}
+.mnav a i{font-style:normal;width:48px;height:30px;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;z-index:0;border:1.6px solid var(--bc);border-radius:15px 11px 16px 10px / 11px 16px 10px 15px}
+.mnav a.on{font-weight:700}.mnav a.on i{background:var(--tint-sec)}.mnav a.plus i{background:var(--tint-main);font-weight:800}
+.pg{display:none}.pg.show{display:block}
+.idx{padding:24px;max-width:720px;margin:auto}.idx a{display:block;padding:10px 0;border-bottom:1px solid var(--line);color:var(--text)}
+.big{font-size:34px;font-weight:800;letter-spacing:-.5px}
+.card.hero{align-items:flex-start;gap:4px;padding:16px 18px}
+.card.hero .row{padding:0;border:0;min-height:0}
+.rw .row.sb{align-items:center;padding-top:10px;padding-bottom:10px;min-height:56px}
+.row .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;font-weight:600}
+.row .t small{font-size:12px;color:var(--muted);font-weight:400;line-height:1.35}
+.row .a{flex:none;font-weight:700}
+.neg{color:var(--exp)!important}.pos{color:var(--inc)}
+.ico{flex:none;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:18px;border:1.6px solid var(--bc);border-radius:11px 9px 12px 8px;background:var(--tint-sec-lo)}
+.hd .tot{margin-left:auto;font-size:14px;font-weight:700}.hd .tot{padding-right:10px}.hd .tot small{font-weight:400;color:var(--muted);margin-right:6px}
+.cnote{font-size:13px;color:var(--muted);padding:0 2px}
+.cardface{height:150px;border:var(--bw) solid var(--bc);border-radius:var(--br);background:linear-gradient(135deg,#f3cf5c,#e8a94a);position:relative;padding:14px 16px;color:#2a2522;font-weight:700}
+.cardface .chip2{width:34px;height:26px;border:var(--bw) solid var(--bc);border-radius:6px;background:rgba(255,255,255,.55);display:block;margin-bottom:34px}
+.cardface .tagm{position:absolute;right:12px;top:12px;font-size:12px;border:var(--bw) solid var(--bc);border-radius:10px 8px 11px 7px;background:#fff;padding:0 8px}
+.cardface .nm{font-size:18px}
+.stamp{display:inline-block;font-size:13px;font-weight:700;border:var(--bw) solid var(--bc);border-radius:10px 8px 11px 7px;padding:0 10px;background:var(--tint-main)}
+.act{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:10px 14px;border:var(--bw) solid var(--bc);border-radius:var(--br);background:var(--tint-sec);text-align:left;text-decoration:none;color:var(--text);font-weight:700;position:relative}
+.act small{display:block;font-weight:400;font-size:13px;color:var(--muted);line-height:1.35}
+.act .go{margin-left:auto;flex:none;width:28px;height:28px;border:var(--bw) solid var(--bc);border-radius:9px 7px 10px 7px;background:var(--paint-now);display:flex;align-items:center;justify-content:center;font-size:12px}
+.act.dngc{background:var(--tint-dng);color:var(--dng-text)}.act.dngc small{color:var(--dng-text)}
+.sl{font-size:14px;font-weight:700;margin:6px 2px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .b.chip{min-height:var(--fch,36px);padding:3px 14px;font-size:15px}
+.mini{display:flex;gap:8px;flex-wrap:wrap}.mini .b{min-height:40px;font-size:14px;padding:4px 14px}
+.inl{display:flex;align-items:center;gap:8px}.inl .inp{flex:1}.inl span{font-weight:700}
+.rulehd{display:flex;align-items:center;gap:8px;font-weight:700}.rulehd .stamp{margin-left:auto;background:var(--tint-sec)}
+.stat{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:14px}.stat span:nth-child(even){text-align:right;font-weight:700}
+.empty{font-size:14px;color:var(--muted);text-align:center;padding:10px 0}
+.sp-b{display:flex;gap:10px}.sp-b .b{flex:1}
+.pagehead h1 .ttl-ph{font-size:20px}
+@media (max-width:1023px){.pagehead h1 .ttl-ph{font-size:17px;font-weight:700}}
+.act.dngc .go{background:var(--paint-dng)}
+</style>
+<style id="p912">
+/* 912：外框用正式版；以下只調整內容區與外框的銜接 */
+body{padding-bottom:0}
+.b.ib svg,.b.ib img{width:28px;height:28px;display:block}
+.b.ib svg{stroke:none;fill:none}
+.ico img{width:26px;height:26px;display:block}
+.accchip .ai img{width:18px;height:18px}
+.nav-note{display:none}
+@media (max-width:1023.98px){#p01 .pagehead{display:none}}
+@media (min-width:1024px){
+  .content{max-width:none;padding-left:0;padding-right:0}
+  .pagehead{margin:0;padding:0}
+}
+/* #10 存檔列：底部固定（10b 定案）；手機版在底部分頁列上方，內容留白不被蓋住 */
+#p10 .fb10{display:flex}
+#p10 .content{padding-bottom:110px}
+@media (max-width:1023.98px){#p10 .content{padding-bottom:120px}}
+/* #10 頁本身沒有底部分頁列（只 01/03/04/13/16 有），存檔列貼底；若之後 #10 加分頁列，bottom 要改成分頁列高度 */
+/* #11 電腦版返回：麵包屑（11a 定案） */
+/* 949：返回二字不再隱藏，改用共用元件（shared/components.css） */
+@media (min-width:1024px){
+}
+.opt{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.opt .b{min-height:40px;font-size:14px;padding:4px 14px}
+.opt-t{font-weight:700;margin-top:14px}
+
+/* 915：①銀行可收折 ②卡片間距 ③本期應繳 ④ⓘ 說明鈕 */
+.bk>.hd>.t{display:flex;flex-direction:column;align-items:flex-start;min-width:0}.bk>.hd>.t small{display:block;font-size:12px;color:var(--muted);font-weight:400;line-height:1.35;margin-top:2px;padding-left:6px}
+.bk>.hd{cursor:pointer;-webkit-user-select:none;user-select:none}
+.bk>.hd .fd{font-style:normal;display:inline-block;margin-left:6px;transition:transform .15s}
+.bk.fold>.hd .fd{transform:rotate(-90deg)}
+.bk.fold>.rw{display:none}
+.bk.fold{padding-bottom:0}
+.pg .content>.card,.pg .content>.act,.pg .content>.b.full,.pg .content>h2,.pg .content>.sl{margin-top:12px}
+.pg .content>.pagehead+.card,.pg .content>.crumb+.card,.pg .content>.crumb+.cardface{margin-top:4px}
+.pg .content>.cardface+*{margin-top:12px}
+@media (max-width:1023.98px){.pg .content>.pagehead+.card,.pg .content>.crumb+.card{margin-top:4px}}
+.b.ib.info{width:32px;height:32px;min-width:32px;min-height:32px;padding:0;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin-left:2px;cursor:pointer;flex:none;border-radius:50%}
+.b.ib.info img{width:24px;height:24px;display:block}
+.b.ib.info svg{width:22px;height:22px;stroke:#2a2522;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.lb .b.ib.info,.hd .b.ib.info,.t .b.ib.info,.act .b.ib.info,small .b.ib.info{margin-left:4px}
+.hd .b.ib.info{margin-left:auto}
+.hd h2+.b.ib.info{margin-left:2px}
+.dlg .b.ib svg{stroke:#2a2522;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;width:22px;height:22px}
+
+/* 920 頁標題手寫（W2）＋ⓘ 無框、緊貼標籤右側 */
+.ttl{display:block;height:42px;width:auto}
+@media (max-width:1023px){.ttl{height:32px}}
+.b.ib.info,.b.ib.info:active{background:none;box-shadow:none;border:0;transform:none}
+.b.ib.info::before,.b.ib.info::after{display:none}
+.b.ib.info:focus-visible{outline:2px solid #1c1c1e;outline-offset:-4px;border-radius:50%}
+.lt{display:inline-flex;align-items:center;flex-wrap:nowrap}
+.card>.hd .b.ib.info,.hd .b.ib.info,.hd h2+.b.ib.info{margin-left:2px;margin-right:auto}
+
+/* 920 下拉選單：所屬銀行＝底部抽屜（約 1/3 高、無標題無拖拉條、右上 ×、銀行小橢圓）；幣別＝選幣別清單；其餘 pick＝簡單選項清單 */
+.dlg{position:relative}
+.dlg.accsheet::before{display:none!important}
+.dlg.accsheet>.accx{position:absolute;top:8px;right:8px;width:36px;height:36px;min-width:36px;min-height:36px;padding:0;z-index:2}
+.dlg.accsheet .db{padding:12px 52px 12px 16px}
+.accchips{display:flex;flex-wrap:wrap;gap:8px}
+.b.chip.accchip{min-height:36px;padding:4px 12px;font-size:15px}
+@media (max-width:1023px){.dlg.accsheet{height:33.333vh;max-height:33.333vh}.dlg.accsheet .db{overflow-y:auto}}
+.pkit{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--dis-line);border-radius:12px;background:#fff;text-align:left;font-weight:600;font-size:15px;cursor:pointer}
+.pkit small{font-weight:400;color:var(--muted);font-size:12px;margin-left:6px}
+.pkit.sel{background:#fff3b8}
+.pksearch{padding:0 0 2px}
+.t920{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#2a2522;color:#fff;padding:8px 16px;border-radius:14px;font-size:14px;z-index:200;max-width:80vw;text-align:center}
+
+.cn{display:inline-flex;flex:none;width:40px;height:40px;align-items:center;justify-content:center}.cn svg{width:40px;height:40px;display:block}
+/* 920 卡片標題與邊框的距離：清單卡（.list，本身 padding:0）的標題列補上與一般卡片相同的上／左／右內距，單一共用規則 */
+.card.list>.hd{box-sizing:content-box;padding:14px 18px 0}
+@media (min-width:1024px){.card.list>.hd{padding:6px 14px 0}}
+</style><style id="p935">.delok{display:contents}.delno{display:none}body.demo-del-no .delok{display:none}body.demo-del-no .delno{display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center}
+.act.dis{cursor:not-allowed;--bc:var(--dis-line);background:var(--dis-block);color:var(--dis-text);box-shadow:none}.act.dis .dl{font-weight:700;color:var(--dis-text)}.act.dis small{flex:1 1 100%;display:block;color:var(--dis-text);font-weight:400}.act.dis .b.ib.info{margin-left:2px;vertical-align:middle}
+.tgl935{display:flex;align-items:center;gap:8px;margin:14px 2px;font-weight:600;font-size:15px}.tgl935 input{width:20px;height:20px}/* 937 */
+.ro937{font-weight:600;font-size:16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}.ro937 small{font-weight:400;font-size:13px;color:var(--muted)}
+#p07 .rchips{display:flex;flex-wrap:wrap;gap:6px}#p07 .rc{display:inline-block;white-space:nowrap;font-size:13px;line-height:1.3;padding:3px 10px;border:1px solid #b9b3ad;border-radius:10px;background:#faf8f5;color:#2a2522}
+#p07 .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#p07 .mini .b{min-height:40px;white-space:nowrap;padding:4px 8px}
+:root{--cp-t:10px;--cp-b:14px;--cg:10px;--rowh:48px;--hdh:40px}/* 937 緊湊：共用變數（帳戶＋記一筆同值）。卡與卡間距 margin-top 12px 不動 */
+.pg .card:not(.list):not(.list-x){padding:var(--cp-t) 18px var(--cp-b);gap:var(--cg)}.pg .card>.hd{min-height:var(--hdh)}.pg .card.list>.hd,.pg .card.list-x>.hd{padding-top:8px}.pg .sub{padding:10px;gap:8px}.pg .fld{gap:4px}.pg .rw .row.sb{padding-top:6px;padding-bottom:6px;min-height:var(--rowh)}.pg .act{min-height:48px;padding-top:8px;padding-bottom:8px}.pg .content>.sl{margin-top:10px}
+/* 937 選幣別抽屜：矮、橢圓 chip（手繪幣＋字） */
+.dlg.cursheet{height:auto!important;max-height:50vh!important}.dlg.cursheet .db{overflow-y:auto;gap:8px;padding:10px 52px 12px 16px}
+.cursheet .pksearch,.cursheet .dsearch{padding:0}.cursheet .dsearch{padding:10px 52px 0 16px}.cursheet .db .pksearch .inp,.cursheet .dsearch .inp{min-height:36px;padding:4px 12px;font-size:15px}
+.b.chip.cur937{min-height:36px;padding:3px 12px 3px 6px;font-size:15px;display:inline-flex;align-items:center;gap:6px;border-radius:999px}.cur937 .ai{display:inline-flex;line-height:0}.cur937 .ai svg{width:28px;height:28px}
+.dlg.cursheet .accchips{gap:8px}
+/* 941 規則卡：白底＋細手繪框；chips 一致；生效中＝薄荷綠 */
+.sub:has(.rulehd){background:#fff;border:1.5px solid #2a2522;border-radius:var(--br)}
+.sub:has(.rulehd) .rc{background:#faf8f5;border:1px solid #b9b3ad;color:#2a2522}
+.sub:has(.rulehd) .stamp,.rulehd .stamp{background:#d9f2e2;border:1.2px solid #2a2522;color:#1c5a35;font-size:12px;padding:0 8px}
+
+/* 947 月曆日期抽屜、記繳卡費入口 */
+.b.sm.payb{min-height:36px;padding:2px 12px;font-size:14px;flex:none;white-space:nowrap}
+</style><style id="p951">
+/* 951 銀行小橢圓加手繪圖示（同選幣別 chip 版型）＋調整餘額抽屜 */
+.b.chip.bnk951{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:3px 14px 3px 8px;border-radius:999px}
+.bnk951 .ai{display:inline-flex;line-height:0}.bnk951 .ai img{width:26px;height:26px;display:block}
+.dlg.adjsheet{height:auto!important;max-height:86vh!important}
+.dlg.adjsheet>.dh{padding:12px 56px 8px}
+.dlg.adjsheet .db{padding:12px 16px 8px;gap:12px;overflow-y:auto}.dlg.adjsheet .fld{gap:6px}.adjsheet .ro{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 2px;font-size:16px}.adjsheet .ro img{width:26px;height:26px;display:block;flex:none}
+.adjsheet .fld>.lb{align-self:flex-start;position:relative;z-index:0;background:none;border-radius:0;padding:0 6px;min-height:0;font-size:14px;font-weight:700;line-height:1.3}.adjsheet .fld>.lb::before{content:"";position:absolute;z-index:-1;left:-2px;right:-4px;bottom:-1px;height:10px;background:var(--tag,var(--paint-now));opacity:.6;border-radius:8px 12px 7px 11px;transform:rotate(-.8deg)}
+.adjsheet .vv{display:flex;align-items:center;min-height:40px;padding:0 2px}.adjsheet .inl .cur{display:inline-flex;align-items:center;gap:4px;flex:none}.adjsheet .cur svg{width:28px;height:28px;display:block}.adjsheet .cur .cc{font-size:15px}
+.dlg.adjsheet .df{border-top:0;padding:4px 16px 16px}.dlg.adjsheet .df .b{flex:1}
+.adjsheet .cur{font-weight:700}.adjsheet .pv{font-size:14px;min-height:24px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.adjsheet .pv b.neg{color:#c0392b}.adjsheet .pv b.pos{color:#2f7d4f}.adjsheet .bad{color:#c0392b}
+.adjsheet .vv{font-weight:700;font-size:16px}.adjsheet .hint{font-size:13px;color:var(--muted)}
+.adjsheet .b.pri:disabled{pointer-events:none}
+</style><style id="p1348">/*title-fix-1348*/
+/* 1348 大老闆：有證券戶也要有大標（帳戶 p01 預設隱藏，這裡覆蓋） */#p01 .pagehead{display:grid!important}#p01 .pagehead,#p02 .pagehead{--t1348:1}.hd .tot{white-space:nowrap}#p03 .savebar{display:flex;gap:12px;align-items:stretch}#p03 .savebar .b{flex:1 1 0;width:auto;min-width:0;height:auto;min-height:48px}.h2w{display:flex;align-items:center}.h2w .b.ib.info{margin:0 0 0 2px!important}.gu{color:var(--exp)}.gd{color:var(--inc)}
+.a small.gl{display:block;font-size:12px;font-weight:600;text-align:right;white-space:nowrap;margin-top:2px}
+.tagu{display:inline-block;margin-left:6px;font-size:11px;font-weight:600;border-radius:8px 6px 9px 6px;padding:0 6px;background:var(--tint-sec,#cfe8f0);vertical-align:1px}
+.demo-sw{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);margin:0 2px 6px}
+.demo-sw a{color:var(--text);text-decoration:none;border:1px dashed #9a948f;border-radius:10px;padding:1px 10px}
+.demo-sw a.on{background:var(--tint-main);border-style:solid;font-weight:700}
+.hero .hint{font-weight:400}
+.card .hd .stamp{margin-left:8px;margin-right:0}
+.card>.hd .stamp+.b.ib.info{margin-left:2px;margin-right:0}
+.card>.hd .b.ib.info:last-child{margin-right:auto}
+.sn{font-size:12px;font-weight:400;color:var(--muted)}.mk{display:inline-block;font-size:11px;font-weight:600;line-height:1.5;border:var(--bw) solid var(--bc);border-radius:9px 7px 10px 7px;padding:0 6px;margin-left:4px;vertical-align:1px;color:var(--ink,#2a2522)}.mk.tw{background:var(--tint-main)}.mk.us{background:var(--tint-dng)}.nm-hd{padding:2px 0;margin-bottom:6px}.nm-hd .sn{font-size:14px}.nm-hd .mk{font-size:12px}
+.nm,.nm-hd{display:flex;align-items:baseline}.nm .mk,.nm-hd .mk{flex:0 0 38px;width:38px;box-sizing:border-box;text-align:center;margin:0 8px 0 0;padding:0}.nm-hd .mk{flex-basis:42px;width:42px}.nmt{min-width:0}.card.bk>.hd+.rw{border-top:1px solid var(--line)}
+.nm-hd .nmt{position:relative;z-index:0;padding:0 6px;line-height:1.3}.nm-hd .nmt::before{content:"";position:absolute;z-index:-1;left:-2px;right:-4px;bottom:-1px;height:12px;background:var(--paint-now);opacity:.6;border-radius:8px 12px 7px 11px;transform:rotate(-.8deg)}
+.a small.gl .gpc{display:block;margin-top:1px}
+.card.bk>.hd{position:relative;z-index:0;margin:-6px -8px 0;padding:6px 8px}.card.bk>.hd::before{content:"";position:absolute;z-index:-1;inset:2px 4px 0 4px;background:var(--tag,var(--paint-now));opacity:.42;border-radius:22px 34px 16px 30px/26px 18px 30px 20px;transform:rotate(-.4deg);pointer-events:none}.card.bk>.hd h2::before{display:none}
+</style><style id="p1353">/*1353 證券戶頁*/
+.card.bk>.hd>a.t{color:inherit;text-decoration:none}
+.nav5{font-style:normal;font-size:22px;font-weight:800;line-height:1;margin-left:4px;color:#2a2522;position:relative;top:-1px}
+.card.bk>.hd{cursor:default}
+.card.bk>.hd .tot[data-fold]{cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+.hd .tr{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;flex:none}.hd .tr .tot{margin-left:0;min-height:0!important;line-height:1.3}.hd .tr .pl{font-size:12px;color:var(--muted);font-weight:400;line-height:1.35;white-space:nowrap;padding-right:10px;margin-top:2px}.card.bk>.hd .tr .tot[data-fold]{min-height:0}
+#p05 .card.bk>.hd,#p06 .card.bk>.hd{min-height:56px}
+#p07 .savebar{display:flex;gap:12px;align-items:stretch}#p07 .savebar .b{flex:1 1 0;min-width:0}
+#p07 .inp.ro{min-height:44px}#p07 .inp.ro img{width:26px;height:26px;display:block;flex:none}#p07 .inp.ro span{font-weight:700}
+.pg .content>a.b.full{display:flex}
+
+/* 1356 群組標頭：2 欄 2 列，同列共用基線 */
+.card.bk>.hd{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;align-items:baseline}
+.card.bk>.hd>.t,.card.bk>.hd>.tr{display:contents}
+.card.bk>.hd .h2w{grid-column:1;grid-row:1;align-self:baseline;justify-self:start}
+.card.bk>.hd>.t>small{grid-column:1;grid-row:2;align-self:baseline;margin-top:2px}
+.card.bk>.hd .tr .tot{grid-column:2;grid-row:1;align-self:baseline;justify-self:end}
+.card.bk>.hd .tr .pl{grid-column:2;grid-row:2;align-self:baseline;justify-self:end;margin-top:2px}
+.card.bk>.hd .tr .pl{font-weight:600;text-align:right}
+.card.bk>.hd .tr .pl .gpc{display:block;margin-top:1px}
+/* 1357 證券戶頁頁首：靠左摘要卡 */
+#p05 .card.bk>.sumhd,#p06 .card.bk>.sumhd{display:flex;flex-direction:column;align-items:flex-start;gap:0;min-height:0;padding:10px 8px 12px 22px}
+.sumhd .sm-k{font-size:13px;color:var(--muted);font-weight:600;line-height:1.3}.sumhd .sm-k b{font-weight:600}
+.sumhd .sm-a{font-size:30px;font-weight:800;line-height:1.2;margin-top:2px;white-space:nowrap}
+.sumhd .sm-p{font-size:14px;font-weight:600;margin-top:2px;display:flex;gap:10px}
+.sumhd .sm-b{display:block;font-size:12px;color:var(--muted);font-weight:400;line-height:1.35;margin-top:4px}
+</style><style id="p1358">/*1358 總覽群組表頭：左右各 3 行、合計同字級、▾ 移到最右欄置中*/
+#p01 .card.bk>.hd{grid-template-columns:minmax(0,1fr) auto 7px;column-gap:10px;padding-right:22px}
+#p01 .card.bk>.hd>.t>small.cnt{grid-column:1;grid-row:3;align-self:baseline;margin-top:1px}
+#p01 .card.bk>.hd .tr .tot{display:contents;font-size:16px;font-weight:700;padding:0}
+#p01 .card.bk>.hd .tr .tot .tvw{grid-column:2;grid-row:1;align-self:baseline;justify-self:end;white-space:nowrap;line-height:1.5}
+#p01 .card.bk>.hd .tr .tot .tk{font-size:12px;font-weight:400;color:var(--muted)}
+#p01 .card.bk>.hd .tr .tot .tv{font-size:16px;font-weight:700}
+#p01 .card.bk>.hd .tr .tot .fd{grid-column:3;grid-row:1/4;align-self:center;justify-self:center;margin:0;font-size:16px;cursor:pointer}
+#p01 .card.bk>.hd .tr .pl{display:contents}
+#p01 .card.bk>.hd .tr .pl .gu{grid-column:2;grid-row:2;align-self:baseline;justify-self:end;font-size:12px;font-weight:600;line-height:1.35;white-space:nowrap}
+#p01 .card.bk>.hd .tr .pl .gpc{grid-column:2;grid-row:3;align-self:baseline;justify-self:end;font-size:12px;font-weight:600;line-height:1.35;margin:1px 0 0}
+</style><style id="p1359">/*1359 檔數去膠囊（純灰小字）、合計金額加大一級*/
+#p01 .card.bk>.hd>.t>small.cnt{border:0;background:none;padding:0;border-radius:0;font-size:12px;font-weight:400;line-height:1.35;color:var(--muted)}
+#p01 .card.bk>.hd .tr .tot .tv{font-size:20px;font-weight:700}
+</style><style id="p1361">/*1361 證券 設定／買賣 三頁*/
+#p08 .savebar,#p09 .savebar,#p10 .savebar{display:flex;gap:12px;align-items:stretch}#p09 .savebar .b,#p10 .savebar .b,#p08 .savebar .b{flex:1 1 0;min-width:0}
+#p10 .savebar .b.dng{flex:1 1 0}#p10 .savebar .b.pri{flex:1 1 0}
+#p09 .inp.ro,#p10 .inp.ro{min-height:44px}#p10 .inp.ro img{width:26px;height:26px;display:block;flex:none}#p10 .inp.ro span{font-weight:700}
+#p09 .conv,#p10 .conv{margin:12px 0 0;font-size:15px}#p09 .conv b,#p10 .conv b{font-size:18px}
+#p08 .sk-stk .row .t{font-weight:600}#p08 .card .col .hint{font-size:13px}
+#p08 .pick .v,#p09 .pick .v{display:flex;align-items:center}
+#p08 .b.b5-remove{display:inline-flex}
+#p08 .sp-b .b[aria-disabled=true]{opacity:.6}
+.pg .content>.conv{margin-top:12px}
+</style><style id="p1361b">/*1361-b 記錄頁*/
+.big.exp{color:var(--exp)}.big.inc{color:var(--inc)}.big.trf{color:var(--trf)}
+.rcal-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px}
+.rcal-hd .mo{flex:1;text-align:center;font-size:20px;font-weight:800}
+.rcal-hd .b.ib{width:44px;height:44px;font-size:22px;font-weight:800;line-height:1}
+.rcal-hd .b.ib[disabled]{opacity:.35;pointer-events:none}
+.rcal-sum{text-align:center;font-size:16px;font-weight:700;color:var(--exp);margin-top:-6px}
+.rcal-sum small{font-weight:400;color:var(--muted);font-size:13px;margin-right:4px}
+.rfbar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.rfbar .b.chip{min-width:0;max-width:100%;white-space:normal;text-align:center}
+.rfbar .b.link{min-height:36px;padding:2px 12px;font-size:14px}
+.rcal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.rcal .wk{text-align:center;font-size:13px;color:var(--muted);padding:2px 0}
+.rcal .cell{min-height:50px;border:2px solid transparent;border-radius:10px;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:4px 0 0;color:var(--text);font-family:inherit;cursor:pointer}
+.rcal .cell b{font-weight:400;font-size:16px;line-height:1.2}
+.rcal .cell small{font-size:10px;line-height:1.2;color:var(--exp);white-space:nowrap}
+.rcal .cell small.i{color:var(--inc)}.rcal .cell small.t{color:var(--trf)}
+.rcal .cell.today{border-color:#2a2522}
+.rcal .cell.sel{background:rgba(255,214,10,.5)}.rcal .cell.sel b{font-weight:800}
+.rcal .cell.blank{pointer-events:none}
+.rdh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.rdh .s{font-size:14px;font-weight:600;display:flex;gap:10px}
+.rdh .s .e{color:var(--exp)}.rdh .s .i{color:var(--inc)}.rdh .s .t{color:var(--trf)}
+.rfut{font-size:12px;font-weight:400;color:var(--muted);margin-left:6px}
+.row .a.exp{color:var(--exp)}.row .a.inc{color:var(--inc)}.row .a.trf{color:var(--trf)}
+.rtag{display:inline-block;font-size:11px;line-height:1.5;padding:0 7px;border-radius:999px;background:var(--fill-muted,#eee);color:var(--muted);margin-left:6px;font-weight:600;vertical-align:1px}
+.row .a small.og{display:block;font-size:11px;font-weight:400;color:var(--muted)}
+.row .t .tt{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rdet .hero .nm-hd{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:700;line-height:1.3}
+.rdet .hero .nm-hd img{width:26px;height:26px}
+.rdet .hero .big{display:block}
+.rdet .row .k{width:48px}.rdet .row .v{font-weight:600;white-space:normal;overflow:visible}
+.rdet .row .v .none{color:var(--muted);font-weight:400}
+.rdet .row .v img{width:20px;height:20px;vertical-align:-4px;margin-right:4px}
+.rdet .row .v.n{font-weight:400}
+.rph{display:flex;gap:8px;padding:6px 14px 2px;align-items:center}
+.rph .ph{width:56px;height:56px;border:1.6px solid #2a2522;border-radius:11px 9px 12px 8px;background:var(--tint-sec-lo,#eaf4f8);display:flex;align-items:center;justify-content:center}
+.rph .ph img{width:26px;height:26px}
+.rph .add{width:56px;height:56px;border:1.5px solid var(--muted);border-radius:11px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:24px;background:#fff}
+.rphn{padding:2px 14px 12px}
+#p02 .savebar{display:flex;gap:12px;align-items:stretch}#p02 .savebar .b{flex:1 1 0;min-width:0;min-height:48px}
+#p02 .edit-only{display:none}#p02.editing .edit-only{display:block}#p02.editing .view-only{display:none}
+#p02 .savebar .edit-only{display:none}#p02.editing .savebar .edit-only{display:inline-flex}#p02.editing .savebar .view-only{display:none}
+.rdet .row .rin{flex:1;min-width:0}
+.rdet .rdhint{font-size:13px;color:var(--muted);line-height:1.5;padding:0 4px}
+.rdet .act small{display:block}
+.rsh .db{gap:12px}
+.rsh .grp{font-size:13px;font-weight:700;color:var(--muted);margin:6px 0 4px}
+.rsh .fld>.lb{align-self:flex-start;position:relative;z-index:0;padding:0 6px;font-size:14px;font-weight:700;line-height:1.3}
+.rsh .fld>.lb::before{content:"";position:absolute;z-index:-1;left:-2px;right:-4px;bottom:-1px;height:10px;background:var(--paint-now);opacity:.6;border-radius:8px 12px 7px 11px;transform:rotate(-.8deg)}
+.dlg.rsh{height:auto!important;max-height:86vh!important}
+.dlg.rsh>.dh{padding:12px 56px 8px}
+.dlg.rsh .df{border-top:0;padding:4px 16px 16px}
+.dlg.rsh .accx{position:absolute;right:10px;top:10px;z-index:2}
+.rsh .b.chip.accchip img{width:26px;height:26px}
+.t920{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#2a2522;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:300;max-width:90vw}
+</style></head><body><div id="layer"></div><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ic-trend-bars" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(1.8 1.8)" d="M5.9 6.1C6.8 5.2 10.0 5.9 11.7 6.0C13.5 6.0 14.8 6.1 16.3 6.1C17.8 6.1 19.2 6.0 21.0 6.0C22.7 6.1 25.1 6.5 26.8 6.4C28.4 6.4 29.6 5.7 31.1 5.7C32.7 5.7 34.4 6.5 36.3 6.4C38.1 6.4 41.2 4.5 42.3 5.4C43.3 6.3 42.7 9.9 42.7 11.8C42.7 13.6 42.4 15.0 42.2 16.4C42.0 17.9 41.5 19.2 41.5 20.7C41.5 22.3 42.0 24.2 42.0 26.0C42.0 27.7 41.7 29.5 41.6 31.4C41.5 33.2 41.3 35.0 41.3 36.8C41.4 38.7 42.7 41.6 41.9 42.5C41.2 43.4 38.6 42.2 36.9 42.2C35.2 42.2 33.4 42.3 31.7 42.2C30.0 42.1 28.1 41.6 26.5 41.7C24.9 41.8 23.8 42.6 22.1 42.7C20.5 42.8 18.6 42.5 16.8 42.3C14.9 42.1 12.7 41.8 10.9 41.6C9.0 41.5 6.5 42.2 5.7 41.4C5.0 40.6 6.2 38.4 6.4 36.7C6.5 35.1 6.4 33.2 6.5 31.6C6.5 29.9 6.8 28.8 6.6 27.1C6.4 25.3 5.3 22.8 5.3 21.0C5.3 19.2 6.3 17.9 6.6 16.2C6.8 14.6 6.8 12.7 6.7 11.0C6.6 9.3 5.1 6.9 5.9 6.1Z" fill="#8fc9da" stroke="none"/><path transform="translate(1.2 1.5)" d="M10.4 32.2C11.0 30.7 13.7 29.1 14.9 27.7C16.1 26.3 16.3 23.9 17.4 23.8C18.5 23.6 20.6 26.0 21.6 26.9C22.7 27.7 22.7 29.0 23.5 28.6C24.3 28.3 25.3 25.9 26.4 24.6C27.6 23.4 29.3 22.2 30.4 21.0C31.5 19.9 32.2 18.8 33.1 17.7C33.9 16.6 35.2 14.1 35.6 14.3C36.0 14.5 35.5 17.3 35.5 18.8C35.5 20.3 35.4 21.6 35.5 23.1C35.5 24.5 35.4 25.9 35.6 27.5C35.8 29.1 36.6 31.1 36.7 32.8C36.7 34.5 36.7 36.9 35.7 37.5C34.7 38.2 32.1 36.9 30.6 36.9C29.1 36.8 28.2 37.1 26.5 37.2C24.8 37.3 22.3 37.8 20.4 37.7C18.6 37.6 17.1 36.8 15.6 36.7C14.1 36.5 12.2 37.5 11.4 36.8C10.5 36.0 9.8 33.7 10.4 32.2Z" fill="#ffd60a" stroke="none"/><path transform="translate(1.2 -1.0)" d="M39.9 13.4C39.9 13.9 39.5 15.3 39.2 15.9C38.9 16.6 38.7 17.1 38.3 17.4C37.8 17.8 37.2 17.9 36.8 18.0C36.3 18.1 36.3 18.1 35.7 18.1C35.2 18.0 34.1 18.3 33.5 17.8C32.8 17.3 32.0 15.9 31.8 15.3C31.6 14.8 32.4 15.0 32.4 14.4C32.4 13.8 31.6 12.3 31.9 11.7C32.1 11.2 33.3 11.5 33.7 11.3C34.2 11.1 34.0 10.7 34.6 10.5C35.3 10.3 36.8 10.1 37.5 10.1C38.1 10.0 38.2 9.7 38.5 10.2C38.8 10.6 38.9 12.3 39.1 12.8C39.4 13.4 39.9 12.9 39.9 13.4Z" fill="#ff8a7a" stroke="none"/><path d="M5.7 6.2C6.5 5.4 9.1 6.4 10.9 6.4C12.7 6.3 14.7 5.8 16.4 5.8C18.1 5.8 19.5 6.3 21.1 6.2C22.7 6.2 24.3 5.7 26.1 5.7C27.9 5.7 30.0 6.4 31.8 6.4C33.6 6.4 35.2 5.9 37.0 5.8C38.8 5.6 41.7 4.8 42.5 5.7C43.2 6.5 41.6 9.2 41.5 10.9C41.4 12.6 41.9 14.1 41.9 15.8C42.0 17.5 41.6 19.6 41.6 21.3C41.7 23.0 42.0 24.4 42.1 26.2C42.1 28.0 41.8 30.3 41.8 32.1C41.9 34.0 42.5 35.4 42.5 37.0C42.6 38.7 43.2 41.3 42.2 42.1C41.2 42.8 38.3 41.4 36.5 41.5C34.6 41.5 32.8 42.3 31.2 42.5C29.6 42.6 28.5 42.6 26.8 42.5C25.1 42.5 22.7 42.2 20.9 42.1C19.1 42.1 17.9 42.2 16.3 42.3C14.6 42.3 12.7 42.6 10.9 42.5C9.2 42.5 6.3 42.9 5.5 42.1C4.8 41.2 6.1 39.0 6.3 37.3C6.4 35.6 6.3 33.6 6.3 31.9C6.3 30.2 6.4 28.7 6.3 27.0C6.3 25.3 5.8 23.4 5.8 21.6C5.9 19.9 6.4 18.4 6.4 16.7C6.5 15.0 6.0 13.2 5.9 11.5C5.8 9.7 4.9 7.1 5.7 6.2Z" stroke="#2a2522" stroke-width="2.9"/><path d="M6.4 6.1C7.3 5.2 9.6 5.9 11.3 5.9C12.9 5.9 14.8 6.1 16.4 6.1C18.0 6.2 19.2 6.1 21.0 6.2C22.8 6.2 25.3 6.5 27.1 6.4C28.9 6.4 30.3 5.9 32.0 5.9C33.6 5.8 35.5 6.0 37.1 6.1C38.8 6.2 41.2 5.5 41.9 6.4C42.7 7.3 41.6 9.7 41.5 11.4C41.5 13.1 41.4 14.8 41.5 16.4C41.6 18.0 41.9 19.4 42.0 21.1C42.1 22.8 42.2 24.7 42.2 26.6C42.2 28.4 42.2 30.6 42.1 32.2C42.0 33.8 41.8 34.6 41.7 36.3C41.7 38.0 42.6 41.3 41.8 42.2C40.9 43.1 38.1 41.6 36.5 41.6C34.9 41.6 33.8 42.0 32.2 42.2C30.5 42.3 28.3 42.4 26.5 42.4C24.7 42.4 23.0 42.3 21.2 42.2C19.5 42.1 17.6 41.9 16.0 41.9C14.3 42.0 13.1 42.5 11.5 42.5C9.9 42.4 7.3 42.8 6.4 41.9C5.5 40.9 6.2 38.3 6.1 36.7C6.0 35.0 5.6 33.3 5.6 31.7C5.6 30.1 6.3 28.6 6.4 27.0C6.5 25.3 6.3 23.8 6.2 21.9C6.1 20.1 5.8 17.8 5.8 15.9C5.7 14.1 5.8 12.5 5.9 10.9C6.1 9.3 5.5 6.9 6.4 6.1Z" stroke="#2a2522" stroke-width="1.5" opacity=".9"/><path d="M10.7 31.9C11.3 31.3 13.5 29.2 14.6 28.0C15.8 26.7 16.6 24.6 17.8 24.4C18.9 24.1 20.6 25.8 21.5 26.4C22.5 27.1 22.6 28.8 23.5 28.5C24.5 28.2 26.3 25.9 27.4 24.7C28.5 23.6 29.3 22.7 30.2 21.6C31.1 20.5 31.9 19.4 32.8 18.1C33.7 16.7 35.0 14.3 35.5 13.6" stroke="#2a2522" stroke-width="3.3"/><path d="M11.0 31.5C11.6 30.8 13.8 29.0 14.9 27.7C16.0 26.4 16.6 23.7 17.6 23.5C18.7 23.3 20.1 25.5 21.1 26.4C22.2 27.4 23.1 29.3 24.1 29.2C25.2 29.1 26.3 27.1 27.3 25.8C28.3 24.4 29.3 22.6 30.2 21.2C31.1 19.8 32.1 18.6 33.0 17.4C33.8 16.2 35.0 14.5 35.5 14.0" stroke="#2a2522" stroke-width="1.5" opacity=".9"/><path d="M29.7 13.1C30.7 13.3 34.8 12.6 35.7 13.8C36.7 15.1 35.7 19.4 35.7 20.5" stroke="#2a2522" stroke-width="3.3"/><path d="M29.6 13.8C30.7 13.9 34.8 13.3 35.9 14.3C36.9 15.4 35.9 19.1 35.9 20.0" stroke="#2a2522" stroke-width="1.5" opacity=".9"/></g></symbol><symbol id="ic-tab-accounts" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(1.8 1.8)" d="M6.0 14.2C6.8 13.1 9.8 13.6 11.4 13.5C13.0 13.4 14.0 13.7 15.6 13.8C17.2 14.0 19.2 14.4 21.1 14.4C23.0 14.5 25.1 14.2 26.8 14.1C28.6 14.1 30.2 14.3 31.8 14.2C33.4 14.2 34.7 13.9 36.4 13.9C38.0 14.0 40.7 13.6 41.5 14.6C42.4 15.6 41.4 18.1 41.4 19.8C41.4 21.6 41.3 23.4 41.4 25.1C41.5 26.8 41.6 28.4 41.8 30.1C42.0 31.7 42.5 33.0 42.5 34.9C42.4 36.8 42.3 40.7 41.4 41.6C40.5 42.5 38.4 40.4 36.9 40.4C35.4 40.4 34.2 41.5 32.4 41.6C30.6 41.7 27.9 41.0 26.0 40.9C24.1 40.7 22.5 40.8 20.9 40.7C19.3 40.7 18.0 40.6 16.5 40.5C14.9 40.5 13.2 40.2 11.4 40.4C9.6 40.5 6.5 42.3 5.5 41.4C4.6 40.6 5.8 37.4 5.9 35.5C6.0 33.6 6.1 32.1 6.1 30.2C6.1 28.3 5.8 25.8 5.8 24.1C5.9 22.5 6.3 21.7 6.3 20.1C6.3 18.4 5.1 15.3 6.0 14.2Z" fill="#ff8a7a" stroke="none"/><path transform="translate(-1.2 -1.2)" d="M10.7 14.2C10.5 13.9 12.8 12.9 14.2 12.4C15.6 11.9 17.7 11.9 19.1 11.4C20.5 10.9 21.3 9.9 22.7 9.4C24.0 8.9 25.8 8.8 27.4 8.4C29.0 8.0 31.8 6.0 32.4 7.0C33.1 8.0 32.3 13.3 31.3 14.5C30.3 15.6 28.2 14.1 26.4 14.0C24.6 13.9 22.5 13.8 20.6 13.9C18.8 14.0 17.0 14.3 15.3 14.4C13.7 14.4 10.9 14.6 10.7 14.2Z" fill="#ffd60a" stroke="none"/><path transform="translate(1.4 1.4)" d="M27.4 22.1C28.2 21.4 30.7 22.3 32.2 22.3C33.8 22.2 35.1 21.7 36.7 21.7C38.3 21.7 41.0 21.3 41.8 22.2C42.6 23.1 41.4 25.4 41.4 26.9C41.3 28.5 42.3 30.7 41.6 31.7C40.9 32.6 38.8 32.5 37.3 32.6C35.8 32.8 34.3 32.6 32.6 32.6C31.0 32.6 28.3 33.6 27.5 32.6C26.7 31.6 27.8 28.3 27.8 26.6C27.8 24.8 26.7 22.8 27.4 22.1Z" fill="#8fc9da" stroke="none"/><path d="M6.3 14.5C7.0 13.4 8.9 13.8 10.6 13.7C12.3 13.6 14.8 13.9 16.6 13.8C18.3 13.8 19.6 13.4 21.1 13.5C22.7 13.5 24.2 13.9 26.1 14.1C27.9 14.3 30.4 14.7 32.2 14.5C34.0 14.4 35.3 13.5 36.9 13.5C38.5 13.4 40.9 13.3 41.8 14.3C42.7 15.3 42.4 17.8 42.4 19.6C42.3 21.3 41.8 23.0 41.7 24.8C41.6 26.6 42.0 28.5 42.0 30.3C42.0 32.2 41.7 34.4 41.7 36.1C41.8 37.8 43.3 39.7 42.4 40.6C41.6 41.5 38.5 41.3 36.6 41.4C34.8 41.6 33.1 41.5 31.5 41.5C29.8 41.5 28.2 41.3 26.6 41.2C25.0 41.1 23.4 40.8 21.7 40.7C19.9 40.6 17.8 40.6 16.0 40.7C14.3 40.8 13.1 41.1 11.3 41.2C9.6 41.3 6.5 42.4 5.6 41.4C4.7 40.4 5.9 37.1 5.9 35.3C6.0 33.5 5.9 32.5 5.9 30.7C6.0 29.0 6.0 26.7 6.1 24.9C6.2 23.1 6.4 21.7 6.5 19.9C6.5 18.2 5.6 15.5 6.3 14.5Z" stroke="#2a2522" stroke-width="2.9"/><path d="M6.3 13.9C7.1 13.1 9.5 14.4 11.2 14.4C13.0 14.5 14.9 14.2 16.6 14.1C18.3 14.0 19.6 13.9 21.3 13.9C23.0 13.9 25.2 14.0 26.8 14.1C28.5 14.1 29.4 14.2 31.2 14.2C32.9 14.3 35.4 14.3 37.3 14.3C39.2 14.4 41.6 13.6 42.4 14.5C43.2 15.3 42.1 18.1 42.0 19.7C41.9 21.4 41.9 22.6 41.9 24.4C41.8 26.1 41.7 28.1 41.8 30.0C41.9 31.9 42.4 34.0 42.5 35.8C42.5 37.7 43.1 40.3 42.0 41.1C41.0 42.0 38.1 41.1 36.4 41.0C34.8 41.0 33.6 40.9 31.9 40.9C30.2 40.9 28.1 40.8 26.3 40.9C24.5 41.0 23.0 41.3 21.2 41.2C19.5 41.1 17.6 40.5 15.9 40.5C14.2 40.6 12.5 41.1 10.9 41.2C9.3 41.3 7.0 42.1 6.3 41.2C5.5 40.2 6.6 37.3 6.5 35.5C6.3 33.6 5.6 32.0 5.5 30.2C5.4 28.4 5.8 26.3 5.9 24.4C6.1 22.6 6.1 21.0 6.2 19.2C6.2 17.5 5.4 14.7 6.3 13.9Z" stroke="#2a2522" stroke-width="1.5" opacity=".9"/><path d="M9.7 13.8C9.5 13.4 13.4 12.5 14.9 12.1C16.4 11.6 17.3 11.3 18.6 11.0C20.0 10.6 21.4 10.1 22.9 9.7C24.3 9.4 25.8 9.3 27.3 8.9C28.8 8.4 31.3 6.4 32.0 7.2C32.7 8.1 32.5 12.8 31.6 14.0C30.7 15.2 28.4 14.4 26.6 14.4C24.8 14.4 22.5 14.0 20.7 14.0C18.9 14.0 17.7 14.4 15.9 14.4C14.1 14.3 9.9 14.2 9.7 13.8Z" stroke="#2a2522" stroke-width="2.9"/><path d="M9.7 14.0C9.6 13.9 13.1 12.9 14.7 12.5C16.2 12.0 17.5 11.8 19.0 11.4C20.5 10.9 22.3 10.4 23.7 9.9C25.2 9.3 26.4 8.7 27.8 8.2C29.2 7.7 31.6 5.9 32.3 6.8C33.0 7.7 33.0 12.7 32.0 13.8C31.0 15.0 28.2 13.6 26.3 13.6C24.4 13.6 22.5 14.1 20.7 14.0C18.9 14.0 17.1 13.5 15.2 13.5C13.4 13.5 9.8 14.2 9.7 14.0Z" stroke="#2a2522" stroke-width="1.5" opacity=".9"/><path d="M28.3 21.8C29.2 21.0 31.7 22.0 33.1 22.1C34.6 22.2 35.7 22.5 37.2 22.4C38.8 22.4 41.7 21.0 42.4 21.8C43.2 22.6 41.6 25.4 41.6 27.2C41.6 28.9 43.0 31.3 42.4 32.1C41.7 32.9 39.2 32.0 37.6 31.9C36.0 31.8 34.4 31.7 32.8 31.7C31.2 31.7 28.7 32.7 27.9 31.9C27.1 31.1 27.8 28.6 27.9 26.9C27.9 25.2 27.5 22.6 28.3 21.8Z" stroke="#2a2522" stroke-width="2.9"/><path d="M28.3 21.6C29.1 20.8 30.8 21.7 32.3 21.7C33.9 21.8 36.3 21.9 37.9 22.0C39.4 22.1 40.7 21.5 41.5 22.4C42.3 23.3 42.4 25.7 42.4 27.4C42.5 29.0 42.7 31.6 41.8 32.3C41.0 33.0 38.6 31.6 37.1 31.6C35.7 31.6 34.6 32.2 33.1 32.4C31.5 32.5 28.6 33.3 27.7 32.4C26.8 31.5 27.4 28.6 27.5 26.8C27.6 25.0 27.5 22.5 28.3 21.6Z" stroke="#2a2522" stroke-width="1.5" opacity=".9"/><path d="M35.1 26.9C35.1 27.2 35.0 27.7 34.8 27.9C34.6 28.1 34.2 28.1 34.0 28.1C33.7 28.1 33.3 28.0 33.1 27.8C32.9 27.6 32.9 27.3 32.9 27.0C32.9 26.8 32.9 26.4 33.1 26.2C33.2 26.0 33.7 25.8 34.0 25.8C34.3 25.8 34.7 26.0 34.9 26.2C35.0 26.4 35.1 26.6 35.1 26.9Z" stroke="#2a2522" stroke-width="2.9"/></g></symbol><symbol id="ic-tab-records" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(-1.6 1.8)" d="M7.7 5.3C8.7 4.5 11.9 5.6 13.7 5.5C15.4 5.4 16.7 4.8 18.4 4.6C20.0 4.5 21.8 4.6 23.7 4.6C25.6 4.6 28.0 4.5 29.9 4.5C31.8 4.5 34.2 3.6 35.0 4.6C35.8 5.6 34.6 8.3 34.7 10.2C34.8 12.0 35.5 14.0 35.5 15.7C35.4 17.4 34.5 18.7 34.3 20.5C34.2 22.4 34.3 24.8 34.5 26.7C34.7 28.5 35.3 30.1 35.4 31.9C35.6 33.6 35.4 35.3 35.5 37.1C35.5 38.8 36.7 41.5 35.6 42.4C34.6 43.3 31.2 42.5 29.3 42.5C27.4 42.5 25.9 42.5 24.2 42.4C22.5 42.3 20.7 42.0 18.9 41.9C17.1 41.8 15.1 42.0 13.2 41.9C11.4 41.8 8.5 42.3 7.7 41.5C6.9 40.7 8.3 38.8 8.4 37.1C8.6 35.5 8.7 33.5 8.7 31.7C8.6 29.9 8.3 28.3 8.1 26.5C7.9 24.7 7.5 23.0 7.5 21.1C7.5 19.2 7.9 16.9 7.9 15.1C7.9 13.3 7.6 12.0 7.6 10.3C7.5 8.7 6.7 6.1 7.7 5.3Z" fill="#8fc9da" stroke="none"/><path transform="translate(2.0 1.2)" d="M42.7 32.9C42.8 33.7 43.1 34.5 42.9 35.2C42.6 36.0 41.8 37.0 41.3 37.6C40.9 38.3 40.6 38.7 40.1 39.3C39.6 39.8 38.9 40.5 38.3 41.0C37.6 41.6 36.5 42.3 35.9 42.6C35.4 42.9 35.5 42.6 34.8 42.8C34.2 42.9 33.1 43.7 32.1 43.5C31.1 43.4 29.5 42.2 28.8 41.8C28.1 41.5 28.3 42.2 27.7 41.7C27.2 41.3 26.3 39.7 25.7 39.2C25.1 38.6 24.3 38.7 24.0 38.2C23.7 37.6 24.1 36.6 23.8 35.8C23.6 35.0 22.7 34.3 22.6 33.5C22.5 32.7 22.9 31.7 23.1 30.9C23.3 30.2 23.2 29.7 23.6 29.0C24.1 28.3 25.1 27.4 25.7 26.7C26.2 26.0 26.3 25.4 26.9 24.9C27.6 24.5 28.8 24.0 29.6 23.8C30.3 23.5 30.9 23.6 31.6 23.4C32.3 23.2 33.2 22.7 34.0 22.8C34.7 22.9 35.4 23.6 36.1 23.9C36.8 24.2 37.5 23.9 38.1 24.4C38.8 24.8 39.2 25.9 39.9 26.6C40.5 27.2 41.6 27.8 41.9 28.4C42.3 29.1 41.9 29.8 42.1 30.5C42.2 31.3 42.5 32.2 42.7 32.9Z" fill="#ffd60a" stroke="none"/><path d="M7.8 4.6C8.6 3.8 11.1 5.5 12.9 5.5C14.6 5.6 16.5 4.9 18.4 4.8C20.2 4.7 22.2 5.1 23.9 5.1C25.7 5.1 27.3 4.9 29.1 5.0C31.0 5.0 34.0 4.5 34.9 5.4C35.7 6.2 34.4 8.3 34.5 10.1C34.5 11.9 34.9 14.3 35.0 16.1C35.1 17.9 35.0 19.2 35.0 20.8C35.1 22.5 35.3 24.2 35.2 25.9C35.1 27.7 34.4 29.6 34.5 31.4C34.5 33.3 35.4 35.2 35.5 37.0C35.5 38.8 35.6 41.4 34.7 42.2C33.8 43.0 31.7 41.8 30.0 41.7C28.2 41.7 26.2 41.8 24.3 41.8C22.4 41.8 20.4 41.8 18.5 41.8C16.6 41.8 14.9 41.8 13.1 41.8C11.2 41.9 8.4 42.7 7.5 41.9C6.6 41.1 7.4 38.8 7.5 37.0C7.6 35.2 8.0 32.7 8.1 30.9C8.2 29.0 8.3 27.5 8.3 25.8C8.3 24.1 8.1 22.7 8.0 20.9C7.9 19.2 7.8 17.2 7.8 15.3C7.8 13.5 7.9 11.7 7.9 9.9C7.9 8.1 7.0 5.3 7.8 4.6Z" stroke="#2a2522" stroke-width="2.9"/><path d="M8.4 4.6C9.4 3.7 12.1 4.6 13.8 4.7C15.5 4.7 16.9 4.9 18.6 4.9C20.2 4.9 21.9 4.6 23.7 4.6C25.5 4.6 27.5 4.8 29.4 4.9C31.4 5.1 34.6 4.6 35.4 5.5C36.3 6.4 34.6 8.6 34.5 10.3C34.4 12.1 34.5 14.1 34.6 15.9C34.6 17.7 34.7 19.7 34.8 21.3C34.9 22.9 35.1 24.1 35.0 25.7C35.0 27.4 34.4 29.4 34.5 31.2C34.5 32.9 35.3 34.5 35.4 36.3C35.5 38.1 36.0 40.9 35.0 41.9C34.0 42.9 31.3 42.3 29.4 42.3C27.6 42.4 25.6 42.2 23.9 42.2C22.1 42.3 20.7 42.4 19.0 42.5C17.2 42.5 15.3 42.5 13.4 42.5C11.6 42.4 8.8 43.0 7.9 42.1C7.1 41.2 8.0 38.9 8.1 37.1C8.2 35.2 8.5 32.8 8.4 31.0C8.3 29.2 7.6 27.9 7.6 26.2C7.6 24.5 8.3 22.6 8.3 20.9C8.4 19.2 7.9 17.9 7.8 16.1C7.7 14.2 7.7 11.7 7.8 9.8C7.9 7.9 7.4 5.4 8.4 4.6Z" stroke="#2a2522" stroke-width="1.5" opacity=".9"/><path d="M12.5 11.5C13.6 11.5 16.9 11.4 18.9 11.6C20.9 11.7 22.6 12.3 24.6 12.4C26.5 12.5 29.6 12.4 30.5 12.3" stroke="#2a2522" stroke-width="2.9"/><path d="M12.9 12.1C13.9 12.2 17.2 12.2 19.0 12.2C20.9 12.3 22.3 12.4 24.1 12.3C25.9 12.2 28.7 11.9 29.6 11.8" stroke="#2a2522" stroke-width="1.5" opacity=".9"/><path d="M13.5 18.0C14.4 18.0 16.6 18.4 18.4 18.3C20.2 18.2 22.4 17.6 24.3 17.5C26.1 17.4 28.6 17.7 29.5 17.7" stroke="#2a2522" stroke-width="2.9"/><path d="M12.8 18.5C13.7 18.5 16.4 18.5 18.4 18.4C20.4 18.3 22.7 17.9 24.7 17.9C26.7 17.9 29.6 18.2 30.5 18.3" stroke="#2a2522" stroke-width="1.5" opacity=".9"/><path d="M13.0 23.7C13.7 23.9 15.9 24.5 17.5 24.4C19.0 24.4 21.3 23.8 22.0 23.7" stroke="#2a2522" stroke-width="2.9"/><path d="M12.9 24.0C13.6 24.0 15.7 24.0 17.2 24.1C18.6 24.1 20.8 24.3 21.5 24.4" stroke="#2a2522" stroke-width="1.5" opacity=".9"/><path d="M42.8 32.8C42.8 33.5 42.9 34.5 42.8 35.3C42.6 36.1 42.5 36.9 42.1 37.6C41.7 38.4 41.1 39.2 40.5 39.8C39.9 40.5 39.2 41.0 38.5 41.4C37.9 41.8 37.3 42.1 36.6 42.3C36.0 42.5 35.3 42.6 34.5 42.6C33.7 42.7 32.8 42.8 32.0 42.7C31.2 42.6 30.5 42.4 29.7 42.1C28.8 41.9 27.7 41.7 27.1 41.2C26.4 40.8 26.3 40.1 25.8 39.5C25.3 38.9 24.6 38.4 24.1 37.7C23.7 37.0 23.4 36.2 23.1 35.4C22.9 34.6 22.7 33.8 22.7 33.0C22.8 32.2 23.2 31.3 23.4 30.5C23.7 29.7 23.6 28.8 24.0 28.1C24.3 27.4 25.0 26.9 25.6 26.3C26.2 25.8 27.0 25.3 27.6 24.9C28.2 24.5 28.5 24.2 29.2 23.9C30.0 23.6 31.2 23.4 32.1 23.3C32.9 23.1 33.6 23.1 34.4 23.2C35.2 23.3 36.0 23.5 36.7 23.8C37.4 24.0 38.1 24.2 38.7 24.6C39.3 25.1 39.7 25.9 40.3 26.5C40.8 27.1 41.5 27.4 41.9 28.1C42.3 28.8 42.6 29.9 42.8 30.7C42.9 31.5 42.8 32.0 42.8 32.8Z" stroke="#2a2522" stroke-width="2.9"/><path d="M43.0 33.2C43.0 33.9 43.1 34.6 42.9 35.3C42.8 36.1 42.4 36.9 42.0 37.6C41.6 38.4 41.0 39.0 40.5 39.6C40.0 40.2 39.6 40.8 38.9 41.2C38.3 41.6 37.6 41.9 36.8 42.3C36.0 42.6 35.1 43.1 34.3 43.2C33.5 43.3 32.8 43.0 31.9 42.9C31.1 42.7 30.0 42.6 29.2 42.3C28.4 42.1 27.9 41.8 27.3 41.4C26.7 41.0 26.2 40.6 25.7 39.9C25.2 39.3 24.5 38.3 24.1 37.6C23.7 36.9 23.6 36.3 23.3 35.5C23.1 34.7 22.8 33.7 22.7 32.8C22.7 32.0 22.9 31.2 23.1 30.5C23.3 29.8 23.6 29.3 24.0 28.6C24.4 28.0 24.8 27.3 25.3 26.6C25.9 26.0 26.5 25.1 27.2 24.6C27.9 24.1 29.0 23.7 29.7 23.4C30.5 23.1 30.9 22.9 31.6 22.9C32.3 22.8 33.1 22.9 33.9 23.0C34.7 23.1 35.6 23.1 36.4 23.4C37.1 23.8 37.7 24.4 38.4 24.9C39.0 25.3 39.6 25.6 40.2 26.2C40.8 26.8 41.5 27.8 41.9 28.6C42.3 29.3 42.6 30.0 42.8 30.7C43.0 31.5 43.0 32.4 43.0 33.2Z" stroke="#2a2522" stroke-width="1.5" opacity=".9"/><path d="M33.0 26.6C33.0 28.9 33.1 38.1 33.1 40.4" stroke="#2a2522" stroke-width="2.6"/><path d="M36.3 29.6C35.8 29.4 34.4 28.3 33.5 28.4C32.6 28.5 31.0 29.4 30.7 30.1C30.3 30.8 30.9 32.0 31.2 32.6C31.6 33.1 32.3 33.1 33.0 33.3C33.7 33.6 35.0 33.7 35.6 34.2C36.1 34.8 36.6 36.0 36.2 36.7C35.8 37.4 34.4 38.4 33.4 38.4C32.3 38.5 30.7 37.3 30.1 37.0" stroke="#2a2522" stroke-width="2.6"/></g></symbol><symbol id="ic-tab-more" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(1.4 1.4)" d="M14.0 24.3C14.0 25.1 14.6 26.2 14.4 26.8C14.2 27.3 13.1 27.2 12.6 27.6C12.2 28.1 12.1 29.0 11.5 29.4C10.8 29.8 9.5 29.8 8.7 29.9C7.9 29.9 7.4 29.9 6.7 29.6C6.0 29.2 4.9 28.2 4.5 27.6C4.1 27.0 4.6 26.5 4.4 25.9C4.1 25.4 3.1 25.2 3.1 24.4C3.0 23.7 3.7 22.1 4.0 21.4C4.4 20.7 4.7 20.7 5.1 20.3C5.5 19.9 5.8 19.4 6.4 19.0C6.9 18.7 7.8 18.3 8.5 18.2C9.2 18.1 9.7 18.1 10.6 18.4C11.4 18.7 12.9 19.3 13.6 19.9C14.3 20.5 14.8 21.0 14.9 21.8C14.9 22.5 14.1 23.5 14.0 24.3Z" fill="#8fc9da" stroke="none"/><path transform="translate(1.4 1.4)" d="M29.2 23.6C29.3 24.2 30.0 25.1 29.7 25.8C29.4 26.6 28.1 27.6 27.6 28.1C27.1 28.6 27.3 28.7 26.7 28.9C26.2 29.1 25.2 29.3 24.4 29.4C23.6 29.5 22.6 29.5 21.9 29.3C21.3 29.1 21.2 28.8 20.7 28.3C20.1 27.9 19.2 27.4 18.8 26.6C18.4 25.9 18.1 24.6 18.2 23.8C18.3 23.1 19.1 22.6 19.5 21.9C19.8 21.2 19.9 20.3 20.4 19.8C20.9 19.3 21.9 19.1 22.4 19.0C23.0 18.9 23.0 19.1 23.6 19.0C24.3 18.9 25.4 18.5 26.1 18.6C26.8 18.7 27.2 18.9 27.6 19.5C28.1 20.1 28.5 21.4 28.8 22.1C29.0 22.8 29.0 23.0 29.2 23.6Z" fill="#ffd60a" stroke="none"/><path transform="translate(1.4 1.4)" d="M44.4 24.6C44.2 25.3 43.6 25.0 43.5 25.6C43.4 26.3 43.9 27.7 43.6 28.4C43.3 29.1 42.2 29.5 41.4 29.8C40.7 30.1 39.8 30.1 39.0 30.1C38.3 30.1 37.5 30.1 36.8 29.7C36.0 29.4 34.9 28.4 34.4 27.9C34.0 27.3 34.1 27.2 33.9 26.6C33.7 26.0 33.2 25.1 33.3 24.3C33.4 23.5 34.3 22.6 34.5 21.7C34.7 20.9 34.1 19.9 34.6 19.4C35.1 18.9 36.7 19.0 37.4 18.8C38.1 18.6 38.3 18.5 38.8 18.4C39.4 18.4 40.0 18.2 40.6 18.4C41.2 18.6 41.9 19.2 42.6 19.7C43.3 20.2 44.4 20.7 44.7 21.5C45.0 22.3 44.6 23.9 44.4 24.6Z" fill="#ff8a7a" stroke="none"/><path d="M14.7 24.2C14.7 24.9 14.6 25.3 14.3 25.9C14.0 26.5 13.6 27.5 13.0 28.0C12.5 28.5 11.6 28.7 11.0 28.9C10.3 29.2 9.9 29.6 9.2 29.6C8.5 29.6 7.4 29.4 6.7 29.1C5.9 28.9 5.3 28.7 4.9 28.1C4.4 27.6 4.0 26.6 3.8 25.9C3.6 25.2 3.6 24.5 3.6 23.8C3.6 23.0 3.4 22.2 3.7 21.6C4.0 20.9 4.7 20.3 5.2 19.8C5.7 19.3 6.2 18.8 6.9 18.6C7.5 18.4 8.3 18.5 9.0 18.5C9.7 18.5 10.5 18.6 11.2 18.8C11.8 19.0 12.4 19.5 13.0 20.0C13.5 20.5 13.9 20.9 14.2 21.6C14.5 22.3 14.7 23.5 14.7 24.2Z" stroke="#2a2522" stroke-width="2.9"/><path d="M14.6 23.8C14.7 24.6 14.7 25.8 14.4 26.4C14.1 27.1 13.2 27.3 12.7 27.7C12.2 28.2 11.9 28.9 11.3 29.2C10.6 29.5 9.4 29.7 8.7 29.7C8.0 29.7 7.8 29.4 7.1 29.1C6.5 28.8 5.5 28.5 4.9 28.0C4.4 27.5 4.4 26.7 4.1 26.0C3.8 25.3 3.3 24.5 3.3 23.8C3.3 23.1 3.6 22.5 3.9 21.8C4.2 21.2 4.4 20.5 4.9 20.0C5.3 19.5 5.8 19.0 6.6 18.7C7.3 18.5 8.6 18.4 9.3 18.5C10.0 18.5 10.4 18.8 11.0 19.1C11.6 19.3 12.4 19.5 12.9 19.9C13.4 20.3 13.6 21.0 13.9 21.6C14.2 22.3 14.5 23.0 14.6 23.8Z" stroke="#2a2522" stroke-width="1.5" opacity=".9"/><path d="M29.4 23.9C29.3 24.6 29.4 25.5 29.1 26.2C28.9 26.9 28.4 27.6 27.9 28.1C27.4 28.6 26.7 28.9 26.0 29.1C25.3 29.3 24.7 29.4 24.0 29.4C23.2 29.4 22.3 29.2 21.7 29.0C21.1 28.7 20.6 28.2 20.2 27.7C19.7 27.3 19.2 26.6 18.9 26.0C18.6 25.4 18.5 24.7 18.5 24.1C18.5 23.5 18.5 22.8 18.7 22.1C19.0 21.4 19.7 20.6 20.1 20.1C20.6 19.5 21.0 19.1 21.6 18.8C22.2 18.5 23.1 18.3 23.9 18.4C24.7 18.4 25.8 18.8 26.4 19.0C27.0 19.3 27.2 19.7 27.7 20.1C28.2 20.6 29.2 21.3 29.4 21.9C29.7 22.5 29.4 23.1 29.4 23.9Z" stroke="#2a2522" stroke-width="2.9"/><path d="M29.4 24.2C29.4 25.0 29.3 25.8 29.1 26.4C28.9 27.1 28.6 27.7 28.2 28.2C27.7 28.6 27.1 28.7 26.4 28.9C25.7 29.1 25.0 29.5 24.2 29.5C23.4 29.5 22.3 29.4 21.6 29.1C21.0 28.8 20.6 28.1 20.1 27.7C19.6 27.2 19.1 26.9 18.8 26.3C18.5 25.7 18.4 24.7 18.4 24.0C18.4 23.3 18.5 22.8 18.7 22.1C19.0 21.5 19.3 20.8 19.9 20.1C20.4 19.5 21.2 18.8 21.9 18.5C22.7 18.2 23.5 18.1 24.3 18.2C25.0 18.3 25.8 18.7 26.4 19.1C27.1 19.4 27.8 19.8 28.2 20.3C28.6 20.7 28.9 21.2 29.1 21.8C29.3 22.5 29.4 23.5 29.4 24.2Z" stroke="#2a2522" stroke-width="1.5" opacity=".9"/><path d="M44.4 24.2C44.4 24.9 44.4 25.2 44.2 25.9C44.0 26.5 43.6 27.5 43.1 28.1C42.6 28.7 41.9 29.1 41.2 29.3C40.5 29.6 39.7 29.4 39.0 29.4C38.2 29.4 37.6 29.5 37.0 29.2C36.4 29.0 35.7 28.3 35.2 27.8C34.6 27.3 34.1 26.9 33.7 26.3C33.4 25.6 33.3 24.8 33.3 24.1C33.3 23.4 33.5 22.7 33.8 22.0C34.1 21.3 34.4 20.6 34.9 20.0C35.5 19.5 36.4 19.0 37.1 18.7C37.7 18.5 38.2 18.4 38.8 18.5C39.5 18.5 40.3 18.7 40.9 19.0C41.6 19.3 42.3 19.8 42.8 20.3C43.4 20.7 43.9 21.0 44.2 21.6C44.4 22.3 44.4 23.5 44.4 24.2Z" stroke="#2a2522" stroke-width="2.9"/><path d="M44.6 24.1C44.6 24.8 44.5 25.5 44.2 26.2C43.9 26.9 43.4 27.7 42.9 28.2C42.3 28.8 41.6 29.1 40.9 29.4C40.3 29.6 39.4 29.7 38.7 29.6C38.0 29.5 37.2 29.2 36.6 29.0C36.0 28.7 35.6 28.7 35.1 28.2C34.6 27.7 34.0 26.8 33.7 26.1C33.4 25.4 33.4 24.8 33.4 24.1C33.4 23.3 33.4 22.4 33.7 21.8C34.0 21.1 34.7 20.5 35.3 20.1C35.8 19.6 36.1 19.3 36.8 19.0C37.4 18.7 38.6 18.4 39.3 18.4C40.0 18.3 40.2 18.5 40.9 18.7C41.5 19.0 42.7 19.3 43.2 19.8C43.7 20.4 43.8 21.3 44.0 22.0C44.2 22.7 44.6 23.4 44.6 24.1Z" stroke="#2a2522" stroke-width="1.5" opacity=".9"/></g></symbol><symbol id="ic-bell-line" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24.0 6.4C22.1 6.3 19.6 6.8 18.1 7.9C16.5 8.9 15.3 10.7 14.5 12.6C13.7 14.6 14.0 17.5 13.5 19.8C13.0 22.2 12.4 24.8 11.7 26.8C11.0 28.8 10.0 30.5 9.4 31.8C8.7 33.1 7.3 34.3 7.9 34.8C8.5 35.3 11.1 34.6 12.9 34.7C14.8 34.8 17.1 35.6 18.9 35.7C20.8 35.7 22.2 35.2 24.0 35.1C25.7 35.0 27.6 35.1 29.5 35.2C31.4 35.3 33.5 35.7 35.4 35.6C37.3 35.6 40.2 35.3 40.8 34.8C41.3 34.2 39.2 33.8 38.5 32.4C37.8 31.1 37.1 28.7 36.5 26.6C35.9 24.5 35.4 22.3 35.0 20.0C34.6 17.6 34.9 14.4 34.0 12.5C33.1 10.6 31.2 9.4 29.5 8.4C27.8 7.4 25.9 6.5 24.0 6.4Z" stroke="#2a2522" stroke-width="2.9"/><path d="M24.1 6.0C22.1 6.0 19.9 7.0 18.3 8.1C16.7 9.2 15.7 10.8 14.7 12.7C13.8 14.6 13.0 17.1 12.5 19.5C12.1 21.9 12.4 25.1 11.8 27.2C11.2 29.2 9.6 30.5 8.9 31.8C8.2 33.2 6.9 34.7 7.6 35.2C8.3 35.7 11.2 34.9 13.1 35.0C15.0 35.0 17.0 35.5 18.9 35.7C20.7 35.8 22.7 36.0 24.4 35.9C26.1 35.9 27.2 35.7 29.0 35.5C30.7 35.4 32.9 35.2 34.8 35.0C36.8 34.9 39.9 35.0 40.5 34.6C41.2 34.2 39.5 33.7 38.7 32.5C37.9 31.3 36.4 29.6 35.8 27.5C35.2 25.3 35.6 22.2 35.2 19.8C34.8 17.4 34.1 15.1 33.3 13.1C32.5 11.1 31.8 9.0 30.2 7.8C28.7 6.6 26.1 5.9 24.1 6.0Z" stroke="#2a2522" stroke-width="1.5" opacity=".9"/><path d="M17.7 38.3C15.9 38.8 18.7 40.8 19.8 41.7C20.8 42.5 22.3 43.3 23.7 43.2C25.2 43.2 27.5 42.2 28.6 41.4C29.6 40.6 32.1 38.8 30.3 38.2C28.5 37.7 19.4 37.7 17.7 38.3Z" stroke="#2a2522" stroke-width="2.9"/><path d="M17.7 38.4C16.1 38.9 18.6 40.7 19.7 41.5C20.7 42.3 22.5 43.3 24.0 43.3C25.4 43.3 27.5 42.5 28.4 41.7C29.4 40.9 31.4 39.2 29.7 38.7C27.9 38.1 19.4 37.9 17.7 38.4Z" stroke="#2a2522" stroke-width="1.5" opacity=".9"/></g></symbol><symbol id="ic-back-line" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M27.5 13.3C27.0 13.9 25.6 15.9 24.5 17.2C23.5 18.4 22.2 19.5 21.2 20.6C20.2 21.7 18.4 22.5 18.4 23.7C18.4 25.0 20.3 26.9 21.4 28.2C22.4 29.4 23.6 30.0 24.7 31.2C25.8 32.4 27.2 34.6 27.7 35.3" stroke="#2a2522" stroke-width="2.9"/><path d="M27.7 13.1C27.2 13.7 25.9 15.5 24.7 16.7C23.6 18.0 22.0 19.3 20.9 20.5C19.9 21.7 18.4 22.5 18.5 23.8C18.5 25.1 20.1 26.9 21.1 28.1C22.2 29.3 23.7 29.9 24.8 31.1C25.8 32.3 27.0 34.6 27.5 35.3" stroke="#2a2522" stroke-width="1.5" opacity=".9"/></g></symbol><symbol id="ic-gear" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path transform="translate(1.8 1.8)" d="M38.0 24.0C38.6 24.3 39.4 24.6 39.8 25.0C40.1 25.4 40.2 26.0 40.2 26.4C40.3 26.8 40.1 27.2 39.9 27.4C39.8 27.7 39.4 27.8 39.2 28.0C39.1 28.2 39.1 28.4 38.9 28.6C38.6 28.8 38.0 28.9 37.5 29.2C36.9 29.4 36.2 29.9 35.6 30.2C35.0 30.4 34.2 30.4 34.0 30.5C33.7 30.6 34.4 30.7 34.2 30.8C34.0 30.9 32.9 31.0 32.8 31.2C32.7 31.4 33.4 31.5 33.6 31.9C33.7 32.4 33.6 33.0 33.7 33.8C33.8 34.5 34.1 35.8 34.2 36.4C34.2 36.9 34.0 36.6 33.8 37.0C33.7 37.3 33.7 38.3 33.4 38.4C33.1 38.5 32.2 37.6 32.0 37.6C31.7 37.7 32.1 38.8 31.7 38.7C31.4 38.7 30.5 37.7 29.8 37.2C29.2 36.6 28.1 35.6 27.6 35.3C27.1 35.0 27.1 35.4 26.8 35.4C26.5 35.5 25.9 35.9 25.7 35.9C25.5 35.8 25.9 35.0 25.9 35.1C25.8 35.2 25.5 35.9 25.3 36.4C25.1 36.9 24.9 37.6 24.6 38.2C24.3 38.7 23.8 39.5 23.4 39.8C22.9 40.2 22.6 40.4 22.0 40.4C21.5 40.3 20.5 39.9 20.1 39.8C19.7 39.7 19.6 39.9 19.4 39.8C19.1 39.7 18.8 39.6 18.7 39.1C18.6 38.7 18.9 37.6 18.8 37.0C18.7 36.3 18.2 35.6 18.2 35.2C18.2 34.8 18.8 34.9 18.7 34.7C18.6 34.5 18.0 34.6 17.7 34.3C17.3 34.0 16.8 33.1 16.4 32.9C16.0 32.7 15.7 32.6 15.2 32.8C14.7 33.1 13.7 34.0 13.3 34.2C12.8 34.4 13.0 33.9 12.6 34.0C12.3 34.0 11.5 34.9 11.2 34.7C10.8 34.5 10.8 33.2 10.6 32.7C10.4 32.3 10.1 32.3 9.9 31.9C9.7 31.5 9.1 30.7 9.3 30.4C9.4 30.0 10.5 30.5 10.9 30.0C11.3 29.5 11.4 28.1 11.6 27.5C11.9 26.9 12.2 26.6 12.3 26.4C12.5 26.3 12.4 26.9 12.4 26.6C12.3 26.4 12.4 25.3 12.1 24.9C11.9 24.5 11.2 24.4 10.9 24.4C10.5 24.3 10.5 24.9 10.0 24.6C9.6 24.3 8.6 22.9 8.1 22.4C7.6 21.9 7.4 22.1 7.2 21.7C7.1 21.4 7.1 20.5 7.2 20.2C7.3 20.0 7.7 20.3 8.0 20.2C8.2 20.1 8.0 19.7 8.6 19.4C9.1 19.1 10.8 18.7 11.4 18.5C12.1 18.2 12.0 18.0 12.4 18.0C12.8 18.0 13.5 18.7 13.9 18.5C14.3 18.3 14.6 17.4 14.7 17.0C14.8 16.6 14.5 16.3 14.5 16.1C14.4 15.8 14.5 15.9 14.3 15.5C14.2 15.0 13.5 14.0 13.4 13.4C13.4 12.7 14.1 12.2 14.2 11.8C14.3 11.4 13.9 11.2 14.0 11.0C14.0 10.7 14.4 10.5 14.7 10.3C15.0 10.1 15.5 9.8 15.8 9.7C16.0 9.6 15.9 9.7 16.4 9.9C16.9 10.2 18.2 10.8 18.8 11.2C19.4 11.6 19.3 11.9 19.7 12.1C20.2 12.4 21.1 12.8 21.3 12.8C21.6 12.8 21.0 12.2 21.1 12.2C21.2 12.1 21.7 12.6 22.0 12.5C22.3 12.4 22.8 11.9 23.0 11.4C23.3 10.9 23.2 10.3 23.6 9.7C24.0 9.2 25.0 8.7 25.3 8.3C25.7 7.9 25.4 7.7 25.8 7.5C26.1 7.3 26.9 7.1 27.4 7.1C27.9 7.1 28.5 7.2 28.8 7.4C29.1 7.6 29.1 7.8 29.3 8.4C29.5 9.0 30.1 10.4 30.1 11.1C30.0 11.9 29.1 12.3 29.1 12.8C29.2 13.3 30.2 13.9 30.4 14.2C30.7 14.4 30.6 14.2 30.8 14.4C31.0 14.5 31.3 15.1 31.6 15.1C31.8 15.2 31.8 15.0 32.2 14.8C32.7 14.6 33.9 14.2 34.5 14.0C35.0 13.8 35.2 13.6 35.6 13.6C36.0 13.7 36.4 14.0 36.9 14.3C37.3 14.5 38.0 15.2 38.1 15.3C38.3 15.5 37.6 14.8 37.7 15.1C37.9 15.4 38.9 16.6 38.9 17.3C38.9 17.9 38.2 18.6 37.8 19.0C37.4 19.4 36.9 19.2 36.4 19.5C36.0 19.9 35.1 20.8 35.1 21.1C35.0 21.4 35.7 21.0 35.9 21.2C36.2 21.3 36.4 21.7 36.4 22.1C36.4 22.4 35.8 22.8 36.0 23.1C36.3 23.4 37.4 23.7 38.0 24.0Z" fill="#d6d2cd" stroke="none"/><path transform="translate(1.0 1.0)" d="M28.8 23.4C28.7 24.0 28.5 24.4 28.3 25.1C28.1 25.8 27.7 27.0 27.5 27.6C27.3 28.2 27.4 28.6 27.0 28.9C26.5 29.2 25.5 29.4 24.8 29.5C24.0 29.6 23.1 29.9 22.6 29.6C22.0 29.4 21.7 28.4 21.3 28.0C20.8 27.5 20.2 27.3 19.9 26.9C19.5 26.5 19.7 26.2 19.5 25.6C19.2 25.0 18.3 24.0 18.1 23.6C18.0 23.1 18.2 23.3 18.5 22.9C18.8 22.4 19.4 21.6 19.9 21.1C20.4 20.5 20.9 19.7 21.5 19.4C22.1 19.0 23.0 18.9 23.4 19.0C23.9 19.0 23.8 19.4 24.3 19.6C24.8 19.7 25.8 19.4 26.4 19.7C27.0 20.0 27.5 21.0 27.9 21.3C28.2 21.6 28.3 21.2 28.4 21.6C28.6 22.0 28.8 22.8 28.8 23.4Z" fill="#b9b3ad" stroke="none"/><path d="M37.9 23.9C38.6 24.2 39.6 24.7 40.1 25.0C40.5 25.3 40.5 25.6 40.6 26.0C40.7 26.3 40.6 26.7 40.5 27.1C40.5 27.4 40.4 27.7 40.1 28.1C39.9 28.5 39.6 29.0 39.1 29.2C38.7 29.4 38.0 29.4 37.4 29.4C36.8 29.4 35.9 29.2 35.4 29.3C34.9 29.4 34.8 29.7 34.5 30.0C34.3 30.2 34.0 30.6 33.8 30.8C33.6 31.0 33.4 31.1 33.3 31.3C33.3 31.5 33.3 31.7 33.4 32.1C33.5 32.6 33.7 33.3 33.8 34.0C34.0 34.7 34.4 35.6 34.4 36.0C34.4 36.5 34.2 36.5 34.0 36.9C33.8 37.2 33.6 37.8 33.3 38.0C33.0 38.3 32.7 38.1 32.3 38.2C31.9 38.3 31.4 38.7 30.9 38.5C30.4 38.4 29.9 37.7 29.4 37.2C28.9 36.8 28.1 36.3 27.8 36.0C27.4 35.7 27.6 35.4 27.3 35.4C27.0 35.3 26.4 35.6 26.2 35.7C25.9 35.8 26.1 35.9 25.8 36.0C25.5 36.1 24.8 35.9 24.5 36.2C24.3 36.6 24.4 37.5 24.2 38.1C24.0 38.8 23.6 39.5 23.2 39.9C22.8 40.2 22.4 40.1 22.0 40.2C21.7 40.3 21.5 40.3 21.0 40.3C20.6 40.2 19.8 40.0 19.5 39.8C19.1 39.6 18.8 39.4 18.6 39.0C18.5 38.6 18.8 38.0 18.8 37.4C18.8 36.7 18.8 35.6 18.7 35.1C18.6 34.6 18.4 34.6 18.2 34.4C18.0 34.3 17.8 34.2 17.6 34.1C17.4 33.9 17.3 33.7 16.9 33.6C16.6 33.4 16.2 33.1 15.7 33.2C15.2 33.2 14.5 33.7 13.9 33.9C13.3 34.1 12.7 34.3 12.2 34.3C11.6 34.4 11.1 34.4 10.7 34.2C10.4 33.9 10.2 33.4 9.9 33.0C9.7 32.6 9.5 32.3 9.4 32.0C9.4 31.7 9.3 31.6 9.5 31.2C9.7 30.7 10.3 29.8 10.8 29.2C11.2 28.7 11.9 28.3 12.2 27.9C12.4 27.5 12.2 27.1 12.2 26.8C12.2 26.6 12.3 26.5 12.3 26.3C12.2 26.0 12.1 25.7 12.0 25.5C11.9 25.3 11.9 25.3 11.5 25.1C11.2 24.8 10.5 24.3 9.9 23.9C9.3 23.5 8.3 23.1 8.0 22.8C7.6 22.5 7.6 22.5 7.6 22.1C7.6 21.7 7.9 20.9 8.0 20.6C8.1 20.2 8.0 20.1 8.1 19.9C8.3 19.6 8.7 19.3 9.2 19.0C9.6 18.8 10.4 18.4 11.0 18.3C11.5 18.3 12.2 18.7 12.7 18.7C13.2 18.7 13.7 18.5 13.9 18.3C14.2 18.1 14.0 17.9 14.1 17.6C14.2 17.3 14.6 17.0 14.7 16.7C14.8 16.4 14.7 16.3 14.5 15.8C14.4 15.3 14.2 14.3 14.0 13.7C13.8 13.1 13.2 12.8 13.2 12.3C13.2 11.8 13.6 11.2 13.9 10.9C14.2 10.5 14.5 10.4 14.8 10.2C15.2 10.0 15.6 9.9 15.9 9.7C16.2 9.6 16.3 9.3 16.7 9.5C17.1 9.6 17.8 10.3 18.4 10.8C19.0 11.3 19.9 11.9 20.3 12.2C20.6 12.5 20.5 12.7 20.7 12.7C20.9 12.7 21.3 12.4 21.6 12.4C21.9 12.3 22.3 12.5 22.5 12.3C22.8 12.2 22.8 11.9 23.0 11.5C23.2 11.1 23.4 10.6 23.7 10.0C24.1 9.5 24.9 8.7 25.3 8.3C25.6 7.9 25.7 7.8 26.0 7.7C26.3 7.6 26.8 7.4 27.2 7.5C27.6 7.6 27.8 8.0 28.1 8.3C28.4 8.5 29.0 8.5 29.2 9.0C29.4 9.4 29.1 10.3 29.2 10.9C29.3 11.5 29.6 12.1 29.7 12.6C29.8 13.1 29.7 13.7 29.8 13.9C29.9 14.2 30.2 14.0 30.4 14.2C30.7 14.3 31.2 14.6 31.5 14.7C31.8 14.7 31.7 14.7 32.1 14.5C32.5 14.4 33.3 13.9 33.9 13.7C34.5 13.5 35.5 13.2 36.0 13.3C36.5 13.4 36.7 13.9 36.9 14.1C37.2 14.4 37.4 14.3 37.6 14.5C37.8 14.8 37.9 15.4 38.0 15.8C38.1 16.2 38.3 16.3 38.1 16.8C38.0 17.3 37.5 18.2 37.1 18.7C36.8 19.2 36.4 19.4 36.1 19.7C35.8 20.1 35.5 20.3 35.4 20.6C35.3 21.0 35.4 21.5 35.5 21.8C35.5 22.1 35.6 22.1 35.7 22.4C35.9 22.7 36.0 23.2 36.3 23.5C36.7 23.7 37.3 23.7 37.9 23.9Z" stroke="#2a2522" stroke-width="2.9"/><path d="M38.4 24.2C39.0 24.5 39.6 25.0 40.0 25.3C40.3 25.5 40.4 25.6 40.4 25.9C40.5 26.3 40.2 27.1 40.1 27.5C40.0 27.9 40.1 28.1 40.0 28.4C39.8 28.7 39.6 29.2 39.1 29.3C38.6 29.5 37.6 29.2 37.0 29.2C36.3 29.3 35.5 29.5 35.0 29.6C34.6 29.8 34.6 29.8 34.4 30.0C34.1 30.1 33.8 30.3 33.6 30.5C33.5 30.7 33.3 30.7 33.3 31.0C33.3 31.3 33.5 31.9 33.6 32.4C33.8 32.9 34.0 33.3 34.2 34.0C34.4 34.6 34.7 35.6 34.7 36.1C34.6 36.7 34.1 37.1 33.9 37.3C33.7 37.6 33.7 37.4 33.4 37.6C33.1 37.7 32.4 38.0 32.0 38.1C31.6 38.1 31.6 38.3 31.1 38.1C30.7 37.9 29.8 37.3 29.2 36.9C28.7 36.5 28.3 36.0 28.0 35.7C27.6 35.4 27.4 35.3 27.1 35.3C26.9 35.3 26.7 35.5 26.4 35.6C26.1 35.8 25.8 35.9 25.5 36.1C25.2 36.2 25.1 36.1 24.9 36.5C24.6 36.8 24.2 37.5 23.9 38.1C23.6 38.6 23.5 39.4 23.1 39.8C22.7 40.2 22.0 40.3 21.6 40.3C21.2 40.4 21.1 40.1 20.8 40.1C20.4 40.1 19.9 40.3 19.6 40.2C19.3 40.0 19.2 39.5 19.1 39.0C18.9 38.6 18.8 37.8 18.7 37.2C18.6 36.6 18.5 35.7 18.3 35.2C18.2 34.7 17.9 34.6 17.8 34.4C17.7 34.1 17.6 33.8 17.5 33.6C17.3 33.4 17.0 33.3 16.8 33.3C16.5 33.3 16.3 33.6 15.9 33.7C15.4 33.7 14.8 33.7 14.1 33.8C13.5 33.9 12.6 34.5 12.1 34.5C11.6 34.5 11.5 34.1 11.1 33.9C10.8 33.7 10.2 33.4 10.0 33.1C9.7 32.9 9.6 32.8 9.6 32.4C9.6 32.1 9.7 31.6 9.9 31.1C10.2 30.6 10.7 29.9 11.0 29.4C11.4 28.9 11.8 28.4 12.1 28.0C12.3 27.6 12.5 27.3 12.6 27.0C12.7 26.7 12.7 26.5 12.6 26.3C12.5 26.0 12.2 25.8 12.1 25.6C11.9 25.3 12.2 25.0 11.8 24.7C11.4 24.5 10.3 24.3 9.7 24.0C9.1 23.7 8.7 23.5 8.4 23.1C8.0 22.7 7.9 22.1 7.8 21.7C7.7 21.3 7.8 21.2 7.8 20.9C7.8 20.5 7.8 20.0 8.0 19.7C8.1 19.5 8.2 19.3 8.7 19.1C9.2 18.9 10.3 18.7 11.0 18.6C11.7 18.6 12.6 18.7 13.0 18.6C13.4 18.5 13.4 18.3 13.6 18.1C13.8 17.9 13.8 17.8 14.0 17.5C14.1 17.3 14.3 17.1 14.5 16.8C14.6 16.5 14.9 16.1 14.8 15.7C14.7 15.2 14.0 14.7 13.8 14.1C13.5 13.6 13.3 12.8 13.4 12.3C13.5 11.7 14.0 11.0 14.2 10.7C14.4 10.4 14.5 10.6 14.8 10.4C15.1 10.3 15.5 9.9 15.8 9.8C16.2 9.7 16.3 9.5 16.8 9.7C17.2 9.8 18.2 10.2 18.7 10.6C19.3 11.0 19.8 11.7 20.1 12.1C20.5 12.4 20.5 12.6 20.8 12.7C21.1 12.7 21.3 12.5 21.6 12.4C21.9 12.3 22.4 12.2 22.7 12.1C23.0 11.9 23.2 11.9 23.4 11.4C23.7 11.0 23.7 10.1 24.1 9.6C24.4 9.0 25.0 8.4 25.3 8.1C25.7 7.8 25.8 8.0 26.2 7.9C26.5 7.8 26.9 7.5 27.2 7.5C27.5 7.4 27.9 7.5 28.2 7.8C28.5 8.1 28.6 8.6 28.9 9.1C29.1 9.7 29.5 10.4 29.6 11.0C29.7 11.6 29.5 12.3 29.6 12.7C29.7 13.2 29.8 13.3 30.0 13.6C30.2 13.8 30.4 14.2 30.6 14.3C30.8 14.5 30.9 14.4 31.2 14.4C31.4 14.4 31.6 14.5 32.1 14.5C32.6 14.4 33.7 14.3 34.3 14.1C34.9 13.9 35.4 13.3 35.9 13.3C36.3 13.3 36.8 13.8 37.1 14.1C37.4 14.4 37.5 14.7 37.7 14.9C37.9 15.2 38.1 15.2 38.2 15.6C38.3 15.9 38.6 16.6 38.5 17.1C38.3 17.6 37.5 18.2 37.1 18.7C36.6 19.2 35.9 19.8 35.7 20.1C35.5 20.5 35.6 20.7 35.6 21.0C35.5 21.2 35.5 21.5 35.5 21.8C35.5 22.1 35.5 22.5 35.7 22.7C35.8 23.0 36.0 23.1 36.5 23.3C36.9 23.6 37.8 23.9 38.4 24.2Z" stroke="#2a2522" stroke-width="1.5" opacity=".9"/><path d="M28.9 23.8C29.0 24.4 29.0 25.0 28.8 25.6C28.6 26.2 28.2 27.0 27.9 27.4C27.6 27.9 27.2 28.0 26.8 28.3C26.3 28.5 25.6 28.7 25.0 28.9C24.4 29.1 23.8 29.4 23.3 29.3C22.7 29.3 22.1 28.7 21.5 28.4C21.0 28.1 20.3 28.0 19.9 27.5C19.6 27.0 19.5 26.1 19.3 25.5C19.1 25.0 18.7 24.8 18.7 24.2C18.7 23.6 19.1 22.7 19.3 22.1C19.5 21.4 19.5 20.8 19.8 20.4C20.1 20.0 20.7 20.0 21.3 19.7C21.8 19.4 22.6 18.9 23.1 18.7C23.7 18.5 24.1 18.5 24.7 18.6C25.3 18.7 26.0 18.9 26.5 19.3C27.0 19.6 27.4 20.2 27.7 20.7C28.1 21.1 28.5 21.4 28.7 21.9C28.9 22.4 28.9 23.2 28.9 23.8Z" stroke="#2a2522" stroke-width="2.9"/><path d="M28.9 24.2C28.9 24.7 29.1 24.9 29.0 25.5C28.9 26.0 28.7 27.0 28.3 27.6C27.8 28.1 26.9 28.5 26.3 28.7C25.7 29.0 25.2 28.9 24.6 29.0C24.0 29.0 23.4 29.3 22.9 29.2C22.4 29.0 22.0 28.6 21.5 28.3C21.0 28.1 20.5 28.0 20.1 27.5C19.6 27.1 19.0 26.2 18.9 25.6C18.7 24.9 18.9 24.3 19.0 23.7C19.0 23.1 18.8 22.6 19.0 22.1C19.2 21.5 19.7 20.8 20.1 20.4C20.4 19.9 20.6 19.9 21.1 19.6C21.6 19.3 22.6 18.8 23.2 18.6C23.9 18.5 24.4 18.5 25.0 18.7C25.6 18.9 26.3 19.3 26.8 19.6C27.3 19.9 27.7 20.0 28.1 20.5C28.4 21.0 28.7 21.9 28.9 22.5C29.0 23.1 28.9 23.7 28.9 24.2Z" stroke="#2a2522" stroke-width="1.5" opacity=".9"/></g></symbol><symbol id="ic-gear-line" viewBox="0 0 48 48"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M37.9 23.9C38.6 24.2 39.6 24.7 40.1 25.0C40.5 25.3 40.5 25.6 40.6 26.0C40.7 26.3 40.6 26.7 40.5 27.1C40.5 27.4 40.4 27.7 40.1 28.1C39.9 28.5 39.6 29.0 39.1 29.2C38.7 29.4 38.0 29.4 37.4 29.4C36.8 29.4 35.9 29.2 35.4 29.3C34.9 29.4 34.8 29.7 34.5 30.0C34.3 30.2 34.0 30.6 33.8 30.8C33.6 31.0 33.4 31.1 33.3 31.3C33.3 31.5 33.3 31.7 33.4 32.1C33.5 32.6 33.7 33.3 33.8 34.0C34.0 34.7 34.4 35.6 34.4 36.0C34.4 36.5 34.2 36.5 34.0 36.9C33.8 37.2 33.6 37.8 33.3 38.0C33.0 38.3 32.7 38.1 32.3 38.2C31.9 38.3 31.4 38.7 30.9 38.5C30.4 38.4 29.9 37.7 29.4 37.2C28.9 36.8 28.1 36.3 27.8 36.0C27.4 35.7 27.6 35.4 27.3 35.4C27.0 35.3 26.4 35.6 26.2 35.7C25.9 35.8 26.1 35.9 25.8 36.0C25.5 36.1 24.8 35.9 24.5 36.2C24.3 36.6 24.4 37.5 24.2 38.1C24.0 38.8 23.6 39.5 23.2 39.9C22.8 40.2 22.4 40.1 22.0 40.2C21.7 40.3 21.5 40.3 21.0 40.3C20.6 40.2 19.8 40.0 19.5 39.8C19.1 39.6 18.8 39.4 18.6 39.0C18.5 38.6 18.8 38.0 18.8 37.4C18.8 36.7 18.8 35.6 18.7 35.1C18.6 34.6 18.4 34.6 18.2 34.4C18.0 34.3 17.8 34.2 17.6 34.1C17.4 33.9 17.3 33.7 16.9 33.6C16.6 33.4 16.2 33.1 15.7 33.2C15.2 33.2 14.5 33.7 13.9 33.9C13.3 34.1 12.7 34.3 12.2 34.3C11.6 34.4 11.1 34.4 10.7 34.2C10.4 33.9 10.2 33.4 9.9 33.0C9.7 32.6 9.5 32.3 9.4 32.0C9.4 31.7 9.3 31.6 9.5 31.2C9.7 30.7 10.3 29.8 10.8 29.2C11.2 28.7 11.9 28.3 12.2 27.9C12.4 27.5 12.2 27.1 12.2 26.8C12.2 26.6 12.3 26.5 12.3 26.3C12.2 26.0 12.1 25.7 12.0 25.5C11.9 25.3 11.9 25.3 11.5 25.1C11.2 24.8 10.5 24.3 9.9 23.9C9.3 23.5 8.3 23.1 8.0 22.8C7.6 22.5 7.6 22.5 7.6 22.1C7.6 21.7 7.9 20.9 8.0 20.6C8.1 20.2 8.0 20.1 8.1 19.9C8.3 19.6 8.7 19.3 9.2 19.0C9.6 18.8 10.4 18.4 11.0 18.3C11.5 18.3 12.2 18.7 12.7 18.7C13.2 18.7 13.7 18.5 13.9 18.3C14.2 18.1 14.0 17.9 14.1 17.6C14.2 17.3 14.6 17.0 14.7 16.7C14.8 16.4 14.7 16.3 14.5 15.8C14.4 15.3 14.2 14.3 14.0 13.7C13.8 13.1 13.2 12.8 13.2 12.3C13.2 11.8 13.6 11.2 13.9 10.9C14.2 10.5 14.5 10.4 14.8 10.2C15.2 10.0 15.6 9.9 15.9 9.7C16.2 9.6 16.3 9.3 16.7 9.5C17.1 9.6 17.8 10.3 18.4 10.8C19.0 11.3 19.9 11.9 20.3 12.2C20.6 12.5 20.5 12.7 20.7 12.7C20.9 12.7 21.3 12.4 21.6 12.4C21.9 12.3 22.3 12.5 22.5 12.3C22.8 12.2 22.8 11.9 23.0 11.5C23.2 11.1 23.4 10.6 23.7 10.0C24.1 9.5 24.9 8.7 25.3 8.3C25.6 7.9 25.7 7.8 26.0 7.7C26.3 7.6 26.8 7.4 27.2 7.5C27.6 7.6 27.8 8.0 28.1 8.3C28.4 8.5 29.0 8.5 29.2 9.0C29.4 9.4 29.1 10.3 29.2 10.9C29.3 11.5 29.6 12.1 29.7 12.6C29.8 13.1 29.7 13.7 29.8 13.9C29.9 14.2 30.2 14.0 30.4 14.2C30.7 14.3 31.2 14.6 31.5 14.7C31.8 14.7 31.7 14.7 32.1 14.5C32.5 14.4 33.3 13.9 33.9 13.7C34.5 13.5 35.5 13.2 36.0 13.3C36.5 13.4 36.7 13.9 36.9 14.1C37.2 14.4 37.4 14.3 37.6 14.5C37.8 14.8 37.9 15.4 38.0 15.8C38.1 16.2 38.3 16.3 38.1 16.8C38.0 17.3 37.5 18.2 37.1 18.7C36.8 19.2 36.4 19.4 36.1 19.7C35.8 20.1 35.5 20.3 35.4 20.6C35.3 21.0 35.4 21.5 35.5 21.8C35.5 22.1 35.6 22.1 35.7 22.4C35.9 22.7 36.0 23.2 36.3 23.5C36.7 23.7 37.3 23.7 37.9 23.9Z" stroke="#2a2522" stroke-width="2.9"/><path d="M38.4 24.2C39.0 24.5 39.6 25.0 40.0 25.3C40.3 25.5 40.4 25.6 40.4 25.9C40.5 26.3 40.2 27.1 40.1 27.5C40.0 27.9 40.1 28.1 40.0 28.4C39.8 28.7 39.6 29.2 39.1 29.3C38.6 29.5 37.6 29.2 37.0 29.2C36.3 29.3 35.5 29.5 35.0 29.6C34.6 29.8 34.6 29.8 34.4 30.0C34.1 30.1 33.8 30.3 33.6 30.5C33.5 30.7 33.3 30.7 33.3 31.0C33.3 31.3 33.5 31.9 33.6 32.4C33.8 32.9 34.0 33.3 34.2 34.0C34.4 34.6 34.7 35.6 34.7 36.1C34.6 36.7 34.1 37.1 33.9 37.3C33.7 37.6 33.7 37.4 33.4 37.6C33.1 37.7 32.4 38.0 32.0 38.1C31.6 38.1 31.6 38.3 31.1 38.1C30.7 37.9 29.8 37.3 29.2 36.9C28.7 36.5 28.3 36.0 28.0 35.7C27.6 35.4 27.4 35.3 27.1 35.3C26.9 35.3 26.7 35.5 26.4 35.6C26.1 35.8 25.8 35.9 25.5 36.1C25.2 36.2 25.1 36.1 24.9 36.5C24.6 36.8 24.2 37.5 23.9 38.1C23.6 38.6 23.5 39.4 23.1 39.8C22.7 40.2 22.0 40.3 21.6 40.3C21.2 40.4 21.1 40.1 20.8 40.1C20.4 40.1 19.9 40.3 19.6 40.2C19.3 40.0 19.2 39.5 19.1 39.0C18.9 38.6 18.8 37.8 18.7 37.2C18.6 36.6 18.5 35.7 18.3 35.2C18.2 34.7 17.9 34.6 17.8 34.4C17.7 34.1 17.6 33.8 17.5 33.6C17.3 33.4 17.0 33.3 16.8 33.3C16.5 33.3 16.3 33.6 15.9 33.7C15.4 33.7 14.8 33.7 14.1 33.8C13.5 33.9 12.6 34.5 12.1 34.5C11.6 34.5 11.5 34.1 11.1 33.9C10.8 33.7 10.2 33.4 10.0 33.1C9.7 32.9 9.6 32.8 9.6 32.4C9.6 32.1 9.7 31.6 9.9 31.1C10.2 30.6 10.7 29.9 11.0 29.4C11.4 28.9 11.8 28.4 12.1 28.0C12.3 27.6 12.5 27.3 12.6 27.0C12.7 26.7 12.7 26.5 12.6 26.3C12.5 26.0 12.2 25.8 12.1 25.6C11.9 25.3 12.2 25.0 11.8 24.7C11.4 24.5 10.3 24.3 9.7 24.0C9.1 23.7 8.7 23.5 8.4 23.1C8.0 22.7 7.9 22.1 7.8 21.7C7.7 21.3 7.8 21.2 7.8 20.9C7.8 20.5 7.8 20.0 8.0 19.7C8.1 19.5 8.2 19.3 8.7 19.1C9.2 18.9 10.3 18.7 11.0 18.6C11.7 18.6 12.6 18.7 13.0 18.6C13.4 18.5 13.4 18.3 13.6 18.1C13.8 17.9 13.8 17.8 14.0 17.5C14.1 17.3 14.3 17.1 14.5 16.8C14.6 16.5 14.9 16.1 14.8 15.7C14.7 15.2 14.0 14.7 13.8 14.1C13.5 13.6 13.3 12.8 13.4 12.3C13.5 11.7 14.0 11.0 14.2 10.7C14.4 10.4 14.5 10.6 14.8 10.4C15.1 10.3 15.5 9.9 15.8 9.8C16.2 9.7 16.3 9.5 16.8 9.7C17.2 9.8 18.2 10.2 18.7 10.6C19.3 11.0 19.8 11.7 20.1 12.1C20.5 12.4 20.5 12.6 20.8 12.7C21.1 12.7 21.3 12.5 21.6 12.4C21.9 12.3 22.4 12.2 22.7 12.1C23.0 11.9 23.2 11.9 23.4 11.4C23.7 11.0 23.7 10.1 24.1 9.6C24.4 9.0 25.0 8.4 25.3 8.1C25.7 7.8 25.8 8.0 26.2 7.9C26.5 7.8 26.9 7.5 27.2 7.5C27.5 7.4 27.9 7.5 28.2 7.8C28.5 8.1 28.6 8.6 28.9 9.1C29.1 9.7 29.5 10.4 29.6 11.0C29.7 11.6 29.5 12.3 29.6 12.7C29.7 13.2 29.8 13.3 30.0 13.6C30.2 13.8 30.4 14.2 30.6 14.3C30.8 14.5 30.9 14.4 31.2 14.4C31.4 14.4 31.6 14.5 32.1 14.5C32.6 14.4 33.7 14.3 34.3 14.1C34.9 13.9 35.4 13.3 35.9 13.3C36.3 13.3 36.8 13.8 37.1 14.1C37.4 14.4 37.5 14.7 37.7 14.9C37.9 15.2 38.1 15.2 38.2 15.6C38.3 15.9 38.6 16.6 38.5 17.1C38.3 17.6 37.5 18.2 37.1 18.7C36.6 19.2 35.9 19.8 35.7 20.1C35.5 20.5 35.6 20.7 35.6 21.0C35.5 21.2 35.5 21.5 35.5 21.8C35.5 22.1 35.5 22.5 35.7 22.7C35.8 23.0 36.0 23.1 36.5 23.3C36.9 23.6 37.8 23.9 38.4 24.2Z" stroke="#2a2522" stroke-width="1.5" opacity=".9"/><path d="M28.9 23.8C29.0 24.4 29.0 25.0 28.8 25.6C28.6 26.2 28.2 27.0 27.9 27.4C27.6 27.9 27.2 28.0 26.8 28.3C26.3 28.5 25.6 28.7 25.0 28.9C24.4 29.1 23.8 29.4 23.3 29.3C22.7 29.3 22.1 28.7 21.5 28.4C21.0 28.1 20.3 28.0 19.9 27.5C19.6 27.0 19.5 26.1 19.3 25.5C19.1 25.0 18.7 24.8 18.7 24.2C18.7 23.6 19.1 22.7 19.3 22.1C19.5 21.4 19.5 20.8 19.8 20.4C20.1 20.0 20.7 20.0 21.3 19.7C21.8 19.4 22.6 18.9 23.1 18.7C23.7 18.5 24.1 18.5 24.7 18.6C25.3 18.7 26.0 18.9 26.5 19.3C27.0 19.6 27.4 20.2 27.7 20.7C28.1 21.1 28.5 21.4 28.7 21.9C28.9 22.4 28.9 23.2 28.9 23.8Z" stroke="#2a2522" stroke-width="2.9"/><path d="M28.9 24.2C28.9 24.7 29.1 24.9 29.0 25.5C28.9 26.0 28.7 27.0 28.3 27.6C27.8 28.1 26.9 28.5 26.3 28.7C25.7 29.0 25.2 28.9 24.6 29.0C24.0 29.0 23.4 29.3 22.9 29.2C22.4 29.0 22.0 28.6 21.5 28.3C21.0 28.1 20.5 28.0 20.1 27.5C19.6 27.1 19.0 26.2 18.9 25.6C18.7 24.9 18.9 24.3 19.0 23.7C19.0 23.1 18.8 22.6 19.0 22.1C19.2 21.5 19.7 20.8 20.1 20.4C20.4 19.9 20.6 19.9 21.1 19.6C21.6 19.3 22.6 18.8 23.2 18.6C23.9 18.5 24.4 18.5 25.0 18.7C25.6 18.9 26.3 19.3 26.8 19.6C27.3 19.9 27.7 20.0 28.1 20.5C28.4 21.0 28.7 21.9 28.9 22.5C29.0 23.1 28.9 23.7 28.9 24.2Z" stroke="#2a2522" stroke-width="1.5" opacity=".9"/></g></symbol></svg><header class="brand" id="banner"><img src="brand-wordmark.svg" width="168" height="56" role="img" alt="日記斗金"><a href="#" class="b5 b5-icon b5-ib pending-bell" data-testid="pending-bell" aria-label="待確認 1 筆"><svg viewBox="0 0 48 48" width="22" height="22" class="i-icon" data-variant="line" aria-hidden="true"><use href="#ic-bell-line"/></svg><span class="pending-badge" data-testid="pending-badge">1</span></a></header><nav class="sidenav" id="sidenav" data-testid="side-nav" aria-label="側邊導覽"><a href="https://weichengho.github.io/money-flow-prototype/record-v2/" class="plus" target="_blank" rel="noopener" aria-label="記一筆"><b>＋</b>記一筆</a><a href="../stocks-v2/#01" data-k="stocks"><b><svg viewBox="0 0 48 48" width="100%" height="100%" class="i-icon" aria-hidden="true"><use href="#ic-trend-bars"/></svg></b>證券</a><a href="../accounts-v2/#01" data-k="accounts"><b><svg viewBox="0 0 48 48" width="100%" height="100%" class="i-icon" aria-hidden="true"><use href="#ic-tab-accounts"/></svg></b>帳戶</a><a href="#01" data-k="records"><b><svg viewBox="0 0 48 48" width="100%" height="100%" class="i-icon" aria-hidden="true"><use href="#ic-tab-records"/></svg></b>記錄</a><a href="#" data-k="more" data-more="1"><b><svg viewBox="0 0 48 48" width="100%" height="100%" class="i-icon" aria-hidden="true"><use href="#ic-tab-more"/></svg></b>更多</a></nav><div class="shell-main" data-testid="shell-main"><div class="shell-inner"><main class="main"><section class="pg" id="p00"><div class="idx"><h1>記錄頁風格統一 prototype（1361-b）</h1><p class="hint">網址 #01、#02；390 寬看手機，≥1024 看電腦。資料皆為示意假資料。</p><a href="#01">01　記錄（月曆＋當日清單）</a><a href="#02">02　單筆記錄明細（點清單的列進入）</a><a href="../stocks-v2/#01">證券（另一份 prototype）</a><a href="../accounts-v2/#01">帳戶（另一份 prototype）</a></div></section><section class="pg" id="p01" data-title="記錄"><div class="content"><div class="pagehead" data-chg="頁首"><span class="l-w" style="display:contents"><span class="l"></span></span><h1><img class="ttl" src="titles/title-記錄.png" height="42" alt="記錄"></h1><span class="r"></span></div><section class="card" data-chg="月曆卡" id="rCal"></section><section class="card list t-blue" data-chg="當日清單" id="rDay"></section><a class="b pri xl full" href="#" data-demo="記這天" data-chg="動作鈕">＋ 記這天</a><nav class="tabs" id="tabs" data-testid="bottom-nav" aria-label="主要分頁"><a href="../stocks-v2/#01" data-k="stocks"><b><svg viewBox="0 0 48 48" width="100%" height="100%" class="i-icon" aria-hidden="true"><use href="#ic-trend-bars"/></svg></b>證券</a><a href="../accounts-v2/#01" data-k="accounts"><b><svg viewBox="0 0 48 48" width="100%" height="100%" class="i-icon" aria-hidden="true"><use href="#ic-tab-accounts"/></svg></b>帳戶</a><a href="https://weichengho.github.io/money-flow-prototype/record-v2/" class="plus" target="_blank" rel="noopener" aria-label="記一筆"><b>＋</b>記一筆</a><a href="#01" data-k="records"><b><svg viewBox="0 0 48 48" width="100%" height="100%" class="i-icon" aria-hidden="true"><use href="#ic-tab-records"/></svg></b>記錄</a><a href="#" data-k="more" data-more="1"><b><svg viewBox="0 0 48 48" width="100%" height="100%" class="i-icon" aria-hidden="true"><use href="#ic-tab-more"/></svg></b>更多</a></nav></div></section><section class="pg rdet" id="p02" data-title="單筆記錄明細"><div class="content"><div class="pagehead" data-chg="頁首"><span class="l-w" style="display:contents"><a class="b ib back l only-m" id="back02" href="#01" aria-label="返回"><svg viewBox="0 0 48 48" class="i-icon" aria-hidden="true"><use href="#ic-back-line"/></svg><span class="bt">返回</span></a></span><h1><img class="ttl" src="titles/title-單筆明細.png" height="42" alt="單筆明細"></h1><span class="r"></span></div><div class="crumb only-d"><a href="#01">記錄</a> › <b>單筆明細</b></div><div id="rdBox"></div><div class="savebar" data-chg="存檔列" id="rdBar"></div></div></section></main></div></div><script>/* 1361-b 記錄 prototype：路由、說明視窗、資料、月曆、篩選、明細 */
+var ICON_X='<svg viewBox="0 0 48 48"><path d="M13 13l22 22M35 13 13 35"/></svg>';
+function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function $(i){return document.getElementById(i)}
+function toast(t){var d=document.createElement('div');d.className='t920';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},1800)}
+
+/* ---------- 說明（ⓘ） ---------- */
+var INFO={
+ r01:['記錄',['點月曆的日期，下方看那天的記錄','月曆格：支出紅色加 −，收入綠色加 +','只有轉帳的日子不顯示金額']],
+ r02:['篩選',['可以只看某個帳戶或某個分類','選好後月曆和下方清單一起變']],
+ r10:['照片',['每筆最多 5 張']],
+ r11:['跟這筆有關的自動記錄',['改這筆的金額或刪掉它','手續費會跟著重算或一起刪']],
+ r12:['刪除這一筆',['會連同自動記的海外手續費、照片與回饋一起刪掉','刪除前會再確認一次']],
+ r13:['可以改的欄位',['類型、帳戶、幣別不能在這裡改','要改請刪除重記，或複製後重記']],
+ r14:['這筆是自動記的',['金額或日期改了會標「已手改」','之後不再跟著原消費重算']],
+ r15:['外幣消費',['「金額」是原幣金額，「台幣金額」可以另外改','兩邊互不影響；海外手續費依台幣金額重算']]
+};
+function openInfo(k){var ik=INFO[k];if(!ik)return;
+ $('layer').innerHTML='<div class="ov" data-close><div class="dlg sm" role="dialog" aria-modal="true" aria-label="'+esc(ik[0])+'" tabindex="-1"><div class="dh"><span></span><h3>'+ik[0]+'</h3><button type="button" class="b ib" data-close aria-label="關閉">'+ICON_X+'</button></div><div class="db"><ul class="coin-list">'+ik[1].map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul></div><div class="df right"><button type="button" class="b pri" data-close>知道了</button></div></div></div>';
+ var d=document.querySelector('#layer .dlg');if(d)d.focus()}
+function closeLayer(){$('layer').innerHTML=''}
+function infoBtn(k,lbl){return '<span class="b ib info" role="button" tabindex="0" data-info="'+k+'" aria-label="說明：'+lbl+'"><img src="icons/info.svg" alt="" aria-hidden="true"></span>'}
+
+/* ---------- 假資料 ---------- */
+var ACC={a:{n:'永豐銀行 •1234',g:'永豐銀行',ic:'bank'},b:{n:'永豐信用卡 •9012',g:'永豐銀行',ic:'credit-card'},c:{n:'台北富邦銀行 •5678',g:'台北富邦銀行',ic:'bank'},d:{n:'現金',g:'現金',ic:'coin'}};
+var CATS=[{k:'餐飲',ic:'food-bento'},{k:'交通',ic:'vehicle'},{k:'娛樂',ic:'music'},{k:'訂閱',ic:'subscribe'},{k:'購物',ic:'box'},{k:'日用品',ic:'receipt'},{k:'薪資',ic:'money-bag'},{k:'回饋',ic:'gift'}];
+function catIc(k){var c=CATS.filter(function(x){return x.k===k})[0];return c?c.ic:'box'}
+var R=[
+ {id:'d1',d:'2026-12-10',t:'E',title:'早餐',m:'豆漿店',acc:'a',cat:'餐飲',amt:85,note:'',src:'自己記的'},
+ {id:'d2',d:'2026-12-10',t:'E',title:'午餐',m:'巷口便當',acc:'d',cat:'餐飲',amt:120,note:'',src:'自己記的'},
+ {id:'d3',d:'2026-12-10',t:'T',title:'轉帳',from:'a',to:'d',amt:2000,note:'領現金',src:'自己記的'},
+ {id:'d4',d:'2026-12-09',t:'I',title:'薪資',m:'',acc:'a',cat:'薪資',amt:52000,note:'12 月薪水',src:'自己記的'},
+ {id:'d5',d:'2026-12-08',t:'E',title:'Netflix',m:'Netflix',acc:'b',cat:'訂閱',amt:390,note:'',src:'通知自動記',auto:1},
+ {id:'d6',d:'2026-12-05',t:'E',title:'手機分期',m:'',acc:'b',cat:'購物',amt:1250,note:'',src:'分期（系統依日期記）',inst:1,ic:'credit-card'},
+ {id:'d7',d:'2026-12-03',t:'E',title:'海外購物',m:'Amazon',acc:'b',cat:'購物',amt:388,orig:'US$12.00',note:'',src:'自己記的',rel:['d8']},
+ {id:'d8',d:'2026-12-03',t:'E',title:'海外手續費',m:'',acc:'b',cat:'',amt:6,note:'',src:'系統自動記',auto:1,ic:'receipt'},
+ {id:'n1',d:'2026-11-28',t:'I',title:'薪資',m:'',acc:'a',cat:'薪資',amt:52000,note:'11 月薪水',src:'自己記的'},
+ {id:'n2',d:'2026-11-25',t:'T',title:'轉帳',from:'a',to:'c',amt:10000,note:'存到富邦',src:'自己記的'},
+ {id:'n3',d:'2026-11-20',t:'E',title:'加油',m:'中油',acc:'b',cat:'交通',amt:1150,note:'',src:'自己記的'},
+ {id:'n4',d:'2026-11-15',t:'E',title:'電影',m:'威秀影城',acc:'d',cat:'娛樂',amt:360,note:'和朋友',src:'自己記的'},
+ {id:'n5',d:'2026-11-12',t:'E',title:'咖啡',m:'路易莎',acc:'d',cat:'餐飲',amt:95,note:'',src:'自己記的',ic:'coffee'},
+ {id:'n6',d:'2026-11-08',t:'E',title:'超市採買',m:'全聯',acc:'a',cat:'日用品',amt:1480,note:'',src:'自己記的'},
+ {id:'n7',d:'2026-11-03',t:'I',title:'信用卡回饋',m:'',acc:'b',cat:'回饋',amt:128,note:'',src:'系統自動記',auto:1}
+];
+var TODAY='2026-12-10',MONTHS=['2026-11','2026-12'];
+var S={m:'2026-12',d:'2026-12-10',acc:'',cat:'',cur:'d1',edit:false};
+var WK=['日','一','二','三','四','五','六'];
+function wd(d){var p=d.split('-');return WK[new Date(+p[0],+p[1]-1,+p[2]).getDay()]}
+function fmtYmd(d){var p=d.split('-');return p[0]+'/'+(+p[1])+'/'+(+p[2])}
+function dayHeader(d){return fmtYmd(d)+'（'+wd(d)+'）'}
+function money(n){return '$'+Math.abs(n).toLocaleString('en-US')}
+function icOf(r){if(r.t==='T')return 'currency-exchange';return r.ic||catIc(r.cat)}
+function passes(r){if(S.acc){if(r.t==='T'){if(r.from!==S.acc&&r.to!==S.acc)return false}else if(r.acc!==S.acc)return false}
+ if(S.cat&&r.cat!==S.cat)return false;return true}
+function rowsOf(d){return R.filter(function(r){return r.d===d&&passes(r)})}
+function rec(id){return R.filter(function(r){return r.id===id})[0]}
+function accLabel(){return S.acc?ACC[S.acc].n:'全部帳戶'}
+function catLabel(){return S.cat||'全部分類'}
+function cls(r){return r.t==='E'?'exp':r.t==='I'?'inc':'trf'}
+function subOf(r){return r.t==='T'?ACC[r.from].n+' → '+ACC[r.to].n:ACC[r.acc].n}
+
+/* ---------- 記錄頁 ---------- */
+function renderList(){
+ var idx=MONTHS.indexOf(S.m);
+ var ms=R.filter(function(r){return r.d.slice(0,7)===S.m&&passes(r)&&r.t==='E'}).reduce(function(s,r){return s+r.amt},0);
+ var p=S.m.split('-');
+ var h='<div class="rcal-hd"><button type="button" class="b ib" data-mv="-1" aria-label="上個月"'+(idx<=0?' disabled':'')+'>‹</button><span class="mo">'+p[0]+' 年 '+(+p[1])+' 月</span><button type="button" class="b ib" data-mv="1" aria-label="下個月"'+(idx>=MONTHS.length-1?' disabled':'')+'>›</button></div>';
+ h+='<div class="rcal-sum"><small>本月支出</small>'+money(ms)+'</div>';
+ var on=!!(S.acc||S.cat);
+ h+='<div class="rfbar"><button type="button" class="b chip'+(on?' on':'')+'" data-fopen>'+(on?'篩選中：':'篩選：')+esc(accLabel())+'、'+esc(catLabel())+' ›</button>'+(on?'<button type="button" class="b link" data-fclear>清除</button>':'')+infoBtn('r02','篩選')+'</div>';
+ h+='<div class="rcal">'+WK.map(function(w){return '<div class="wk">'+w+'</div>'}).join('');
+ var first=new Date(+p[0],+p[1]-1,1).getDay(),n=new Date(+p[0],+p[1],0).getDate();
+ for(var i=0;i<first;i++)h+='<div class="cell blank"></div>';
+ for(var d=1;d<=n;d++){var ds=S.m+'-'+(d<10?'0':'')+d,rs=rowsOf(ds),e=0,inc=0,tr=0;
+  rs.forEach(function(r){if(r.t==='E')e+=r.amt;else if(r.t==='I')inc+=r.amt;else tr++});
+  var net=inc-e,txt='',c='';
+  if(e||inc){txt=net>0?'+'+money(net):net<0?'\u2212'+money(net):'$0';c=net>0?'i':''}
+  h+='<button type="button" class="cell'+(ds===TODAY?' today':'')+(ds===S.d?' sel':'')+'" data-day="'+ds+'" aria-label="'+dayHeader(ds)+'"><b>'+d+'</b>'+(txt?'<small class="'+c+'">'+txt+'</small>':'')+'</button>'}
+ h+='</div>';
+ $('rCal').innerHTML=h;
+ /* 選中日 */
+ var rs2=rowsOf(S.d),e2=0,i2=0,tOnly=false;
+ rs2.forEach(function(r){if(r.t==='E')e2+=r.amt;else if(r.t==='I')i2+=r.amt});
+ tOnly=!e2&&!i2&&rs2.some(function(r){return r.t==='T'});
+ var sum=tOnly?'<span class="t">轉帳</span>':(e2?'<span class="e">支出 '+money(e2)+'</span>':'')+(i2?'<span class="i">收入 '+money(i2)+'</span>':'');
+ var fut=S.d>TODAY?'<span class="rfut">未來日期</span>':'';
+ var g='<div class="hd"><h2>'+dayHeader(S.d)+'</h2>'+fut+'<span class="sp"></span><span class="rdh"><span class="s">'+sum+'</span></span></div>';
+ if(!rs2.length)g+='<div class="empty">這天沒有記錄</div>';
+ rs2.forEach(function(r){
+  var amtCls=cls(r),pre=r.t==='T'?'轉 ':'';
+  g+='<div class="rw"><a class="row sb" href="#02" data-rec="'+r.id+'"><span class="ico"><img src="icons/'+icOf(r)+'.svg" alt="" width="26" height="26"></span><span class="t"><span class="tt">'+esc(r.title)+(r.m&&r.t!=='T'?'・'+esc(r.m):'')+(r.auto?'<span class="rtag">自動</span>':'')+(r.inst?'<span class="rtag">分期</span>':'')+'</span><small>'+esc(subOf(r))+'</small></span><span class="a '+amtCls+'">'+pre+money(r.amt)+(r.orig?'<small class="og">'+r.orig+'</small>':'')+'</span><span class="chev">›</span></a></div>'});
+ $('rDay').innerHTML=g;
+ $('rDay').className='card list t-'+(rs2.length?'blue':'blue');
+}
+
+/* ---------- 篩選視窗 ---------- */
+var FT={acc:'',cat:''};
+function openFilter(){FT={acc:S.acc,cat:S.cat};drawFilter()}
+function drawFilter(){
+ var X='<button type="button" class="b ib accx" data-f="close" aria-label="關閉">'+ICON_X+'</button>';
+ var chips='<button type="button" class="b chip accchip bnk951'+(!FT.cat?' on':'')+'" data-fcat="">全部分類</button>'+CATS.map(function(c){return '<button type="button" class="b chip accchip bnk951'+(FT.cat===c.k?' on':'')+'" data-fcat="'+c.k+'"><span class="ai" aria-hidden="true"><img src="icons/'+c.ic+'.svg" alt=""></span>'+c.k+'</button>'}).join('');
+ $('layer').innerHTML='<div class="ov" data-f="ovclose"><div class="dlg accsheet rsh" role="dialog" aria-modal="true" aria-label="篩選" tabindex="-1">'+X+'<div class="dh"><span></span><h3>篩選</h3><span></span></div><div class="db"><div class="fld"><div class="lb">帳戶</div><button class="pick" type="button" data-f="acc"><span class="v">'+esc(FT.acc?ACC[FT.acc].n:'全部帳戶')+'</span><span class="go">▾</span></button></div><div class="fld"><div class="lb">分類</div><div class="accchips">'+chips+'</div></div></div><div class="df"><button type="button" class="b pri" data-f="done">完成</button></div></div></div>'}
+function drawAccPick(){
+ var X='<button type="button" class="b ib accx" data-f="back" aria-label="關閉">'+ICON_X+'</button>';
+ var groups=[],seen={};Object.keys(ACC).forEach(function(k){var g=ACC[k].g;if(!seen[g]){seen[g]=1;groups.push(g)}});
+ var h='<div class="accchips"><button type="button" class="b chip accchip bnk951'+(!FT.acc?' on':'')+'" data-facc=""><span class="ai" aria-hidden="true"><img src="icons/bank.svg" alt=""></span>全部帳戶</button></div>';
+ groups.forEach(function(g){h+='<div class="grp">'+g+'</div><div class="accchips">'+Object.keys(ACC).filter(function(k){return ACC[k].g===g}).map(function(k){return '<button type="button" class="b chip accchip bnk951'+(FT.acc===k?' on':'')+'" data-facc="'+k+'"><span class="ai" aria-hidden="true"><img src="icons/'+ACC[k].ic+'.svg" alt=""></span>'+ACC[k].n+'</button>'}).join('')+'</div>'});
+ $('layer').innerHTML='<div class="ov" data-f="back"><div class="dlg accsheet rsh" role="dialog" aria-modal="true" aria-label="選帳戶" tabindex="-1">'+X+'<div class="db">'+h+'</div></div></div>'}
+
+/* ---------- 單筆明細 ---------- */
+var TYPE_ZH={E:'支出',I:'收入',T:'轉帳'};
+function none(){return '<span class="none">沒寫</span>'}
+function stat(k,v,cls){return '<div class="rw"><div class="row sb"><span class="k">'+k+'</span><span class="v'+(cls?' '+cls:'')+'">'+v+'</span></div></div>'}
+function renderDetail(){
+ var r=rec(S.cur);if(!r){S.cur='d1';r=rec('d1')}
+ var h='';
+ var amtTxt=(r.t==='T'?'轉 ':'')+money(r.amt);
+ h+='<div class="card hero"><div class="row"><div class="t"><div class="nm-hd"><img src="icons/'+icOf(r)+'.svg" alt="">'+esc(r.title)+(r.m&&r.t!=='T'?'・'+esc(r.m):'')+'</div><span class="big '+cls(r)+'">'+amtTxt+'</span>'+(r.orig?'<div class="hint" style="margin-top:2px">原幣 '+r.orig+'（已換算成台幣）</div>':'')+'</div></div></div>';
+ /* 檢視 */
+ var v='<div class="view-only">';
+ var rows=stat('日期',dayHeader(r.d))+stat('類型',TYPE_ZH[r.t]);
+ if(r.t==='T')rows+=stat('從',ACC[r.from].n)+stat('到',ACC[r.to].n);
+ else rows+=stat('分類',r.cat?'<img src="icons/'+catIc(r.cat)+'.svg" alt="">'+r.cat:none())+stat('帳戶',ACC[r.acc].n)+stat('商家',r.m||none(),'n');
+ rows+=stat('備註',r.note?esc(r.note):none(),'n')+stat('來源',esc(r.src));
+ v+='<section class="card t-blue list"><div class="hd"><h2>這筆記錄</h2>'+(r.auto?infoBtn('r14','這筆是自動記的'):'')+'</div>'+rows+'</section>';
+ if(r.inst)v+='<section class="card t-coral list"><div class="hd"><h2>這筆是分期</h2></div><div class="rw"><a class="row sb" href="#" data-demo="看分期"><span class="t">看這筆分期<small>各期明細</small></span><span class="chev">›</span></a></div><div class="rw"><a class="row sb" href="#" data-demo="提前結清"><span class="t">提前結清</span><span class="chev">›</span></a></div></section>';
+ v+='<section class="card t-mint"><div class="hd"><h2>照片</h2>'+infoBtn('r10','照片')+'</div><div class="rph"><button type="button" class="add" data-demo="加照片" aria-label="加照片">＋</button></div></section>';
+ if(r.rel){v+='<section class="card t-coral list"><div class="hd"><h2>跟這筆有關的自動記錄</h2>'+infoBtn('r11','跟這筆有關的自動記錄')+'</div>'+r.rel.map(function(id){var x=rec(id);return '<div class="rw"><a class="row sb" href="#02" data-rec="'+x.id+'"><span class="ico"><img src="icons/'+icOf(x)+'.svg" alt="" width="26" height="26"></span><span class="t">'+esc(x.title)+'<small>'+esc(subOf(x))+'</small></span><span class="a '+cls(x)+'">'+money(x.amt)+'</span><span class="chev">›</span></a></div>'}).join('')+'</section>'}
+ v+='<a class="act dngc" href="#" data-del><span>刪除這一筆'+infoBtn('r12','刪除這一筆')+'</span><span class="go">›</span></a></div>';
+ h+=v;
+ /* 編輯 */
+ var ed='<div class="edit-only">';
+ var f='';
+ f+='<div class="rw"><div class="row sb"><span class="k" style="width:auto;min-width:48px">金額'+(r.orig?'（USD）':'')+'</span><input class="rin" style="text-align:right" readonly value="'+(r.orig?'12':r.amt)+'" aria-label="金額"></div></div>';
+ if(r.orig)f+='<div class="rw"><div class="row sb"><span class="k" style="width:auto">台幣金額</span><input class="rin" style="text-align:right" readonly value="'+r.amt.toLocaleString('en-US')+'" aria-label="台幣金額"></div></div>';
+ f+='<div class="rw"><a class="row sb" href="#" data-demo="選日期"><span class="k">日期</span><span class="v">'+fmtYmd(r.d)+'</span><span class="chev">›</span></a></div>';
+ if(r.t!=='T')f+='<div class="rw"><a class="row sb" href="#" data-demo="選分類"><span class="k">分類</span><span class="v">'+(r.cat||'沒寫')+'</span><span class="chev">›</span></a></div>';
+ f+='<div class="rw"><div class="row sb"><span class="k">備註</span><input class="rin" placeholder="沒寫" value="'+esc(r.note||'')+'" aria-label="備註"></div></div>';
+ ed+='<section class="card t-blue list"><div class="hd"><h2>可以改的欄位</h2>'+infoBtn('r13','可以改的欄位')+(r.orig?infoBtn('r15','外幣消費'):'')+'</div>'+f+'</section></div>';
+ h+=ed;
+ $('rdBox').innerHTML=h;
+ var sb='<button type="button" class="b xl view-only" data-demo="複製">複製</button><button type="button" class="b pri xl view-only" data-edit="1"'+(r.src==='證券'?' disabled':'')+'>修改</button><button type="button" class="b xl edit-only" data-edit="0">取消</button><button type="button" class="b pri xl edit-only" data-save>儲存</button>';
+ $('rdBar').innerHTML=sb;
+ $('p02').classList.toggle('editing',S.edit);
+ var bk=$('back02'),cr=$('crumb02');if(bk)bk.setAttribute('href','#01');
+}
+function setEdit(on){S.edit=on;$('p02').classList.toggle('editing',on)}
+
+/* ---------- 路由 ---------- */
+var TAB={'00':'records','01':'records','02':'records'};
+function r(){var h=(location.hash||'#00').slice(1)||'00';var qi=h.indexOf('?');if(qi>-1)h=h.slice(0,qi);
+ document.querySelectorAll('.pg').forEach(function(e){e.classList.toggle('show',e.id==='p'+h)});
+ document.title='記錄-風格統一 '+h;
+ var mb=$('mb');if(h==='00'||h==='01'){if(!mb){mb=document.createElement('div');mb.id='mb';mb.className='m-banner';mb.hidden=true;document.body.appendChild(mb)}}else if(mb){mb.remove()}
+ var t=TAB[h]||'records';document.querySelectorAll('.tabs a[data-k],.sidenav a[data-k]').forEach(function(a){var on=a.getAttribute('data-k')===t;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ if(h==='01')renderList();
+ if(h==='02'){var q=new URLSearchParams((location.hash.split('?')[1])||'');if(q.get('rec')&&rec(q.get('rec')))S.cur=q.get('rec');if(q.get('edit')==='1')S.edit=true;renderDetail();setEdit(S.edit)}
+}
+addEventListener('hashchange',function(){S.edit=false;closeLayer();r()});
+
+document.addEventListener('click',function(e){
+ var c=e.target.closest('[data-close]');if(c&&(c.classList.contains('ov')?e.target===c:true)){e.preventDefault();closeLayer();return}
+ var i=e.target.closest('[data-info]');if(i){e.preventDefault();e.stopPropagation();openInfo(i.getAttribute('data-info'));return}
+ var f=e.target.closest('[data-f]');
+ if(f){e.preventDefault();var a=f.getAttribute('data-f');
+  if(a==='close'||(a==='ovclose'&&e.target===f))closeLayer();
+  else if(a==='acc')drawAccPick();
+  else if(a==='back'){if(f.classList.contains('ov')&&e.target!==f)return;drawFilter()}
+  else if(a==='done'){S.acc=FT.acc;S.cat=FT.cat;closeLayer();renderList()}
+  return}
+ var fa=e.target.closest('[data-facc]');if(fa){e.preventDefault();FT.acc=fa.getAttribute('data-facc');drawFilter();return}
+ var fc=e.target.closest('[data-fcat]');if(fc){e.preventDefault();FT.cat=fc.getAttribute('data-fcat');drawFilter();return}
+ if(e.target.closest('#layer'))return;
+ var mv=e.target.closest('[data-mv]');if(mv){e.preventDefault();var ix=MONTHS.indexOf(S.m)+(+mv.getAttribute('data-mv'));if(ix>=0&&ix<MONTHS.length){S.m=MONTHS[ix];S.d=S.m===TODAY.slice(0,7)?TODAY:S.m+'-28'}renderList();return}
+ var dy=e.target.closest('[data-day]');if(dy){e.preventDefault();S.d=dy.getAttribute('data-day');renderList();return}
+ if(e.target.closest('[data-fopen]')){e.preventDefault();openFilter();return}
+ if(e.target.closest('[data-fclear]')){e.preventDefault();S.acc='';S.cat='';renderList();return}
+ var rc=e.target.closest('[data-rec]');if(rc){e.preventDefault();S.cur=rc.getAttribute('data-rec');S.edit=false;if(location.hash==='#02'){renderDetail();setEdit(false);scrollTo(0,0)}else location.hash='#02';return}
+ var ed=e.target.closest('[data-edit]');if(ed){e.preventDefault();setEdit(ed.getAttribute('data-edit')==='1');return}
+ if(e.target.closest('[data-save]')){e.preventDefault();setEdit(false);toast('已存好這一筆');return}
+ if(e.target.closest('[data-del]')){e.preventDefault();var rr=rec(S.cur);
+  $('layer').innerHTML='<div class="ov" data-close><div class="dlg sm" role="dialog" aria-modal="true" aria-label="刪除確認" tabindex="-1"><div class="dh"><span></span><h3>刪除這一筆</h3><span></span></div><div class="db"><p>要刪除「'+esc(rr.title)+'」'+money(rr.amt)+'嗎？'+(rr.rel?'<br>連同自動記的海外手續費、照片與回饋一起刪掉。':'<br>照片與回饋也會一起刪掉。')+'</p></div><div class="df"><button type="button" class="b" data-close>取消</button><button type="button" class="b dng" data-realdel>刪除</button></div></div></div>';return}
+ if(e.target.closest('[data-realdel]')){e.preventDefault();var rr2=rec(S.cur);var drop=[rr2.id].concat(rr2.rel||[]);R=R.filter(function(x){return drop.indexOf(x.id)<0});S.m=rr2.d.slice(0,7);S.d=rr2.d;closeLayer();toast('已刪除');location.hash='#01';return}
+ var dm=e.target.closest('[data-demo]');if(dm){e.preventDefault();toast('示意：'+dm.getAttribute('data-demo')+'（尚未做）');return}
+ var nav=e.target.closest('.tabs a[data-more],.sidenav a[data-more]');if(nav){e.preventDefault();toast('示意：這份設計稿只有記錄頁；「更多」另有 prototype');return}
+},true);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLayer();if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-info]')){e.preventDefault();e.target.click()}});
+r();
+(function(){var q=new URLSearchParams(location.search);if(q.get('info'))openInfo(q.get('info'));
+ if(q.get('filter')==='1')openFilter();if(q.get('filter')==='acc'){openFilter();drawAccPick()}
+ if(q.get('m')){S.m=q.get('m');}if(q.get('d')){S.d=q.get('d');S.m=S.d.slice(0,7)}if(q.get('acc'))S.acc=q.get('acc');if(q.get('cat'))S.cat=q.get('cat');
+ if(q.get('m')||q.get('d')||q.get('acc')||q.get('cat'))r();
+ if(q.get('del')==='1'){document.querySelector('[data-del]')&&document.querySelector('[data-del]').click()}})();
+</script></body></html>
