@@ -1027,7 +1027,7 @@ var ACCS=[['永豐銀行','永豐銀行(1234)','bank'],['永豐銀行','永豐�
 var CATS={'支出':['飲食','交通','購物','娛樂','居住'],'收入':['薪資','投資','其他收入']};
 var CIC={'飲食':'food-bento','交通':'subway','購物':'shopping-bag','娛樂':'clapper','居住':'home','薪資':'money-bag','投資':'trend-bars','其他收入':'coin'};
 var CURSY=[['台幣','NT$'],['美元','US$'],['日圓','JP¥'],['歐元','€'],['英鎊','£'],['港幣','HK$'],['人民幣','CN¥'],['韓元','₩'],['澳幣','A$'],['新加坡幣','S$'],['泰銖','฿'],['加幣','C$']];
-function catHtml(a,b){return '<span class="catv"><img class="cic" src="icons/'+CIC[a]+'.svg" alt="" width="24" height="24"><span>'+a+(b?'・'+b:'')+'</span></span>'}
+function catHtml(a,b){return '<span class="catv"><img class="cic" src="icons/'+CIC[a]+'.svg" alt="" width="24" height="24"><span>'+a+(b?'｜'+b:'')+'</span></span>'}
 function X(){return '<button type="button" class="b ib accx" data-pkclose aria-label="關閉">'+ICON_X+'</button>'}
 function sheet(label,chips,raw,cls){document.getElementById('layer').innerHTML='<div class="ov" data-pkclose><div class="dlg accsheet '+(cls||'cursheet')+'" role="dialog" aria-modal="true" aria-label="'+label+'" tabindex="-1">'+X()+'<div class="db">'+(raw?chips:'<div class="accchips">'+chips+'</div>')+'</div></div></div>';var d=document.querySelector('#layer .dlg');if(d)d.focus()}
 function chip(kind,val,ic,on,html){return '<button type="button" class="b chip accchip bnk951'+(on?' on':'')+'" aria-pressed="'+!!on+'" data-tpv="'+esc(val)+'" data-kind="'+kind+'"'+(html?' data-html="1"':'')+'><span class="ai" aria-hidden="true">'+ic+'</span>'+esc(val)+'</button>'}
