@@ -847,7 +847,7 @@ document.addEventListener('click',function(ev){
   case 'cancel':case 'back':if(dirty())askConfirm({title:'要離開嗎？',msg:'還沒存的內容會不見。',no:'繼續填',yes:'離開',danger:true,kind:'leave'});else goSrc();break;
  }
 });
-function goSrc(){var r=document.referrer||'',ok=/\/(accounts|stocks|history|more)-v2\//.test(r);location.href=ok?r:'../history-v2/#01'}
+function goSrc(){var u='';try{u=sessionStorage.getItem('rv2src')||''}catch(x){}var r=document.referrer||'';if(!u&&/\/(accounts|stocks|history|more)-v2\//.test(r))u=r.indexOf('#')<0?r+'#01':r;location.href=u||'../history-v2/#01'}
 function calcKey(v){var ex=S.calc.expr;if(v==='C')ex='';else if(v==='⌫')ex=ex.slice(0,-1);else if('÷×−+'.indexOf(v)>-1){if(ex&&!/[÷×−+]$/.test(ex))ex+=v;else if(ex&&/[÷×−+]$/.test(ex))ex=ex.slice(0,-1)+v}else ex+=v;S.calc.expr=ex;renderModal();var d=$('#layer .dlg');if(d)d.focus()}
 function calcOk(){var r=calcEval(S.calc.expr);if(r.val!=null){S.amt=S.cur==='TWD'?String(Math.round(r.val)):String(r.val);delete S.errors.amount;S.modal=null;render();var i=$('#amtin');if(i)i.focus()}}
 document.addEventListener('input',function(ev){
