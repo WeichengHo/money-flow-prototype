@@ -606,7 +606,7 @@ function render(){
   (E.amount?'<div class="err" role="alert">'+esc(E.amount)+'</div>':'')+'</div>';
  if(instOn()&&minor()){var n=Math.max(2,parseInt(S.inst.n,10)||2);key+='<div class="conv" data-testid="inst-line">金額填總價，共 '+n+' 期，每期約 <b>$'+fmt(Math.round(minor()/n))+'</b></div>'}
  if(foreign()&&minor()){
-  key+='<div class="conv" data-testid="conversion-hint"><div>約台幣 <b>$'+fmt(S.twdManual&&S.twd?S.twd:estTwd())+'</b>　<span style="color:var(--muted);font-size:13px">1 '+S.cur+' ＝ '+rate()+' TWD（示意匯率）</span></div>'+
+  key+='<div class="conv" data-testid="conversion-hint"><div>約台幣 <b>$'+fmt(S.twdManual&&S.twd?S.twd:estTwd())+'</b>｜<span style="color:var(--muted);font-size:13px">1 '+S.cur+' ＝ '+rate()+' TWD（示意匯率）</span></div>'+
    '<div class="fld"><label for="twdin">台幣金額'+(S.twdManual?' <span class="tagm">已手動改</span>':'')+'</label><div class="twd"><input id="twdin" class="inp" inputmode="numeric" data-in="twd" value="'+(S.twdManual&&S.twd?fmt(S.twd):fmt(estTwd()))+'">'+(S.twdManual?'<button type="button" class="b lnk" data-act="recalc">重新估算</button>':'')+'</div></div>'+
    (E.twd?'<div class="err" role="alert">'+E.twd+'</div>':'')+'</div>';
  }
