@@ -1053,7 +1053,7 @@ function renderList(){
  if(!rs2.length)g+='<div class="empty">這天沒有記錄</div>';
  rs2.forEach(function(r){
   var amtCls=cls(r),pre=r.t==='T'?'轉 ':'';
-  g+='<div class="rw"><a class="row sb" href="#02" data-rec="'+r.id+'"><span class="ico"><img src="icons/'+icOf(r)+'.svg" alt="" width="26" height="26"></span><span class="t"><span class="tt">'+esc(r.title)+(r.m&&r.t!=='T'?'・'+esc(r.m):'')+(r.auto?'<span class="rtag">自動</span>':'')+(r.inst?'<span class="rtag">分期</span>':'')+'</span><small>'+esc(subOf(r)).replace(' → ','<br>→ ')+'</small></span><span class="a '+amtCls+'">'+pre+money(r.amt)+(r.orig?'<small class="og">'+r.orig+'</small>':'')+'</span><span class="chev">›</span></a></div>'});
+  g+='<div class="rw"><a class="row sb" href="#02" data-rec="'+r.id+'"><span class="ico"><img src="icons/'+icOf(r)+'.svg" alt="" width="26" height="26"></span><span class="t"><span class="tt">'+esc(r.title)+(r.m&&r.t!=='T'?'｜'+esc(r.m):'')+(r.auto?'<span class="rtag">自動</span>':'')+(r.inst?'<span class="rtag">分期</span>':'')+'</span><small>'+esc(subOf(r)).replace(' → ','<br>→ ')+'</small></span><span class="a '+amtCls+'">'+pre+money(r.amt)+(r.orig?'<small class="og">'+r.orig+'</small>':'')+'</span><span class="chev">›</span></a></div>'});
  $('rDay').innerHTML=g;
  $('rDay').className='card list t-'+(rs2.length?'blue':'blue');
 }
@@ -1080,7 +1080,7 @@ function renderDetail(){
  var r=rec(S.cur);if(!r){S.cur='d1';r=rec('d1')}
  var h='';
  var amtTxt=(r.t==='T'?'轉 ':'')+money(r.amt);
- h+='<div class="card hero"><div class="row"><div class="t"><div class="nm-hd"><img src="icons/'+icOf(r)+'.svg" alt="">'+esc(r.title)+(r.m&&r.t!=='T'?'・'+esc(r.m):'')+'</div><span class="big '+cls(r)+'">'+amtTxt+'</span>'+(r.orig?'<div class="hint" style="margin-top:2px">原幣 '+r.orig+'（已換算成台幣）</div>':'')+'</div></div></div>';
+ h+='<div class="card hero"><div class="row"><div class="t"><div class="nm-hd"><img src="icons/'+icOf(r)+'.svg" alt="">'+esc(r.title)+(r.m&&r.t!=='T'?'｜'+esc(r.m):'')+'</div><span class="big '+cls(r)+'">'+amtTxt+'</span>'+(r.orig?'<div class="hint" style="margin-top:2px">原幣 '+r.orig+'（已換算成台幣）</div>':'')+'</div></div></div>';
  /* 檢視 */
  var v='<div class="view-only">';
  var rows=stat('日期',dayHeader(r.d))+stat('類型',TYPE_ZH[r.t]);
