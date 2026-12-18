@@ -967,13 +967,13 @@ var d=L.querySelector('.dlg');if(d)d.focus()}
 function closeInfo(){document.getElementById('layer').innerHTML=''}
 function money(n){return '$'+n.toLocaleString('en-US')}
 
-var Y25={"inc": {"薪資": [56000, 56000, 56000, 58000, 58000, 58000, 58000, 58000, 58000, 58000, 58000, 58000], "利息": [5, 5, 6, 6, 6, 7, 7, 7, 8, 8, 8, 9], "其他收入": [0, 0, 0, 2400, 0, 0, 0, 0, 4000, 0, 0, 0]}, "exp": {"飲食": [7600, 7100, 8200, 7800, 8300, 8900, 9400, 8100, 7900, 8000, 8600, 7300], "交通": [1400, 1250, 1500, 1450, 1700, 1900, 2100, 1650, 1500, 1600, 1550, 1900], "居住": [17000, 17000, 17000, 17000, 17000, 17000, 17000, 17000, 17000, 17000, 17000, 17000], "娛樂": [0, 0, 1800, 0, 2500, 0, 3600, 0, 1200, 0, 2100, 1500]}},YR=2026,YMIN=2025,YMAX=2026,YORIG=null;
+var Y25M=['2025/01','2025/02','2025/03','2025/04','2025/05','2025/06','2025/07','2025/08','2025/09','2025/10','2025/11','2025/12'];var Y25={"inc": {"薪資": [56000, 56000, 56000, 58000, 58000, 58000, 58000, 58000, 58000, 58000, 58000, 58000], "利息": [5, 5, 6, 6, 6, 7, 7, 7, 8, 8, 8, 9], "其他收入": [0, 0, 0, 2400, 0, 0, 0, 0, 4000, 0, 0, 0]}, "exp": {"飲食": [7600, 7100, 8200, 7800, 8300, 8900, 9400, 8100, 7900, 8000, 8600, 7300], "交通": [1400, 1250, 1500, 1450, 1700, 1900, 2100, 1650, 1500, 1600, 1550, 1900], "居住": [17000, 17000, 17000, 17000, 17000, 17000, 17000, 17000, 17000, 17000, 17000, 17000], "娛樂": [0, 0, 1800, 0, 2500, 0, 3600, 0, 1200, 0, 2100, 1500]}},YR=2026,YMIN=2025,YMAX=2026,YORIG=null;
 function yTxt(v){return v?money(v):'—'}
 function yBuild(){var sc=document.getElementById('statsc');if(!YORIG){YORIG={t:[].map.call(sc.querySelectorAll('table.rt'),function(t){return t.innerHTML}),n:sc.querySelector('.t-blue').innerHTML}}}
 function yRender(){var sc=document.getElementById('statsc');yBuild();var tb=sc.querySelectorAll('table.rt');
  if(YR===2025&&sc.getAttribute('data-y')==='2025'){var ti=0,net=[],nt=0;
   [['inc',Y25.inc],['exp',Y25.exp]].forEach(function(g){var t=tb[ti++],rows=g[1],names=Object.keys(rows),sub=[],h='<thead><tr><th class="l">分類</th>';
-   for(var m=1;m<=12;m++){var mm=('0'+m).slice(-2);h+='<th class="c mc m'+mm+'">2025/'+mm+'</th>';sub.push(0)}h+='<th class="c tt">合計</th></tr></thead><tbody>';
+   for(var m=1;m<=12;m++){var mm=('0'+m).slice(-2);h+='<th class="c mc m'+mm+'">'+Y25M[m-1]+'</th>';sub.push(0)}h+='<th class="c tt">合計</th></tr></thead><tbody>';
    var icons=YORIG.t[ti-1].match(/<img[^>]*>/g)||[],tot=0;
    names.forEach(function(n,ri){var r=rows[n],sum=0;h+='<tr><td class="l">'+(icons[ri]||'')+n+'</td>';
     r.forEach(function(v,i){sum+=v;sub[i]+=v;h+='<td class="c mc m'+('0'+(i+1)).slice(-2)+'">'+yTxt(v)+'</td>'});tot+=sum;h+='<td class="c tt">'+money(sum)+'</td></tr>'});
@@ -981,7 +981,7 @@ function yRender(){var sc=document.getElementById('statsc');yBuild();var tb=sc.q
    sub.forEach(function(v,i){h+='<td class="c mc m'+('0'+(i+1)).slice(-2)+cl+'">'+money(v)+'</td>'});h+='<td class="c tt'+cl+'">'+money(tot)+'</td></tr></tbody>';
    t.innerHTML=h;net.push({sub:sub,tot:tot})});
   var nh='<div class="hd">'+sc.querySelector('.t-blue .hd').innerHTML+'</div>',nt2=0;
-  for(var m=0;m<12;m++){var v=net[0].sub[m]-net[1].sub[m];nt2+=v;nh+='<div class="rw mc m'+('0'+(m+1)).slice(-2)+'"><div class="row nr"><span class="t">2025/'+('0'+(m+1)).slice(-2)+'</span><span class="a '+(v<0?'neg':'pos')+'">'+(v<0?'-':'')+money(Math.abs(v))+'</span></div></div>'}
+  for(var m=0;m<12;m++){var v=net[0].sub[m]-net[1].sub[m];nt2+=v;nh+='<div class="rw mc m'+('0'+(m+1)).slice(-2)+'"><div class="row nr"><span class="t">'+Y25M[m]+'</span><span class="a '+(v<0?'neg':'pos')+'">'+(v<0?'-':'')+money(Math.abs(v))+'</span></div></div>'}
   nh+='<div class="rw tt"><div class="row nr"><span class="t">合計</span><span class="a '+(nt2<0?'neg':'pos')+'">'+money(nt2)+'</span></div></div>';
   sc.querySelector('.t-blue').innerHTML=nh;
  }else{tb.forEach(function(t,i){t.innerHTML=YORIG.t[i]});sc.querySelector('.t-blue').innerHTML=YORIG.n}
