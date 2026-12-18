@@ -944,7 +944,9 @@ body{padding-bottom:0}
 /*1414l 修改／刪除圖示鈕：色塊框 32px、點擊區 44px、圖示 20px*/
 .b.ico{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;flex:none;--c:#8fc9da;--it:10px;--ir:2px;--ib:2px;--il:11px}
 .b.ico.dng{--c:#f5b5b0}
-.b.ico::after{inset:6px}
+/*1414n 去外框：只留偏移色塊（比照分頁列圖示）*/
+.b.ico{--bc:transparent;border:0}.b.ico::after{display:none}
+.b.ico:focus-visible{outline:2px solid #1c1c1e;outline-offset:-4px;border-radius:12px}
 .b.ico:active:not(:disabled){--it:8px;--ir:4px;--ib:4px;--il:8px}
 .b.ico img{display:block;width:20px;height:20px;position:relative;z-index:2}
 .li .acts,.li .top .acts{gap:0}.li .top .acts{align-items:center}
