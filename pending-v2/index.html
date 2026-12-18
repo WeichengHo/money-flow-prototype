@@ -951,8 +951,7 @@ body{padding-bottom:0}
 #p01 .content,#p03 .content{padding-bottom:110px}
 #p02 .content{padding-bottom:120px}
 #p02 .card.t-mint .b.full{align-self:stretch}
-#p02 .savebar .b:not(.pri){flex:1}
-#p02 .savebar .b.pri{flex:2}
+/*1408 底部雙鈕等寬等高*/ #p02 .savebar{display:flex;gap:12px;align-items:stretch} #p02 .savebar .b,#p02 .savebar .b.pri{flex:1 1 0;width:auto;min-width:0;min-height:48px;padding-left:14px;padding-right:14px}
 .tg[aria-pressed=true] .sw{background:var(--paint-main)}
 body[data-ro="1"] #p02 .savebar{display:none}
 .tagm,.cardface .tagm,.tagm.tg-ok{border:1px solid #2a2522}
