@@ -990,7 +990,11 @@ function yRender(){var sc=document.getElementById('statsc');yBuild();var tb=sc.q
   sc.querySelector('.t-blue').innerHTML=nh;
  }else{tb.forEach(function(t,i){t.innerHTML=YORIG.t[i]});sc.querySelector('.t-blue').innerHTML=YORIG.n}
  var yl=sc.querySelector('[data-ysel]'),ys=sc.querySelectorAll('[data-yd]');yl.textContent=YR;ys[0].disabled=YR<=YMIN;ys[1].disabled=YR>=YMAX;
- yl.classList.toggle('on',sc.hasAttribute('data-y'))}
+ yl.classList.toggle('on',sc.hasAttribute('data-y'));
+ /* 1414s 月份鈕隨年份 */
+ var cr=sc.querySelector('.chiprow[data-chg="期間"]');if(cr){var ms=(YR===2025&&sc.hasAttribute('data-y'))?[12,11,10,9,8,7,6,5,4,3,2,1]:[12,11,10],ch='<button type="button" class="b chip on" data-rng="12m">最近 12 個月</button>';
+  ms.forEach(function(m){ch+='<button type="button" class="b chip" data-rng="'+m+'">'+YR+'/'+('0'+m).slice(-2)+'</button>'});cr.innerHTML=ch;cr.scrollLeft=0;
+  if(sc.hasAttribute('data-y'))cr.querySelectorAll('[data-rng]').forEach(function(b){b.classList.remove('on')})}}
 function showDrill(a){var k=a.getAttribute('data-drill'),m=a.getAttribute('data-m'),inc=a.classList.contains('pos');
  var rows=(DR[k]||[]).filter(function(x){return m==='all'||x[1].slice(5,7)===m});
  var tot=0,h='';rows.forEach(function(x){tot+=x[3];h+='<div class="rw"><div class="row sb dr'+(inc?' i':'')+'"><span class="t">'+esc(x[0])+'<small>'+x[1]+'｜'+esc(x[2])+'</small></span><span class="a">'+money(x[3])+'</span></div></div>'});
@@ -1004,7 +1008,7 @@ document.addEventListener('click',function(e){
  var mo=e.target.closest('[data-mon]');if(mo){var k=mo.getAttribute('data-mon');var pg=mo.closest('.pg');pg.querySelectorAll('[data-mon]').forEach(function(b){b.classList.toggle('on',b===mo)});pg.querySelectorAll('.mpane').forEach(function(p){p.hidden=p.getAttribute('data-pane')!==k});return}
  var yd=e.target.closest('[data-yd]');if(yd){if(yd.disabled)return;var sc0=document.getElementById('statsc');YR+=parseInt(yd.getAttribute('data-yd'));sc0.setAttribute('data-r','12m');sc0.setAttribute('data-y',String(YR));sc0.querySelectorAll('[data-rng]').forEach(function(b){b.classList.remove('on')});document.getElementById('drill').hidden=true;yRender();return}
  var ys=e.target.closest('[data-ysel]');if(ys){var sc1=document.getElementById('statsc');sc1.setAttribute('data-r','12m');sc1.setAttribute('data-y',String(YR));sc1.querySelectorAll('[data-rng]').forEach(function(b){b.classList.remove('on')});document.getElementById('drill').hidden=true;yRender();return}
- var rg=e.target.closest('[data-rng]');if(rg){var sc=document.getElementById('statsc');sc.removeAttribute('data-y');YR=2026;yRender();sc.setAttribute('data-r',rg.getAttribute('data-rng'));sc.querySelectorAll('[data-rng]').forEach(function(b){b.classList.toggle('on',b===rg)});document.getElementById('drill').hidden=true;return}
+ var rg=e.target.closest('[data-rng]');if(rg){var sc=document.getElementById('statsc');if(!(sc.hasAttribute('data-y')&&YR===2025&&rg.getAttribute('data-rng')!=='12m')){sc.removeAttribute('data-y');YR=2026;yRender()}sc.setAttribute('data-r',rg.getAttribute('data-rng'));sc.querySelectorAll('[data-rng]').forEach(function(b){b.classList.toggle('on',b===rg)});document.getElementById('drill').hidden=true;return}
  var dl=e.target.closest('a.dl');if(dl){e.preventDefault();showDrill(dl)}
 },true);
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeInfo();if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-info]')){e.preventDefault();e.target.click()}});
